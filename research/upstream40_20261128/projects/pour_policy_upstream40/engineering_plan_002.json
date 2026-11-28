@@ -1,0 +1,57 @@
+{
+  "kind": "upstream40_local_joint_engineering_plan_v1",
+  "draft": false,
+  "previous_reserve_only_phase_closed": true,
+  "previous_plan_file": "projects/pour_policy_upstream40/engineering_plan_001.json",
+  "previous_plan_raw_sha256": "1ee7bee20245dbec6452de3369f1a1cb1fed2cab970b280adb877e024f4dc564",
+  "previous_actual_runs": [
+    "droplet_out/pour_policy_upstream40/diagnostic_001",
+    "droplet_out/pour_policy_upstream40/gentle30_001",
+    "droplet_out/pour_policy_upstream40/gate6_001",
+    "droplet_out/pour_policy_upstream40/gate8_001",
+    "droplet_out/pour_policy_upstream40/gate10_001"
+  ],
+  "previous_actual_cases": 5,
+  "maximum_local_profiles": 4,
+  "maximum_actual_local_engineering_cases": 16,
+  "first_check_seed": 199308,
+  "conditional_remaining_seen_seeds": [
+    197304,
+    198304,
+    198403
+  ],
+  "candidate_must_pass_all_four_seen_cases": true,
+  "first_profile": {
+    "coarse_stop_reserve_ml": 8.0,
+    "coarse_retract_tilt_deg_s": 29.0,
+    "coarse_retract_u_accel_cap": 3.0
+  },
+  "permitted_reserve_bounds_ml": [
+    0.0,
+    12.0
+  ],
+  "permitted_retract_cap_bounds_deg_s": [
+    28.0,
+    31.0
+  ],
+  "coarse_retract_u_accel_cap": 3.0,
+  "subsequent_profile_choice": "Only previously seen development evidence within these bounds; each immutable config declares one coupled reserve/retract profile before liquid run. First all-four jointly passing profile is selected. No angle or fine-action search.",
+  "fixed": {
+    "first_approach_tilt_deg": 87.1,
+    "retry_approach_tilt_deg": 87.2,
+    "coarse_dose_tilt_deg_s": 24.8,
+    "all_fine_actions_and_home_and_solver_and_particle_units_unchanged": true
+  },
+  "criteria": {
+    "actual_target_ml": 40.0,
+    "absolute_tolerance_ml": 0.5,
+    "maximum_physical_action_s": 24.0,
+    "original_home_quiet_frames": 12,
+    "peak_all_label_spill_limit": 1,
+    "post_s": 2.0
+  },
+  "no_new_validation_or_test_until_engineering_gate": true,
+  "old20_and30_unchanged": true,
+  "no_default_deployment": true,
+  "protected_inventory_sha256": "1c44d22c9b7263c08115d5771744e5fcae09c00be16774e6b0be028de643c3d0"
+}

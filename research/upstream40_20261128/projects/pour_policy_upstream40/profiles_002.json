@@ -1,0 +1,27 @@
+{
+  "kind": "upstream40_local_explicit_profiles_v1",
+  "profile_id": "upstream40_local29r8_validation_20261128",
+  "actual_target_ml": 40.0,
+  "profiles": {
+    "baseline": {
+      "enable_retry": true,
+      "first_approach_tilt_deg": 87.1,
+      "retry_approach_tilt_deg": 87.2,
+      "coarse_dose_tilt_deg_s": 24.8,
+      "coarse_retract_tilt_deg_s": null,
+      "coarse_retract_u_accel_cap": 6.0,
+      "coarse_stop_reserve_ml": 0.0
+    },
+    "candidate": {
+      "enable_retry": true,
+      "first_approach_tilt_deg": 87.1,
+      "retry_approach_tilt_deg": 87.2,
+      "coarse_dose_tilt_deg_s": 24.8,
+      "coarse_retract_tilt_deg_s": 29.0,
+      "coarse_retract_u_accel_cap": 3.0,
+      "coarse_stop_reserve_ml": 8.0
+    }
+  },
+  "candidate_chosen_only_from_seen_development_cases": true,
+  "all_fine_motion_and_angles_fixed": true
+}

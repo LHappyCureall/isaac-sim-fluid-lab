@@ -1,0 +1,32 @@
+{
+  "kind": "upstream40_engineering_pilot_v1",
+  "draft": false,
+  "development_only": true,
+  "profile_id": "upstream40_diagnostic001",
+  "purpose": "Read-only particle identity diagnostic; exact frozen balanced first87.1/coarse24.8 legacy baseline",
+  "controller_source": "projects/pour_policy_balanced40/balanced_control.py",
+  "controller_source_sha256": "55ded06cdacd0b196c9629816334ecfe92da99eca26fff1510366b6acffaccc1",
+  "protected_inventory_sha256": "1c44d22c9b7263c08115d5771744e5fcae09c00be16774e6b0be028de643c3d0",
+  "known_reference_sha256": {
+    "droplet_out/pour_policy_balanced40/balanced40_001/test/protocol.json": "91a5d4acbd7e4dc23f54fde6bff7e95a7c805a58121eb86f6c0a20e368cd23c3",
+    "droplet_out/pour_policy_balanced40/balanced40_001/test/completed/test_candidate_s199308.json": "027b3a49e9f4fc0352ccc4e8ef1f29365611bdede27853aeb2b727175930715d",
+    "droplet_out/pour_policy_balanced40/balanced40_001/test/traces/test_candidate_s199308.steps.jsonl.gz": "575610a775c03b77bf1f4d1dab32445799e35d312b95d83409f0f9a43cda3269",
+    "droplet_out/pour_policy_balanced40/balanced40_001/test/traces/test_candidate_s199308.post.jsonl.gz": "58a45b3d0c31b0bdd8020e7b744d4530618544a8e1bf3cf88024cee6286f073f"
+  },
+  "maximum_actual_cases": 1,
+  "diagnostics": true,
+  "cases": [
+    {
+      "case_id": "diagnostic_baseline_s199308",
+      "seed": 199308,
+      "target_ml": 40.0,
+      "role": "baseline",
+      "policy": {
+        "enable_retry": true,
+        "first_approach_tilt_deg": 87.1,
+        "retry_approach_tilt_deg": 87.2,
+        "coarse_dose_tilt_deg_s": 24.8
+      }
+    }
+  ]
+}

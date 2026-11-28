@@ -1,0 +1,65 @@
+{
+  "kind": "upstream40_engineering_pilot_v1",
+  "draft": false,
+  "development_only": true,
+  "profile_id": "upstream40_gate10_pilot001",
+  "purpose": "Third and last bounded reserve probe: R7 rejected before GPU because it shares R6 cut frame; R10 crosses the next earlier observed60Hz coarse boundary. Actual40 and fine settings unchanged.",
+  "controller_source": "projects/pour_policy_upstream40/upstream_gate_control.py",
+  "controller_source_sha256": "8909808e0d5d211ee8abc8b9ed23e60b56c09a3911f7eb89f5a511b1c5fc7bad",
+  "protected_inventory_sha256": "1c44d22c9b7263c08115d5771744e5fcae09c00be16774e6b0be028de643c3d0",
+  "known_reference_sha256": {
+    "droplet_out/pour_policy_balanced40/balanced40_001/test/protocol.json": "91a5d4acbd7e4dc23f54fde6bff7e95a7c805a58121eb86f6c0a20e368cd23c3",
+    "droplet_out/pour_policy_balanced40/balanced40_001/test/completed/test_candidate_s199308.json": "027b3a49e9f4fc0352ccc4e8ef1f29365611bdede27853aeb2b727175930715d",
+    "droplet_out/pour_policy_balanced40/balanced40_001/test/traces/test_candidate_s199308.steps.jsonl.gz": "575610a775c03b77bf1f4d1dab32445799e35d312b95d83409f0f9a43cda3269",
+    "droplet_out/pour_policy_balanced40/balanced40_001/test/traces/test_candidate_s199308.post.jsonl.gz": "58a45b3d0c31b0bdd8020e7b744d4530618544a8e1bf3cf88024cee6286f073f",
+    "droplet_out/pour_policy_upstream40/gentle30_001/protocol.json": "a201d8859c124981cc641b5dcf1f981f583282d2d8e575751b7455bf0ffca754",
+    "droplet_out/pour_policy_upstream40/gentle30_001/completed/gentle30_s199308.json": "d26fc77d63e18bcd611f13c24c1e84775726d374173fb6a1003358d37f1be3fd",
+    "droplet_out/pour_policy_upstream40/gentle30_001/traces/gentle30_s199308.steps.jsonl.gz": "4e16cb7c46ff9acdd8d4c731d2fb763b4b4a092a49b0203972a2fe858b0729cb",
+    "droplet_out/pour_policy_upstream40/gentle30_001/traces/gentle30_s199308.post.jsonl.gz": "a9805dfb3908657348768457925434285b1dfdd5f04b9b6f3c5ab092d79ffb6c",
+    "droplet_out/pour_policy_upstream40/gate6_001/protocol.json": "ec83db71c81e64b67b94b8c4dbb1240c8c6836fd78fd9e3b5feed045971938ec",
+    "droplet_out/pour_policy_upstream40/gate6_001/completed/gate6_s199308.json": "788801a1bacf2623018d3a5e81de23234663eeb4968c8e6018a576a7f6537b5a",
+    "droplet_out/pour_policy_upstream40/gate6_001/traces/gate6_s199308.steps.jsonl.gz": "852642ce70779792b97a97e3ae956058bfe01c3522bdc92f222f6576abf9bd87",
+    "droplet_out/pour_policy_upstream40/gate6_001/traces/gate6_s199308.post.jsonl.gz": "c624c92099f1753d44769b6368a65d5df1a4ec4da23a6a0bf181439558ae583e",
+    "droplet_out/pour_policy_upstream40/gate8_001/protocol.json": "ca0b279fdc7c29e88299902c9811fb38e5a72db34ceed4358763cb18e36eddcc",
+    "droplet_out/pour_policy_upstream40/gate8_001/completed/gate8_s199308.json": "05f766292dc243d80f445225d27e341a46f4e9bb4cbd0496e0eefc60871b1802",
+    "droplet_out/pour_policy_upstream40/gate8_001/traces/gate8_s199308.steps.jsonl.gz": "aebcc02782c9319ec4861ce8979a68c79e7a61340dc9bc14f9cabd50c7d37365",
+    "droplet_out/pour_policy_upstream40/gate8_001/traces/gate8_s199308.post.jsonl.gz": "efe6a5ea33e61ee79e8c108c44c6e866c392e82297b68c384ecf9543292e36e1"
+  },
+  "maximum_actual_cases": 1,
+  "diagnostics": true,
+  "cases": [
+    {
+      "case_id": "gate10_s199308",
+      "seed": 199308,
+      "target_ml": 40.0,
+      "role": "candidate",
+      "policy": {
+        "enable_retry": true,
+        "first_approach_tilt_deg": 87.1,
+        "retry_approach_tilt_deg": 87.2,
+        "coarse_dose_tilt_deg_s": 24.8,
+        "coarse_retract_tilt_deg_s": 30.0,
+        "coarse_retract_u_accel_cap": 3.0,
+        "coarse_stop_reserve_ml": 10.0
+      }
+    }
+  ],
+  "engineering_basis": {
+    "observed_reserve6_coarse_quiet_ml": 41.314617,
+    "observed_reserve8_coarse_quiet_ml": 39.425049,
+    "observed_reserve8_final_ml": 40.94064,
+    "observed_reserve8_fine_delta_ml": 1.515591,
+    "reserve_ml": 10.0,
+    "not_a_linear_response_guarantee": true,
+    "actual_target_ml": 40.0,
+    "bounded_gate_profile_index": 3,
+    "no_fine_angle_or_acceptance_change": true,
+    "rejected_unexecuted_reserve7": true,
+    "observed_original_predictions_ml": {
+      "2.15": 20.77733,
+      "2.1666666667": 22.411831,
+      "2.1833333333": 24.533359
+    },
+    "discrete_time_not_linear_interpolation": true
+  }
+}

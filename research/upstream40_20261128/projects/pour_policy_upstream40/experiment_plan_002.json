@@ -1,0 +1,81 @@
+{
+  "kind": "upstream40_local_preregistration_v1",
+  "draft": false,
+  "created_at_utc": "2026-11-28T15:14:17.172303+00:00",
+  "target_ml": 40.0,
+  "task": {
+    "absolute_tolerance_ml": 0.5,
+    "deadline_physical_seconds": 24.0,
+    "home_quiet_frames": 12,
+    "peak_all_label_spill_particles": 1,
+    "post_physical_seconds": 2.0,
+    "original_strict_relative_tolerance": 0.001
+  },
+  "maximum_actual_cases": 24,
+  "maximum_engineering_cases": 21,
+  "initial_engineering_cases": 5,
+  "maximum_local_engineering_cases": 16,
+  "actual_engineering_cases_before_formal": 9,
+  "actual_local_engineering_cases_before_formal": 4,
+  "stages": {
+    "validation": {
+      "cases": 4,
+      "seeds": [
+        201101,
+        201102
+      ]
+    },
+    "test": {
+      "cases": 20,
+      "seeds": [
+        201301,
+        201302,
+        201303,
+        201304,
+        201305,
+        201306,
+        201307,
+        201308,
+        201309,
+        201310
+      ]
+    }
+  },
+  "protected_file_count": 66,
+  "protected_versions_file": "projects/pour_policy_upstream40/proposed_protection.json",
+  "protected_versions_raw_sha256": "1c44d22c9b7263c08115d5771744e5fcae09c00be16774e6b0be028de643c3d0",
+  "engineering_plan_file": "projects/pour_policy_upstream40/engineering_plan_002.json",
+  "engineering_plan_raw_sha256": "273f66236670216dff661f2e4af6e56d8f0c0118c481a77682bd011bc9af4cbc",
+  "phase1_runs": [
+    "droplet_out/pour_policy_upstream40/diagnostic_001",
+    "droplet_out/pour_policy_upstream40/gentle30_001",
+    "droplet_out/pour_policy_upstream40/gate6_001",
+    "droplet_out/pour_policy_upstream40/gate8_001",
+    "droplet_out/pour_policy_upstream40/gate10_001"
+  ],
+  "local_engineering_runs": [
+    "droplet_out/pour_policy_upstream40/local29r8_001",
+    "droplet_out/pour_policy_upstream40/local29r8_seen_001"
+  ],
+  "phase1_finalization_file": "droplet_out/pour_policy_upstream40/phase1_finalization.json",
+  "phase1_audit_file": "droplet_out/pour_policy_upstream40/phase1_audit.json",
+  "profile_file": "projects/pour_policy_upstream40/profiles_002.json",
+  "profile_raw_sha256": "e3edd12c3696fd70f2abca1c960489d669a63ce82b5c4688ab9503b97055503d",
+  "fresh_seed_scan_file": "projects/pour_policy_upstream40/fresh_seed_scan_002.json",
+  "fresh_seed_scan_raw_sha256": "fbea49aab1c5447a084ba9efe8be3fa2c0525ca1ba1cfa1bc8597af2fe37e48f",
+  "old20_and30_unchanged": true,
+  "validation_can_authorize_or_stop_only": true,
+  "test_used_for_selection": false,
+  "no_retune_or_baseline_fallback": true,
+  "default_gui_deployment": false,
+  "all_continuous_goals_guaranteed": false,
+  "no_hidden_liquid_steps_or_replay": true,
+  "measured_fullR_mass_truth_not_wrist_force": true,
+  "formal_runtime_source_count": 31,
+  "formal_input_count": 10,
+  "local_engineering_runtime_source_count": 32,
+  "local_engineering_input_count": 9,
+  "method": "Finite real-liquid upstream stop/retract engineering calibration followed by frozen paired validation and tests; no CEM/PPO/neural learning.",
+  "phase1_finalization_raw_sha256": "120fad2253b3621baeabf6ce232b31f0acc1eedaf61b65f0dc8ff6062568cb49",
+  "phase1_audit_raw_sha256": "3278ea2c9e59c433b1e9d7b57de6b948f118fca1b16af5e17dbd56cb70a0fe54"
+}

@@ -1286,6 +1286,11 @@ def prepare_sync(workspace):
     balanced40 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(balanced40)
     prepared.extend(balanced40.prepare(root, PROJECT_ROOT, prepared))
+    upstream40_path = PROJECT_ROOT / "tools/upstream40_bundle.py"
+    spec = importlib.util.spec_from_file_location("sync_upstream40_bundle", upstream40_path)
+    upstream40 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(upstream40)
+    prepared.extend(upstream40.prepare(root, PROJECT_ROOT, prepared))
     return prepared
 
 

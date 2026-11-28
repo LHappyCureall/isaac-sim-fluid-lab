@@ -1,0 +1,24 @@
+{
+  "kind": "upstream40_fresh_seed_metadata_scan_v1",
+  "created_at_utc": "2026-11-28T15:13:55.076503+00:00",
+  "planned_validation_seeds": [
+    201101,
+    201102
+  ],
+  "planned_test_seeds": [
+    201301,
+    201302,
+    201303,
+    201304,
+    201305,
+    201306,
+    201307,
+    201308,
+    201309,
+    201310
+  ],
+  "scanned_actual_protocol_and_project_plan_files": 66,
+  "sorted_relative_file_and_sha_inventory_sha256": "077878854fa12bcb97df8b099b43afb065d911cf8079334518aa2effa71bc9b3",
+  "collisions": [],
+  "scope": "Local actual protocol.json and project experiment_plan metadata, excluding CPU fixtures, snapshots and publication copies; not a claim that all unrelated files were searched."
+}

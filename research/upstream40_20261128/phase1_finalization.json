@@ -1,0 +1,24 @@
+{
+  "kind": "upstream40_finalization_v1",
+  "created_at_utc": "2026-11-28T15:07:22.022124+00:00",
+  "outcome": "engineering_gate_failed",
+  "engineering_plan_file": "projects/pour_policy_upstream40/engineering_plan_001.json",
+  "engineering_plan_raw_sha256": "1ee7bee20245dbec6452de3369f1a1cb1fed2cab970b280adb877e024f4dc564",
+  "engineering_runs": [
+    "droplet_out/pour_policy_upstream40/diagnostic_001",
+    "droplet_out/pour_policy_upstream40/gentle30_001",
+    "droplet_out/pour_policy_upstream40/gate6_001",
+    "droplet_out/pour_policy_upstream40/gate8_001",
+    "droplet_out/pour_policy_upstream40/gate10_001"
+  ],
+  "actual_engineering_cases": 5,
+  "formal_cases": 0,
+  "independent_test_cases": 0,
+  "no_strategy": true,
+  "bounds_exhausted_or_gate_failed": true,
+  "maximum_gate_profiles_exhausted": true,
+  "all_four_seen_gate_passed": false,
+  "primary_passes": 0,
+  "no_default_deployment": true,
+  "scope": "Only reserve-only phase1 is closed; any subsequent coupled-retract experiment must use an independent new protocol and preserve these5."
+}
