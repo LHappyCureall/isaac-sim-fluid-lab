@@ -1055,6 +1055,8 @@ def main():
         assert abs(result["received_ml"] - result["target_ml"] - result["error_ml"]) < 1e-8
         assert abs(result["error_ml"]) < 2 and result["spilled_ml"] == 0
         assert result["mass_conserved"] and result["particle_count"] == 5330
+    from dispensing_bundle import check as check_dispensing
+    check_dispensing(ROOT)
     _check_ai_results()
     _check_full_results()
     _check_precision_results()

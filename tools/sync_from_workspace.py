@@ -1291,6 +1291,8 @@ def prepare_sync(workspace):
     upstream40 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(upstream40)
     prepared.extend(upstream40.prepare(root, PROJECT_ROOT, prepared))
+    from dispensing_bundle import prepare as prepare_dispensing
+    prepared.extend(prepare_dispensing(root, PROJECT_ROOT))
     return prepared
 
 

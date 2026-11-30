@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-29",
+  "scope": "visible integration, including same-seed pause/resume",
+  "completed_cases": 3,
+  "unique_seeds": 2,
+  "partial_attempts": 3,
+  "cases": [
+    {
+      "seed": 20291129,
+      "label": "paused_resumed_same_seed",
+      "received_ml": 39.759660000000004,
+      "error_ml": -0.24033999999999622,
+      "action_duration_s": 4.95,
+      "post_completed_steps": 120,
+      "peak_all_label_spilled_particles": 0,
+      "visible_wall_elapsed_s": 45.28099999995902
+    },
+    {
+      "seed": 20291129,
+      "label": "uninterrupted_same_seed",
+      "received_ml": 39.759660000000004,
+      "error_ml": -0.24033999999999622,
+      "action_duration_s": 4.95,
+      "post_completed_steps": 120,
+      "peak_all_label_spilled_particles": 0,
+      "visible_wall_elapsed_s": 45.796999999904074
+    },
+    {
+      "seed": 20291130,
+      "label": "fresh_gui_initial_state",
+      "received_ml": 39.700611,
+      "error_ml": -0.2993889999999979,
+      "action_duration_s": 4.95,
+      "post_completed_steps": 120,
+      "peak_all_label_spilled_particles": 0,
+      "visible_wall_elapsed_s": 47.46900000004098
+    }
+  ]
+}

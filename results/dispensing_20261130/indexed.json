@@ -1,0 +1,72 @@
+{
+  "audit": "all journals and per-frame SHA/partitions, dose, downstream change, belt and home checked",
+  "mode": "indexed",
+  "frozen_role": "val_candidate",
+  "episodes_verified": 11,
+  "test_lots_passed": 3,
+  "test_lots": 3,
+  "test_cups": 12,
+  "cups_in_tolerance": 12,
+  "max_spill_particles": 0,
+  "max_post_change_particles": 0,
+  "max_change_after_dispatch": 0,
+  "action_seconds_per_pair": [
+    19.2,
+    21.0
+  ],
+  "mean_wall_seconds_per_four_cups": 229.540255166629,
+  "by_position": [
+    {
+      "label": "A1",
+      "doses_ml": [
+        9.684035999999999,
+        9.743084999999999,
+        9.684035999999999
+      ],
+      "min_ml": 9.684035999999999,
+      "max_ml": 9.743084999999999,
+      "mae_ml": 0.29628100000000107,
+      "worst_ml": 0.315964000000001,
+      "in_tolerance": 3
+    },
+    {
+      "label": "B1",
+      "doses_ml": [
+        9.821817,
+        9.723402,
+        9.8415
+      ],
+      "min_ml": 9.723402,
+      "max_ml": 9.8415,
+      "mae_ml": 0.20442700000000022,
+      "worst_ml": 0.2765979999999999,
+      "in_tolerance": 3
+    },
+    {
+      "label": "A2",
+      "doses_ml": [
+        9.920232,
+        9.920232,
+        9.900549
+      ],
+      "min_ml": 9.900549,
+      "max_ml": 9.920232,
+      "mae_ml": 0.08632899999999981,
+      "worst_ml": 0.09945100000000018,
+      "in_tolerance": 3
+    },
+    {
+      "label": "B2",
+      "doses_ml": [
+        10.077696,
+        10.117061999999999,
+        10.117061999999999
+      ],
+      "min_ml": 10.077696,
+      "max_ml": 10.117061999999999,
+      "mae_ml": 0.1039399999999991,
+      "worst_ml": 0.11706199999999889,
+      "in_tolerance": 3
+    }
+  ]
+}

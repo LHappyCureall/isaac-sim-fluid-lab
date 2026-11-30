@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-30",
+  "scope": "engineering extension with a prescribed particle inlet",
+  "provenance": {
+    "recorded_entry_sha256": null,
+    "current_workspace_entry_sha256": "4bbaa26ed6e8c21fef0ef1716fc12199e86909f55400b6030cff06b1a95ea455",
+    "matches_recorded_entry": null
+  },
+  "cup_target_ml": 10,
+  "tolerance_ml": 0.5,
+  "passed": 3,
+  "trials": [
+    {
+      "seed": 301311,
+      "doses_ml": [
+        9.979281,
+        10.058012999999999,
+        10.077696,
+        10.018647,
+        9.979281,
+        10.018647,
+        9.920232,
+        10.077696,
+        10.03833,
+        9.939915,
+        10.097379,
+        10.058012999999999
+      ],
+      "passed": true,
+      "peak_spill_particles": 0,
+      "bypass_peak_particles": 0,
+      "after_dispatch_change_particles": 0,
+      "refills": [
+        {
+          "tube_before_ml": 16.553403,
+          "tube_after_ml": 56.687039999999996,
+          "added_ml": 40.13363699999999
+        },
+        {
+          "tube_before_ml": 16.691184,
+          "tube_after_ml": 56.687039999999996,
+          "added_ml": 39.995855999999996
+        }
+      ]
+    },
+    {
+      "seed": 301312,
+      "doses_ml": [
+        9.959598,
+        9.900549,
+        10.136745,
+        9.920232,
+        9.920232,
+        9.998963999999999,
+        9.979281,
+        9.998963999999999,
+        9.743084999999999,
+        9.880866,
+        10.136745,
+        10.018647
+      ],
+      "passed": true,
+      "peak_spill_particles": 0,
+      "bypass_peak_particles": 0,
+      "after_dispatch_change_particles": 0,
+      "refills": [
+        {
+          "tube_before_ml": 16.769916,
+          "tube_after_ml": 56.687039999999996,
+          "added_ml": 39.917124
+        },
+        {
+          "tube_before_ml": 16.789599,
+          "tube_after_ml": 56.687039999999996,
+          "added_ml": 39.897441
+        }
+      ]
+    },
+    {
+      "seed": 301313,
+      "doses_ml": [
+        9.880866,
+        9.920232,
+        10.03833,
+        10.058012999999999,
+        9.920232,
+        10.176110999999999,
+        10.018647,
+        10.117061999999999,
+        9.880866,
+        10.077696,
+        10.058012999999999,
+        9.8415
+      ],
+      "passed": true,
+      "peak_spill_particles": 0,
+      "bypass_peak_particles": 0,
+      "after_dispatch_change_particles": 0,
+      "refills": [
+        {
+          "tube_before_ml": 16.789599,
+          "tube_after_ml": 56.687039999999996,
+          "added_ml": 39.897441
+        },
+        {
+          "tube_before_ml": 16.454988,
+          "tube_after_ml": 56.687039999999996,
+          "added_ml": 40.232051999999996
+        }
+      ]
+    }
+  ]
+}
