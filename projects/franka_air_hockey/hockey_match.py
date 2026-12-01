@@ -16,6 +16,7 @@ TOOL = .155
 HEIGHT = .112
 PLAYER_HOME = (.800, 0.)
 PUCK_HOME = (.721, 0., .1062)
+ROBOT_PUCK_HOME = (.450, 0., PUCK_HOME[2])
 ROBOT_HOME_X = .387
 GOAL_HALF_WIDTH = .105
 END_LINES = (.218, .862)
@@ -193,7 +194,8 @@ class Match:
         self.player.set_transforms(player_pose, self.index)
         self.player.set_kinematic_targets(player_pose, self.index)
         self._sync_player_display()
-        self.puck.set_transforms(position(*PUCK_HOME), self.index)
+        serve_spot = ROBOT_PUCK_HOME if self.next_server == "Franka" else PUCK_HOME
+        self.puck.set_transforms(position(*serve_spot), self.index)
         self.puck.set_velocities(np.zeros((1, 6), np.float32), self.index)
 
     def _sync_player_display(self):
@@ -204,14 +206,27 @@ class Match:
 
     def restart(self):
         self.scores = [0, 0]
-        self.notice = "Press ENTER to serve, then move forward to strike."
+        self.server = self.next_server = None
+        self.notice = "Opening serve: Enter for you, F for Franka."
         self.ready()
 
     def serve(self):
         if self.phase in ("ready", "goal", "dead"):
-            self.ready()
-            self.phase = "live"
-            self.notice = "Your serve. Strike the yellow puck."
+            self._start_point(self.next_server or "player")
+
+    def robot_serve(self, y=0.):
+        if self.phase in ("ready", "goal", "dead") and self.next_server != "player":
+            self._start_point("Franka", y)
+
+    def _start_point(self, server, y=0.):
+        self.next_server = server
+        self.ready()
+        self.server = server
+        if server == "Franka" and y:
+            self.puck.set_transforms(position(ROBOT_PUCK_HOME[0], float(y), ROBOT_PUCK_HOME[2]), self.index)
+        self.phase = "live"
+        self.notice = ("Franka serves. Defend with the orange paddle." if server == "Franka"
+                       else "Your serve. Strike the yellow puck.")
 
     def pause(self):
         if self.phase == "live":
@@ -221,7 +236,8 @@ class Match:
 
     def faceoff(self):
         self.ready()
-        self.notice = "Face-off. Press ENTER to serve."
+        side = {"Franka": "Franka to serve", "player": "Your serve", None: "Opening serve"}[self.next_server]
+        self.notice = f"Face-off. {side}. Press Enter to start."
 
     def _dead_ball(self, reason):
         self.phase = "dead"
@@ -300,8 +316,9 @@ class Match:
                 cross_y, cross_z = previous_puck_xyz[1:] + fraction * (disk[1:3] - previous_puck_xyz[1:])
                 if abs(cross_y) <= GOAL_HALF_WIDTH and .097 < cross_z < .132:
                     self.scores[scorer] += 1
+                    self.next_server = "Franka" if scorer == 0 else "player"
                     self.phase = "goal"
-                    self.notice = ("You score!" if scorer == 0 else "Franka scores!") + "  ENTER: next serve"
+                    self.notice = "You score!" if scorer == 0 else "Franka scores!"
                     return
             self._dead_ball("Out past the end rail")
             return

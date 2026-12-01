@@ -3,7 +3,7 @@ import math
 import numpy as np
 
 from hockey_vision import VisionMatch
-from hockey_match import DT, position
+from hockey_match import DT
 from hockey_learning import ACTIONS, BASE, CONTEXTS, HumanJournal, PointLearner, context
 
 
@@ -36,13 +36,10 @@ class TacticalMatch(VisionMatch):
         super().restart()
         self._event("new_match")
 
-    def serve(self):
-        if self.phase not in ("ready","goal","dead"):
-            return
-        super().serve()
+    def _start_point(self, server, y=0.):
+        super()._start_point(server, y)
         self.point_open = True
         self.point_number += 1
-        self.server = "player"
         self.action = self.ctx = self.reason = None
         self.stroke_seconds = .29
         self.swings = 0
@@ -52,18 +49,9 @@ class TacticalMatch(VisionMatch):
         self.returned = False
         self.measure_at = None
         self.score_start = self.scores.copy()
-        self._event("point_start",score=self.score_start)
-
-    def robot_serve(self, y=0.):
-        if self.phase not in ("ready","goal","dead"):
-            return
-        self.serve()
-        self.server = "Franka"
-        # Face-off placement only. The stationary puck must be struck physically.
-        self.puck.set_transforms(position(.450,float(y),.1062), self.index)
-        self.puck.set_velocities(np.zeros((1,6),np.float32), self.index)
-        self.notice = "Franka serves. Defend with the orange paddle."
-        self._event("robot_faceoff",y=float(y))
+        self._event("point_start", score=self.score_start, server=server)
+        if server == "Franka":
+            self._event("robot_faceoff", y=float(y))
 
     def _event(self, name, **fields):
         if self.journal is not None:

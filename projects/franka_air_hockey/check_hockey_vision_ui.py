@@ -150,9 +150,29 @@ def acceptance(game, controls, dest, clock_type):
     # Exercise the same recorder as human games in an isolated temporary directory.
     import tempfile
     from pathlib import Path
-    from hockey_match import position, PUCK_HOME
+    from hockey_match import position, PUCK_HOME, ROBOT_PUCK_HOME
+
+    def force_terminal(xyz, velocity, phase):
+        game.puck.set_transforms(position(*xyz), game.index)
+        game.puck.set_velocities(np.array([[*velocity,0.,0.,0.]], np.float32), game.index)
+        for _ in range(60):
+            game.step()
+            if game.phase != "live":
+                break
+        assert game.phase == phase and not game.point_open, (game.phase, game.scores)
+
+    def automatic_serve(server, spot):
+        previous = game.point_number
+        score = game.scores.copy()
+        clock.frame(game, controls)
+        assert game.phase == "live" and game.point_open and game.point_number == previous + 1
+        assert game.server == server and game.scores == score and not game.seen
+        assert np.allclose(game.puck.get_transforms()[0,:3], spot, atol=.0001)
+        assert np.allclose(game.puck.get_velocities(), 0., atol=.0001)
+
     with tempfile.TemporaryDirectory(dir=dest.parent if dest else None) as temp:
         game.configure(game.defaults, temp)
+        tap(kb.N)
         tap(kb.F)
         assert game.server == "Franka" and game.phase == "live"
         for _ in range(720):
@@ -163,60 +183,68 @@ def acceptance(game, controls, dest, clock_type):
             game.faceoff()
         first = game.last_point
         assert first["swings"] >= 1 and first["contacts"][1] and first["outgoing_velocity_xy_m_s"]
-        tap(kb.R)
+        tap(kb.N)
         tap(kb.ENTER)
         # Independent scoring fixture; no strategy is credited for this own goal.
-        game.puck.set_transforms(position(.240, .04, .1062), game.index)
-        game.puck.set_velocities(np.array([[-.45,0,0,0,0,0]],np.float32),game.index)
-        for _ in range(40):
+        force_terminal((.240, .04, .1062), (-.45,0.,0.), "goal")
+        assert game.scores == [1,0] and game.last_point["outcome"] == "loss" and game.last_point["action"] is None
+        automatic_serve("Franka", ROBOT_PUCK_HOME)
+        for _ in range(480):
             game.step()
-            if not game.point_open:
+            if game.hit_counts[1] and game.puck.get_transforms()[0,0] > .565:
                 break
-        assert game.last_point["outcome"] == "loss" and game.last_point["action"] is None
-        tap(kb.ENTER)
-        tap(kb.P)
-        tap(kb.R)
-        # Reproduce a flyout mid-point after a tactic was selected. Journal
-        # it exactly once, then recover through the ordinary interactive loop.
+        assert game.point_open and game.hit_counts[1] and game.puck.get_transforms()[0,0] > .565
+        force_terminal((.832,.078,.1062), (.45,0.,0.), "goal")
+        assert game.scores == [1,1] and game.last_point["outcome"] == "win"
+        # F cannot take service from the player, even before the frame auto-serves.
         tap(kb.F)
-        for _ in range(220):
-            game.step()
-            if game.action is not None:
-                break
-        assert game.action is not None and game.point_open
+        assert game.phase == "goal"
+        automatic_serve("player", PUCK_HOME)
+        result["conceding_side_serves"] = {"after_1_0":"Franka", "robot_hit_across_center":True,
+                                           "after_1_1":"player", "wrong_side_F_blocked":True}
         score_before = game.scores.copy()
         counted_before = sum(n for wins, n in game.learner.counts.values())
-        number_before = game.point_number
-        game.puck.set_transforms(position(.65,0.,.1062),game.index)
-        game.puck.set_velocities(np.array([[0.,0.,1.5,0.,0.,0.]],np.float32),game.index)
-        for _ in range(60):
-            game.step()
-            if game.phase == "dead":
-                break
-        assert game.phase == "dead" and game.last_point["dead_reason"] == "Puck flew off the rink"
-        clock.frame(game,controls)
-        assert game.phase == "live" and game.server == "player" and game.point_number == number_before + 1
+        force_terminal((.65,0.,.1062), (0.,0.,1.5), "dead")
+        assert game.last_point["dead_reason"] == "Puck flew off the rink"
+        automatic_serve("player", PUCK_HOME)
+        replay_number = game.point_number
         assert game.scores == score_before and sum(n for wins, n in game.learner.counts.values()) == counted_before
-        assert np.allclose(game.puck.get_transforms()[0,:3], PUCK_HOME, atol=.0001)
-        assert np.allclose(game.puck.get_velocities(), 0., atol=.0001) and not game.seen
         key(kb.W, True)
         try:
             for _ in range(60):
                 clock.frame(game,controls)
                 if game.hit_counts[0]:
                     break
-            assert game.hit_counts[0] and game.point_number == number_before + 1
+            assert game.hit_counts[0] and game.point_number == replay_number
         finally:
             key(kb.W, False)
+        tap(kb.P)
         tap(kb.R)
+        tap(kb.F)
+        assert game.phase == "ready" and game.next_server == "player"
         result["flyout_auto_reserve"] = {"score_before":score_before, "score_after":game.scores.copy(),
                                           "learning_count_delta":0,"fresh_player_hit":True}
+        tap(kb.N)
+        tap(kb.F)
+        for _ in range(240):
+            game.step()
+            if game.action is not None:
+                break
+        assert game.point_open and game.action is not None
+        counted_before = sum(n for wins, n in game.learner.counts.values())
+        force_terminal((.65,0.,.1062), (0.,0.,1.5), "dead")
+        automatic_serve("Franka", ROBOT_PUCK_HOME)
+        assert sum(n for wins, n in game.learner.counts.values()) == counted_before
+        tap(kb.R)
         log = game.journal.path
         game.close_recording()
         points = [json.loads(line) for line in (log/"points.jsonl").read_text().splitlines()]
         events = [json.loads(line) for line in (log/"events.jsonl").read_text().splitlines()]
-        assert len(points)==5 and len({r["point"] for r in points})==5
-        assert [r["outcome"] for r in points[2:]] == ["aborted", "dead", "aborted"]
+        assert len(points)==7 and len({r["point"] for r in points})==7
+        assert [r["outcome"] for r in points[1:]] == ["loss","win","dead","aborted","dead","aborted"]
+        starts = [(e["point"],e["server"]) for e in events if e["event"] == "point_start"]
+        assert starts == [(r["point"],r["server"]) for r in points]
+        assert [r["server"] for r in points] == ["Franka","player","Franka","player","player","Franka","Franka"]
         assert {"robot_faceoff","point_start","swing","sample","contact","impact","after_robot_contact","point_end"} <= {e["event"] for e in events}
         assert first["impacts"][0]["peak_normal_n"] > 0 and first["impacts"][0]["normal_impulse_ns"] > 0
         result["recording_fixture"] = {"points":len(points), "serve_action":first["action"],

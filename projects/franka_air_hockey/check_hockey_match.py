@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import time
 import numpy as np
-from hockey_match import DT, HEIGHT, PLAYER_MIN, PLAYER_MAX, PLAYER_HOME, position
+from hockey_match import DT, HEIGHT, PLAYER_MIN, PLAYER_MAX, PLAYER_HOME, ROBOT_PUCK_HOME, position
 
 
 def acceptance(game, controls, dest, clock_type):
@@ -64,13 +64,26 @@ def acceptance(game, controls, dest, clock_type):
 
     # Short approach fixtures verify both score lines, frozen scoring and re-serve.
     game.restart()
-    for x, vx, score in [(.247,-.35,[1,0]),(.832,.35,[1,1])]:
+    servers = []
+    for x, vx, score, due in [(.247,-.35,[1,0],"Franka"), (.247,-.35,[2,0],"Franka"),
+                              (.832,.35,[2,1],"player")]:
         game.serve()
         game.puck.set_transforms(position(x, .078, .1062),game.index)
         game.puck.set_velocities(np.array([[vx,0,0,0,0,0]],np.float32),game.index)
         for _ in range(110):
             game.step()
         assert game.phase=="goal" and game.scores==score,(game.phase,game.scores,score)
+        assert game.next_server == due
+        servers.append(due)
+        if due == "Franka":
+            game.serve()
+            assert game.server == due and np.allclose(game.puck.get_transforms()[0,:3], ROBOT_PUCK_HOME)
+            for _ in range(360):
+                game.step()
+                if game.hit_counts[1] and game.puck.get_transforms()[0,0] > .565:
+                    break
+            assert game.hit_counts[1] and game.puck.get_transforms()[0,0] > .565
+    result["servers_after_consecutive_goals"] = servers
     result["successive_goal_fixture_scores"] = game.scores.copy()
     # Each placement is followed by a real PhysX step. A short, playable hop
     # and a shot passing over an end rail must have different outcomes.
@@ -79,7 +92,7 @@ def acceptance(game, controls, dest, clock_type):
     game.puck.set_velocities(np.array([[0.,0.,.35,0.,0.,0.]], np.float32), game.index)
     for _ in range(24):
         game.step()
-    assert game.phase == "live" and game.scores == [1, 1]
+    assert game.phase == "live" and game.scores == score
     result["short_hop_in_play"] = True
     exits = {}
     for name, xyz, velocity in (
@@ -97,11 +110,11 @@ def acceptance(game, controls, dest, clock_type):
             game.step()
             if game.phase != "live":
                 break
-        assert game.phase == "dead" and game.scores == [1, 1], (name, game.phase, game.scores)
+        assert game.phase == "dead" and game.scores == score, (name, game.phase, game.scores)
         exits[name] = game.dead_reason
     result["dead_ball_fixtures"] = exits
     game.serve()
-    assert game.phase=="live" and game.scores==[1,1] and game.hit_counts==[0,0]
+    assert game.phase=="live" and game.scores==score and game.hit_counts==[0,0]
     game.restart()
     assert game.phase=="ready" and game.scores==[0,0]
     if controls:

@@ -47,8 +47,7 @@ class Controls:
         self.last_axes = (0, 0)
         self.move_buttons = {}
         self.actions = {key.ENTER: "serve", key.P: "pause", key.R: "faceoff", key.N: "restart"}
-        if hasattr(match, "robot_serve"):
-            self.actions[key.F] = "robot_serve"
+        self.actions[key.F] = "robot_serve"
         self.sub = self.input.subscribe_to_keyboard_events(self.keyboard,self.key_event)
         self.window = ui.Window("Air Hockey | Match", width=570, height=195)
         with self.window.frame:
@@ -58,10 +57,8 @@ class Controls:
                     self.state = ui.Label("")
                 self.hint = ui.Label("", height=20)
                 with ui.HStack(height=28, spacing=4):
-                    buttons = [("Serve [Enter]","serve"),("Pause [P]","pause"),
+                    buttons = [("Serve [Enter]","serve"),("Franka opens [F]", "robot_serve"),("Pause [P]","pause"),
                                ("Face-off [R]","faceoff"),("New match [N]","restart")]
-                    if hasattr(match, "robot_serve"):
-                        buttons.insert(1, ("Franka serve [F]", "robot_serve"))
                     for title,action in buttons:
                         ui.Button(title,clicked_fn=lambda cmd=action: self.queue.append(cmd))
                 with ui.HStack(height=28, spacing=4):
@@ -179,12 +176,12 @@ class FrameClock:
         else:
             self.budget = 0.
             controls.clear_movement()
-        if match.phase == "dead":
-            # The scoring/recording step has closed this point. Use the normal
-            # serve path to reset both paddles, disk velocity and vision history.
-            reason = match.dead_reason
+        if match.phase in ("goal", "dead"):
+            # The old point has been journaled. A scorer changes service to
+            # the conceding side; an unscored dead ball repeats the same serve.
+            end_notice = match.notice
             match.serve()
-            match.notice = f"{reason}. Your serve - strike the yellow puck."
+            match.notice = f"{end_notice} {match.notice}"
             self.budget = 0.
             controls.clear_movement()
         controls.refresh()
