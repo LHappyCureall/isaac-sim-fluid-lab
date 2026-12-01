@@ -4,7 +4,7 @@
 
 [按主题查看实验与结果](docs/EXPERIMENT_CATALOG_20261201.md) · [随机礁避障、铺缆与行走的通过和失败记录](docs/REEF_RESEARCH_20261201.md)
 
-**[和 Franka 打空气曲棍球](docs/FRANKA_AIR_HOCKEY.md)**：用键盘与相机视觉对手对打，也可以让 Franka 发球。每一分的输赢在本机更新打法偏好。附 136 个脚本对局的力度、方向与得分测试结果。
+用 WASD 控制橙色球拍，与通过相机追踪冰球的 Franka 对打。真人对局在本机更新选招偏好。[观看对战演示](#空气曲棍球对战演示) · [启动游戏与查看测试结果](docs/FRANKA_AIR_HOCKEY.md)
 
 Franka 在匀速传送带上连续分装 10 mL。三个独立初态的 12 杯全部进入 ±0.5 mL，最大绝对误差 0.178 mL。另有 8 杯和 12 杯的补水工位测试。[流水线实验与逐杯结果](docs/DISPENSING_20261130.md)
 
@@ -179,3 +179,13 @@ V5评分已用于2026-11-23的剂量窗口，没有用来重选V4。规则仍是
 - [外部依赖与资源来源](THIRD_PARTY_NOTICES.md)
 
 普通 Python 可运行 `python tools/check_release.py` 做源码语法、发布范围与结果摘要检查；它不代替 Isaac Sim GPU 运行验证。
+
+## 空气曲棍球对战演示
+
+| 玩家视角 | 连续对打 · 点击动画观看 MP4 |
+| :---: | :---: |
+| <img src="docs/images/franka_air_hockey_player_view.png" width="310" alt="橙色玩家球拍、黄色冰球和蓝色 Franka 球拍"> | <a href="docs/demos/franka_air_hockey_match.mp4"><img src="docs/demos/franka_air_hockey_match_preview.gif" width="540" alt="橙色球拍发球，Franka 接球；侧栏同步显示 WASD 输入和双方触球次数"></a> |
+
+这 11 秒来自同一分。脚本模拟玩家的 WASD 操作，橙色球拍先发球，Franka 通过顶视相机追踪黄色冰球。亮起的键对应当时的输入，两侧数字是本分各自的触球次数。
+
+[下载 MP4（11 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_air_hockey_match.mp4) · [在 Isaac Sim 里和 Franka 对打](docs/FRANKA_AIR_HOCKEY.md)

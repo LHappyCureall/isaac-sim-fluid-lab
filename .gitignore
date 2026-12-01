@@ -8,11 +8,13 @@ __pycache__/
 *.usdc
 *.mp4
 !docs/demos/continuous_001.mp4
+!docs/demos/franka_air_hockey_match.mp4
 *.mov
 *.log
 *_frames/
 robot_pour_video_*/
 droplet_out/
+human_sessions/
 _cache/
 *.jsonl
 *.jsonl.gz
