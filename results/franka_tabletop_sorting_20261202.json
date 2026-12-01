@@ -1,0 +1,109 @@
+{
+  "source": "UMI-inspired tabletop task in Isaac Sim",
+  "camera": {
+    "samples": 144,
+    "missed_train": 0,
+    "validation_total": 36,
+    "validation_correct": 36,
+    "validation_missing": 0,
+    "mean_localization_mm": 0.5161377087199381,
+    "worst_localization_mm": 1.5252113789505461
+  },
+  "catalog_counts": {
+    "brick_2x2": 3,
+    "orange": 3,
+    "pingpong": 3,
+    "brick_2x3": 3,
+    "apple": 3,
+    "lime": 3,
+    "brick_1x2": 3,
+    "eraser": 3,
+    "baseball": 3,
+    "small_carton": 3,
+    "plum": 3,
+    "wood_block": 3
+  },
+  "release_y_m": {
+    "round": 0.032,
+    "box": 0.055
+  },
+  "validation": {
+    "scenes": 2,
+    "scene_pass": 2,
+    "objects": 12,
+    "detected": 12,
+    "classified": 12,
+    "lifted": 12,
+    "dynamic": 12,
+    "outside_release": 12,
+    "correct_bin_and_stable": 12,
+    "passed": 12,
+    "mean_physics_s": 29.1,
+    "mean_wall_s": 11.14
+  },
+  "test": {
+    "scenes": 6,
+    "scene_pass": 6,
+    "objects": 36,
+    "detected": 36,
+    "classified": 36,
+    "lifted": 36,
+    "dynamic": 36,
+    "outside_release": 36,
+    "correct_bin_and_stable": 36,
+    "passed": 36,
+    "mean_physics_s": 29.1,
+    "mean_wall_s": 11.01
+  },
+  "latency_50ms": {
+    "delayed": {
+      "scenes": 2,
+      "scene_pass": 0,
+      "objects": 12,
+      "detected": 12,
+      "classified": 12,
+      "lifted": 12,
+      "dynamic": 4,
+      "outside_release": 4,
+      "correct_bin_and_stable": 12,
+      "passed": 4,
+      "mean_physics_s": 29.1,
+      "mean_wall_s": 11.05
+    },
+    "compensated": {
+      "scenes": 2,
+      "scene_pass": 1,
+      "objects": 12,
+      "detected": 12,
+      "classified": 12,
+      "lifted": 12,
+      "dynamic": 11,
+      "outside_release": 11,
+      "correct_bin_and_stable": 12,
+      "passed": 11,
+      "mean_physics_s": 29.1,
+      "mean_wall_s": 11.16
+    }
+  },
+  "passed_per_type": {
+    "baseball": 3,
+    "orange": 3,
+    "apple": 3,
+    "pingpong": 3,
+    "lime": 3,
+    "plum": 3,
+    "brick_2x2": 3,
+    "brick_2x3": 3,
+    "brick_1x2": 3,
+    "eraser": 3,
+    "small_carton": 3,
+    "wood_block": 3
+  },
+  "physical_toss_attempts": 108,
+  "screened_free_flight_mm": [
+    74.5,
+    94.71
+  ],
+  "model_sha256": "ec2f72d2cd202598235fd1c717ef6a68120cedee8793dd13ad5323f615be7324",
+  "frozen_utc": "2026-12-01T17:00:33.118786+00:00"
+}

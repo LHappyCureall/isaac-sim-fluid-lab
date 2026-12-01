@@ -1,5 +1,9 @@
 # 学习记录
 
+## 2026-12-02　UMI 桌面动态分筐
+
+Franka 按轮廓把 12 种轻物投进圆筐或方筐。正式独立测试 6 桌、36 次，全部满足双指抬升、筐外松手、自由飞行和落稳。另加 50 ms 开爪延迟时同一组布局动态投放通过 4/12，提前补偿后 11/12；两组最终都 12/12 入筐。[播放、训练与边界](../training_lab/tabletop_sorting/README.md) · [验收摘要](../results/franka_tabletop_sorting_20261202.json)
+
 ## 2026-12-02　空杯抓偏恢复持续训练
 
 用 36 次首次抓取拟合抓前纠偏。在 12 个独立桌面布局中，三杯整单通过从 6/12 提高到 12/12，倒杯订单从 6 降至 0。24 次纠偏发生在夹爪接触杯子之前。每轮新增训练样本，验证和测试布局单独生成。[实验说明](../training_lab/cup_handling/vision_training/ADAPTIVE_REGRASP.md) · [验收摘要](../results/franka_cup_regrasp_20261202.json)
