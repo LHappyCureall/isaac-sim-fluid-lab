@@ -1,5 +1,9 @@
 # 学习记录
 
+## 2026-12-02　随机数量空杯搬运
+
+每单在桌面随机放置 1–5 只带把手的空杯。四轮共收集 117 次首抓测量，最后一轮把首抓后能否稳定摆放也用于训练。最终启用的三杯基准策略在另外 15 单中通过 14/15，放稳 44/45 杯，1 单出现倾倒。[本机训练方法](../training_lab/cup_handling/vision_training/RANDOM_CUPS.md) · [逐杯数成绩](../results/franka_random_cups_20261202.json)
+
 ## 2026-12-02　UMI 桌面动态分筐
 
 Franka 按轮廓把 12 种轻物投进圆筐或方筐。正式独立测试 6 桌、36 次，全部满足双指抬升、筐外松手、自由飞行和落稳。另加 50 ms 开爪延迟时同一组布局动态投放通过 4/12，提前补偿后 11/12；两组最终都 12/12 入筐。[播放、训练与边界](../training_lab/tabletop_sorting/README.md) · [验收摘要](../results/franka_tabletop_sorting_20261202.json)

@@ -2,6 +2,8 @@
 
 ## 进入版本管理
 
+随机空杯订单通过 `tools/random_cups_bundle.py` 收录训练入口、操作说明、最终启用的策略及冻结后的独立考试汇总。原始订单、抓取观测和未采用的候选保存在本机。
+
 三杯搬运的源码、相机图和三单实测由 `tools/cup_orders_bundle.py` 同步。原灌装实验归入 `projects/franka_cup_orders/archive/filling_20261201/`。逐步物理采样保存在本机。
 
 马克杯灌装摆盘工位通过 `tools/cup_cell_bundle.py` 同步实验代码、使用说明、选定的夹持参数和独立测试摘要。SDK 内的杯子网格、机器人资产及逐步记录留在本地。

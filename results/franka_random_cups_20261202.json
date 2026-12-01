@@ -1,0 +1,304 @@
+{
+  "protocol": "random_empty_cups_v1",
+  "finished": "2026-12-01T17:35:12.526556+00:00",
+  "rounds": [
+    {
+      "run": "round_000001",
+      "parent": "three_cup_champion",
+      "new_samples": 30,
+      "cumulative_samples": 30,
+      "train": {
+        "orders": 10,
+        "passed": 4,
+        "tipped": 4,
+        "placed": 23,
+        "requested": 30,
+        "mean_physics_s": 30.05,
+        "mean_wall_s": 9.672
+      },
+      "validation": {
+        "parent": {
+          "orders": 5,
+          "passed": 2,
+          "tipped": 0,
+          "placed": 12,
+          "requested": 15,
+          "mean_physics_s": 25.602,
+          "mean_wall_s": 8.022
+        },
+        "candidate": {
+          "orders": 5,
+          "passed": 2,
+          "tipped": 1,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 26.702,
+          "mean_wall_s": 8.462
+        }
+      },
+      "test": {
+        "parent": {
+          "orders": 5,
+          "passed": 4,
+          "tipped": 1,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 27.945,
+          "mean_wall_s": 8.831
+        },
+        "candidate": {
+          "orders": 5,
+          "passed": 4,
+          "tipped": 0,
+          "placed": 14,
+          "requested": 15,
+          "mean_physics_s": 27.945,
+          "mean_wall_s": 8.841
+        }
+      },
+      "promoted": false,
+      "threshold_mm": 12.0,
+      "risk_definition": "lift_or_tip"
+    },
+    {
+      "run": "round_000002",
+      "parent": "three_cup_champion",
+      "new_samples": 27,
+      "cumulative_samples": 57,
+      "train": {
+        "orders": 10,
+        "passed": 2,
+        "tipped": 6,
+        "placed": 17,
+        "requested": 30,
+        "mean_physics_s": 27.3,
+        "mean_wall_s": 8.93
+      },
+      "validation": {
+        "parent": {
+          "orders": 5,
+          "passed": 5,
+          "tipped": 0,
+          "placed": 15,
+          "requested": 15,
+          "mean_physics_s": 26.773,
+          "mean_wall_s": 8.447
+        },
+        "candidate": {
+          "orders": 5,
+          "passed": 4,
+          "tipped": 0,
+          "placed": 14,
+          "requested": 15,
+          "mean_physics_s": 25.673,
+          "mean_wall_s": 8.119
+        }
+      },
+      "test": {
+        "parent": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 2,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 27.06,
+          "mean_wall_s": 8.55
+        },
+        "candidate": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 2,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 28.16,
+          "mean_wall_s": 8.922
+        }
+      },
+      "promoted": false,
+      "threshold_mm": 12.0,
+      "risk_definition": "lift_or_tip"
+    },
+    {
+      "run": "round_000003",
+      "parent": "three_cup_champion",
+      "new_samples": 30,
+      "cumulative_samples": 87,
+      "train": {
+        "orders": 10,
+        "passed": 3,
+        "tipped": 3,
+        "placed": 25,
+        "requested": 30,
+        "mean_physics_s": 33.35,
+        "mean_wall_s": 10.778
+      },
+      "validation": {
+        "parent": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 1,
+          "placed": 14,
+          "requested": 15,
+          "mean_physics_s": 25.888,
+          "mean_wall_s": 8.075
+        },
+        "candidate": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 0,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 25.888,
+          "mean_wall_s": 8.159
+        }
+      },
+      "test": {
+        "parent": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 0,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 25.888,
+          "mean_wall_s": 8.106
+        },
+        "candidate": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 0,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 25.888,
+          "mean_wall_s": 8.144
+        }
+      },
+      "promoted": false,
+      "threshold_mm": 12.0,
+      "risk_definition": "lift_or_tip"
+    },
+    {
+      "run": "round_000004",
+      "parent": "three_cup_champion",
+      "new_samples": 30,
+      "cumulative_samples": 117,
+      "train": {
+        "orders": 10,
+        "passed": 1,
+        "tipped": 5,
+        "placed": 19,
+        "requested": 30,
+        "mean_physics_s": 33.35,
+        "mean_wall_s": 10.689
+      },
+      "validation": {
+        "parent": {
+          "orders": 5,
+          "passed": 2,
+          "tipped": 1,
+          "placed": 12,
+          "requested": 15,
+          "mean_physics_s": 26.845,
+          "mean_wall_s": 8.419
+        },
+        "candidate": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 1,
+          "placed": 12,
+          "requested": 15,
+          "mean_physics_s": 26.917,
+          "mean_wall_s": 8.559
+        }
+      },
+      "test": {
+        "parent": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 1,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 27.873,
+          "mean_wall_s": 8.841
+        },
+        "candidate": {
+          "orders": 5,
+          "passed": 3,
+          "tipped": 1,
+          "placed": 13,
+          "requested": 15,
+          "mean_physics_s": 28.017,
+          "mean_wall_s": 8.878
+        }
+      },
+      "promoted": false,
+      "threshold_mm": 9.0,
+      "risk_definition": "lift_tip_or_first_delivery"
+    }
+  ],
+  "champion": "three_cup_champion",
+  "champion_sha": "b68ee634f775566ef995d8c4021b32ca043ad0407754999b4e7f015cae2f94aa",
+  "exam": {
+    "orders": 15,
+    "passed": 14,
+    "tipped": 1,
+    "placed": 44,
+    "requested": 45,
+    "mean_physics_s": 26.231,
+    "mean_wall_s": 8.22
+  },
+  "exam_by_cup_count": {
+    "1": {
+      "orders": 3,
+      "passed": 3,
+      "tipped": 0,
+      "placed": 3,
+      "requested": 3,
+      "mean_physics_s": 8.839,
+      "mean_wall_s": 2.969
+    },
+    "2": {
+      "orders": 3,
+      "passed": 3,
+      "tipped": 0,
+      "placed": 6,
+      "requested": 6,
+      "mean_physics_s": 16.969,
+      "mean_wall_s": 5.412
+    },
+    "3": {
+      "orders": 3,
+      "passed": 2,
+      "tipped": 1,
+      "placed": 8,
+      "requested": 9,
+      "mean_physics_s": 27.65,
+      "mean_wall_s": 8.662
+    },
+    "4": {
+      "orders": 3,
+      "passed": 3,
+      "tipped": 0,
+      "placed": 12,
+      "requested": 12,
+      "mean_physics_s": 34.544,
+      "mean_wall_s": 10.703
+    },
+    "5": {
+      "orders": 3,
+      "passed": 3,
+      "tipped": 0,
+      "placed": 15,
+      "requested": 15,
+      "mean_physics_s": 43.153,
+      "mean_wall_s": 13.354
+    }
+  },
+  "layouts": {
+    "scattered": 4,
+    "neighbors": 6,
+    "near_edge": 5
+  },
+  "journal_sha": "5f0c5cbe17c17b4f0b24923e7e54c71992b00123cc1df35db2ce2124d5bdaea7",
+  "failed_exam_orders": 1,
+  "checkpoint_file": "training_lab/cup_handling/vision_training/models/regrasp_candidate_20261202.json"
+}

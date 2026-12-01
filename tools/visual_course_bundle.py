@@ -35,6 +35,8 @@ def prepare(workspace):
     recorded = workspace / "training_lab/runs/cup_handling/adaptive_regrasp/round_000001"
     files.extend(((ADAPTIVE_RESULT, (recorded / "reviewed.json").read_bytes()),
                   (ADAPTIVE_MODEL, (recorded / "candidate.json").read_bytes())))
+    from random_cups_bundle import prepare as prepare_random_cups
+    files.extend(prepare_random_cups(workspace))
     return files
 
 
@@ -98,3 +100,5 @@ def check(repo):
             assert 3*m["passed"] <= m["placed"] <= 3*n
         gates.append(candidate["passed"] > parent["passed"] and candidate["tipped"] < parent["tipped"])
     assert review["promoted"] == all(gates)
+    from random_cups_bundle import check as check_random_cups
+    check_random_cups(repo)
