@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-01",
+  "platform": "Isaac Sim 6.2.0, headless PhysX with RGB rendering",
+  "opponent": "stationary orange paddle",
+  "role": {
+    "old_check": "RailGuardMatch",
+    "new_check": "RescueMatch"
+  },
+  "design": "Six mirrored fixtures per role, up to 3 simulated seconds. The four rear fixtures start during retraction. Controls start with the striker at home.",
+  "metrics": {
+    "returned": "After a blue contact the puck crossed x=0.565 m on the table toward orange at vx > 0.05 m/s.",
+    "conceded": "Orange scored within the observation window, regardless of last touch.",
+    "own_goal": "Orange scored with blue as last recorded contact.",
+    "backward_contact": "Before the first clearance, a blue contact began with post-step vx < -0.05 m/s."
+  },
+  "check_by_fixture": {
+    "old_check": {
+      "rest": {
+        "returned": 0,
+        "conceded": 2,
+        "own_goal": 2,
+        "backward_contact": 2,
+        "shots": 2
+      },
+      "rolling": {
+        "returned": 0,
+        "conceded": 2,
+        "own_goal": 2,
+        "backward_contact": 2,
+        "shots": 2
+      },
+      "deep": {
+        "returned": 0,
+        "conceded": 0,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      },
+      "fast": {
+        "returned": 0,
+        "conceded": 2,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      },
+      "center_control": {
+        "returned": 2,
+        "conceded": 0,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      },
+      "rail_control": {
+        "returned": 2,
+        "conceded": 0,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      }
+    },
+    "new_check": {
+      "rest": {
+        "returned": 2,
+        "conceded": 0,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      },
+      "rolling": {
+        "returned": 2,
+        "conceded": 0,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      },
+      "deep": {
+        "returned": 2,
+        "conceded": 0,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      },
+      "fast": {
+        "returned": 0,
+        "conceded": 2,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      },
+      "center_control": {
+        "returned": 2,
+        "conceded": 0,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      },
+      "rail_control": {
+        "returned": 2,
+        "conceded": 0,
+        "own_goal": 0,
+        "backward_contact": 0,
+        "shots": 2
+      }
+    }
+  },
+  "rescue_controller_sha256": "54b44d58d26d4cc6856eb4477cd54d673edcc18ce09931b58e244fbb957540d9",
+  "original_rail_suite": {
+    "conditions": 16,
+    "reference": "hockey_rail_defense_20261201.json",
+    "new_returned": 13,
+    "new_conceded": 0,
+    "new_own_goal": 0
+  }
+}
