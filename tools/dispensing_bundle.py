@@ -111,13 +111,27 @@ def refill_result(data, name):
                 cup_target_ml=10, tolerance_ml=.5, passed=summary["passed"], trials=rows)
 
 
+# Active station/variable inputs grew a per-cup radius and a different tilt schedule.
+# Keep the byte-verified November experiment in its original module namespace.
+DECEMBER_VARIANTS = {
+    LINE + "line_motion.py": "af7da0f00a45d7b7794e155558dd9539eb0980725e69985ca4eb7e33b59ebeb6",
+    LINE + "line_liquid.py": "0b5d1a0a050cf59ed899f2ed9fe9c7c0747412c9efd26c78cf4b72b254e4a900",
+}
+
+
 def collect(root):
     inputs = {}
     for name in (*PYTHON, *RESULT_FILES, *EXTRA_INPUTS):
         path = (root / name).resolve()
         if not path.is_relative_to(root):
             raise ValueError("Outside publication source root: " + name)
-        inputs[name] = path.read_bytes()
+        raw = path.read_bytes()
+        if name in DECEMBER_VARIANTS and digest(raw) == DECEMBER_VARIANTS[name]:
+            snapshot = (root / LINE / "archives/20261130" / path.name).resolve()
+            if not snapshot.is_relative_to(root):
+                raise ValueError("Outside publication source root: " + name)
+            raw = snapshot.read_bytes()
+        inputs[name] = raw
     output = {dest: public_python(name, inputs[name]) for name, dest in PYTHON.items()}
     for name, dest in RESULT_FILES.items():
         output[dest] = encoded(json.loads(inputs[name])) if dest.endswith(".json") else inputs[name]

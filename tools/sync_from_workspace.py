@@ -1295,6 +1295,8 @@ def prepare_sync(workspace):
     prepared.extend(prepare_dispensing(root, PROJECT_ROOT))
     from hockey_bundle import prepare as prepare_hockey
     prepared.extend(prepare_hockey(root))
+    from case_catalog_bundle import prepare as prepare_catalog
+    prepared.extend(prepare_catalog(root, PROJECT_ROOT))
     return prepared
 
 

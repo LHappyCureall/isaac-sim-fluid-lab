@@ -1,0 +1,114 @@
+{
+  "coh10": {
+    "samples": 3,
+    "last_t_s": 0.733,
+    "z_min_m": 0.02,
+    "z_max_m": 1.005,
+    "max_radial_distance_m": 0.4453
+  },
+  "coh12": {
+    "samples": 3,
+    "last_t_s": 0.733,
+    "z_min_m": 0.0033,
+    "z_max_m": 0.8449,
+    "max_radial_distance_m": 1.1098
+  },
+  "coh14": {
+    "samples": 3,
+    "last_t_s": 0.733,
+    "z_min_m": 0.0222,
+    "z_max_m": 1.1666,
+    "max_radial_distance_m": 0.1784
+  },
+  "crown": {
+    "samples": 4,
+    "last_t_s": 0.7,
+    "z_min_m": 0.0195,
+    "z_max_m": 0.8184,
+    "max_radial_distance_m": 0.5357
+  },
+  "crown2": {
+    "samples": 4,
+    "last_t_s": 0.733,
+    "z_min_m": 0.0231,
+    "z_max_m": 1.1928,
+    "max_radial_distance_m": 0.7594
+  },
+  "crown3": {
+    "samples": 4,
+    "last_t_s": 0.683,
+    "z_min_m": 0.0204,
+    "z_max_m": 0.9891,
+    "max_radial_distance_m": 0.5784
+  },
+  "crown4": {
+    "samples": 3,
+    "last_t_s": 0.683,
+    "z_min_m": 0.0182,
+    "z_max_m": 0.8564,
+    "max_radial_distance_m": 0.5376
+  },
+  "cup": {
+    "samples": 2,
+    "last_t_s": 0.2,
+    "z_min_m": 0.0227,
+    "z_max_m": 0.4061,
+    "max_radial_distance_m": 0.178
+  },
+  "guo_run": {
+    "samples": 4,
+    "last_t_s": 0.2,
+    "z_min_m": 0.0039,
+    "z_max_m": 0.4654,
+    "max_radial_distance_m": 0.3983
+  },
+  "h11": {
+    "samples": 2,
+    "last_t_s": 0.8,
+    "z_min_m": -0.03,
+    "z_max_m": 0.6268,
+    "max_radial_distance_m": 0.1784
+  },
+  "h11v15": {
+    "samples": 2,
+    "last_t_s": 0.8,
+    "z_min_m": 0.0218,
+    "z_max_m": 1.1244,
+    "max_radial_distance_m": 0.3241
+  },
+  "h16": {
+    "samples": 2,
+    "last_t_s": 0.95,
+    "z_min_m": -0.03,
+    "z_max_m": 0.4046,
+    "max_radial_distance_m": 0.1784
+  },
+  "paper_run": {
+    "samples": 4,
+    "last_t_s": 0.783,
+    "z_min_m": 0.0039,
+    "z_max_m": 0.96,
+    "max_radial_distance_m": 0.7746
+  },
+  "spray": {
+    "samples": 3,
+    "last_t_s": 0.65,
+    "z_min_m": -0.03,
+    "z_max_m": 1.0409,
+    "max_radial_distance_m": 0.464
+  },
+  "water": {
+    "samples": 2,
+    "last_t_s": 0.45,
+    "z_min_m": 0.0207,
+    "z_max_m": 0.5087,
+    "max_radial_distance_m": 0.1795
+  },
+  "yokoi_run": {
+    "samples": 4,
+    "last_t_s": 0.7,
+    "z_min_m": 0.0028,
+    "z_max_m": 0.4882,
+    "max_radial_distance_m": 0.6178
+  }
+}

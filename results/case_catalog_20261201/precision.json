@@ -1,0 +1,355 @@
+{
+  "rack_minus6": {
+    "result": {
+      "task": "rack",
+      "case": 0,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2268,
+      "sim_s": 9.45,
+      "passed": true,
+      "metrics": {
+        "carry_min_lift_mm": 99.82700037956238,
+        "release_xy_error_mm": 0.2689422736241282,
+        "seated_z_error_mm": 2.3722648623270004e-05,
+        "min_side_clearance_mm": 2.7253814334486735,
+        "rest_max_speed_mm_s": 0.0,
+        "retreated_mm": 106.96887990176899
+      },
+      "pick_yaw_deg": -6.000000000000001,
+      "plate_tilt_deg": null
+    },
+    "result_sha256": "05102d8ae7e9f6d7599bdd904934e55e85c54dd474b030070b9e0162edb881c6",
+    "trace_sha256": "88a2f4bb75d701656a38094ac24eb6bd0738da8a72c3651e4fff478a11abf533"
+  },
+  "rack_0": {
+    "result": {
+      "probe": null,
+      "task": "rack",
+      "case": 1,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2268,
+      "sim_s": 9.45,
+      "passed": true,
+      "metrics": {
+        "carry_min_lift_mm": 99.82998061180115,
+        "release_xy_error_mm": 0.18192272851244964,
+        "seated_z_error_mm": 1.3709068324985196e-06,
+        "min_side_clearance_mm": 2.812620643176287,
+        "rest_max_speed_mm_s": 0.0,
+        "retreated_mm": 106.96997514887452
+      },
+      "pick_yaw_deg": 0.0,
+      "plate_tilt_deg": null
+    },
+    "result_sha256": "3184c4b71da742ea2d6d69e4861fdd03c8498b8d512c3e22e4579cc472aedda4",
+    "trace_sha256": "bc8a078e5b312a2ac2f0cbcf8093a551df286a10ad436496851547da6503ee6c"
+  },
+  "rack_plus6": {
+    "result": {
+      "probe": null,
+      "task": "rack",
+      "case": 2,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2268,
+      "sim_s": 9.45,
+      "passed": true,
+      "metrics": {
+        "carry_min_lift_mm": 99.83303534984589,
+        "release_xy_error_mm": 0.21262866337934175,
+        "seated_z_error_mm": 1.6272068026346176e-05,
+        "min_side_clearance_mm": 2.7846369243260964,
+        "rest_max_speed_mm_s": 0.0,
+        "retreated_mm": 106.96978143113122
+      },
+      "pick_yaw_deg": 6.000000000000001,
+      "plate_tilt_deg": null
+    },
+    "result_sha256": "a8ec41fef4ee0a74a396d66e886e77b99a9f17ecd48fe9535ac06632b0bc58ca",
+    "trace_sha256": "bdd015b7456c26ad3512298668df0f736159f0a21f694667dfeb5855ce70246e"
+  },
+  "scan_level": {
+    "result": {
+      "probe": "spring",
+      "task": "surface",
+      "case": 0,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2653,
+      "sim_s": 11.054166666666667,
+      "passed": true,
+      "metrics": {
+        "contact_confirmed_before_scan": true,
+        "mean_force_n": 2.9134977860583198,
+        "force_mae_n": 0.08650221394168006,
+        "within_2_to_4_n": 1.0,
+        "peak_force_n": 2.990548849105835,
+        "measured_scan_mm": 79.78372102882369,
+        "contact_fraction": 1.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "214921343fd697f3f7ef3b3d98c88f1b842e99a3ee4b85a42076768b5ce841a6",
+    "trace_sha256": "16b9198a58fcd2002927072665c08a072594355157e595651e392e578aeb914d"
+  },
+  "scan_up": {
+    "result": {
+      "probe": "spring",
+      "task": "surface",
+      "case": 1,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2550,
+      "sim_s": 10.625,
+      "passed": true,
+      "metrics": {
+        "contact_confirmed_before_scan": true,
+        "mean_force_n": 2.560078062443716,
+        "force_mae_n": 0.4399219375562843,
+        "within_2_to_4_n": 1.0,
+        "peak_force_n": 2.7866833906109005,
+        "measured_scan_mm": 79.79902564543606,
+        "contact_fraction": 1.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 1.5000000000000002
+    },
+    "result_sha256": "ea3d24b20b9c0be2d11f17c21fcaa66df4c989624bea8800bc2f0759901aa21e",
+    "trace_sha256": "4297e7ad0e3ef273691d4d238493967da8af7cb89da5c270bdea32cf5581e343"
+  },
+  "scan_down": {
+    "result": {
+      "probe": "spring",
+      "task": "surface",
+      "case": 2,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2749,
+      "sim_s": 11.454166666666666,
+      "passed": true,
+      "metrics": {
+        "contact_confirmed_before_scan": true,
+        "mean_force_n": 3.272800161646775,
+        "force_mae_n": 0.32812413121841694,
+        "within_2_to_4_n": 1.0,
+        "peak_force_n": 3.521466047716589,
+        "measured_scan_mm": 79.75249704312016,
+        "contact_fraction": 1.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": -1.5000000000000002
+    },
+    "result_sha256": "6a019279214850b60b66f3149182d557edbc89991770c8560f4ca4f262cc804b",
+    "trace_sha256": "c2ce65393b5343d6aca3273a34f77976a6d17488d68791f67eaf0f02f7f5af6e"
+  },
+  "rigid_timed": {
+    "result": {
+      "task": "surface",
+      "case": 0,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2160,
+      "sim_s": 9.0,
+      "passed": false,
+      "metrics": {
+        "mean_force_n": 3.002497092882792,
+        "force_mae_n": 5.810830426216126,
+        "within_2_to_4_n": 0.0,
+        "peak_force_n": 256.0445556640625,
+        "measured_scan_mm": 79.95376425566502,
+        "contact_fraction": 0.03194444444444444
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "36e739fc959ce5f11f06626164afc5b942e923009961716410524fda74c3f139",
+    "trace_sha256": "79959d29302710054cef486cc4aeb9453b215dc83472994d60e0fea904da96a1"
+  },
+  "rigid_wait": {
+    "result": {
+      "probe": "rigid",
+      "task": "surface",
+      "case": 0,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 3840,
+      "sim_s": 16.0,
+      "passed": false,
+      "metrics": {
+        "contact_confirmed_before_scan": false,
+        "mean_force_n": 3.427689626150661,
+        "force_mae_n": 5.976243298914698,
+        "within_2_to_4_n": 0.018055555555555554,
+        "peak_force_n": 356.2088928222656,
+        "measured_scan_mm": 79.8809291157339,
+        "contact_fraction": 0.08194444444444444
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "117872c00c9f4552dafb7cf56fe503812b3ea9521578bca54f3e03a4950ab9cf",
+    "trace_sha256": "2f363e5d4708fb34382f00616ba5040f188a07553fa94a73681993a3b5e74287"
+  },
+  "edge_raw_0": {
+    "result": {
+      "probe": "spring",
+      "task": "edge",
+      "case": 0,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2513,
+      "sim_s": 10.470833333333333,
+      "passed": false,
+      "metrics": {
+        "true_edge_x_mm": 479.0,
+        "detected_x_mm": 484.5596293957059,
+        "absolute_error_mm": 5.559629395705922,
+        "peak_force_n": 2.9751899242401123,
+        "contact_confirmed": true,
+        "retreat_height_mm": 32.893746006337736,
+        "final_force_n": 0.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "86d14efe2fddfc3e47733a8d9423c1c337734b8cf32c6dc9ffcc8c84ecf19219",
+    "trace_sha256": "523210f75f272af2983cfb495336cc99e06def6e20c0c8afbc62f7b7d1d12357"
+  },
+  "edge_raw_1": {
+    "result": {
+      "probe": "spring",
+      "task": "edge",
+      "case": 1,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2682,
+      "sim_s": 11.175,
+      "passed": false,
+      "metrics": {
+        "true_edge_x_mm": 493.0,
+        "detected_x_mm": 498.6399450401188,
+        "absolute_error_mm": 5.639945040118777,
+        "peak_force_n": 2.9934301376342773,
+        "contact_confirmed": true,
+        "retreat_height_mm": 32.9092880542988,
+        "final_force_n": 0.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "698eb7ba796c4cc0f7a49a04adb31f0c15b009f67bac0e8cc299e5ee8d11417b",
+    "trace_sha256": "87ca404b777831f968e37a575b06662664e31f6d81dab9660133b6ae00bc172f"
+  },
+  "edge_raw_2": {
+    "result": {
+      "probe": "spring",
+      "task": "edge",
+      "case": 2,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2849,
+      "sim_s": 11.870833333333334,
+      "passed": false,
+      "metrics": {
+        "true_edge_x_mm": 507.0,
+        "detected_x_mm": 512.5631653298915,
+        "absolute_error_mm": 5.56316532989154,
+        "peak_force_n": 3.0062880516052246,
+        "contact_confirmed": true,
+        "retreat_height_mm": 32.92365269011327,
+        "final_force_n": 0.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "975e7f08dd3b120a64badd36786128ba05c607becb715b2525466bf93504a3b4",
+    "trace_sha256": "2ed4ed7084a853456c915bfcc30568d2e7c72d2cb9120f6ff8e5a43a33d79025"
+  },
+  "edge_fresh_0": {
+    "result": {
+      "probe": "spring",
+      "task": "edge",
+      "case": 0,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2729,
+      "sim_s": 11.370833333333334,
+      "passed": true,
+      "metrics": {
+        "true_edge_x_mm": 482.5,
+        "estimated_edge_x_mm": 482.54616181536045,
+        "offset_mm": 5.559629395705883,
+        "sweep_mm_s": 16.0,
+        "detected_x_mm": 488.10579121106633,
+        "absolute_error_mm": 0.046161815360449054,
+        "peak_force_n": 3.0012104511260986,
+        "contact_confirmed": true,
+        "retreat_height_mm": 32.89714320639966,
+        "final_force_n": 0.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "390682ca0f1c6617c25f405b6b5561517b63aa89f4a6782ac69336992a4be0fa",
+    "trace_sha256": "bf014230b5e4dc52965f897795b8966b15cd87d27b68a803457587e1cceafe2f"
+  },
+  "edge_fresh_1": {
+    "result": {
+      "probe": "spring",
+      "task": "edge",
+      "case": 1,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2772,
+      "sim_s": 11.55,
+      "passed": true,
+      "metrics": {
+        "true_edge_x_mm": 500.49999999999994,
+        "estimated_edge_x_mm": 500.5862095359543,
+        "offset_mm": 5.559629395705883,
+        "sweep_mm_s": 20.0,
+        "detected_x_mm": 506.1458389316602,
+        "absolute_error_mm": 0.08620953595436731,
+        "peak_force_n": 2.9934301376342773,
+        "contact_confirmed": true,
+        "retreat_height_mm": 32.91624689442341,
+        "final_force_n": 0.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "3815ec05d398c96e8a5e8fdd7e490588eb3ba040bdc2414a1cc108b72ee68efc",
+    "trace_sha256": "80bf0c553fdb6b021f17300bac58ae96c0a787abe24ebb6c88e7347280718941"
+  },
+  "edge_fresh_2": {
+    "result": {
+      "probe": "spring",
+      "task": "edge",
+      "case": 2,
+      "dt": 0.004166666666666667,
+      "physics": "Isaac Sim / CPU PhysX",
+      "steps": 2740,
+      "sim_s": 11.416666666666666,
+      "passed": true,
+      "metrics": {
+        "true_edge_x_mm": 512.5,
+        "estimated_edge_x_mm": 512.5715594896847,
+        "offset_mm": 5.559629395705883,
+        "sweep_mm_s": 24.0,
+        "detected_x_mm": 518.1311888853905,
+        "absolute_error_mm": 0.07155948968465964,
+        "peak_force_n": 2.9928908348083496,
+        "contact_confirmed": true,
+        "retreat_height_mm": 32.930015618470755,
+        "final_force_n": 0.0
+      },
+      "pick_yaw_deg": null,
+      "plate_tilt_deg": 0.0
+    },
+    "result_sha256": "f317f36b0e08b69e299113b32eacec267a4a4947504a4347d2117e8ef8744a3c",
+    "trace_sha256": "253e0015359fbcfaad63d3ddebc8ba5ce77daac8cd55ce75998ab9df0aac7916"
+  }
+}

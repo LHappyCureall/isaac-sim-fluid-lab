@@ -1,0 +1,486 @@
+{
+  "engineering_runs": {
+    "pour_policy_precision_v2/pilot_001": [
+      {
+        "seed": 41001,
+        "target_ml": 20.0,
+        "received_ml": 20.880125000000003,
+        "error_ml": 0.8801250000000032,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 21.133333333333333
+      }
+    ],
+    "pour_policy_precision_v2/pilot_002": [
+      {
+        "seed": 41001,
+        "target_ml": 20.0,
+        "received_ml": 20.708625,
+        "error_ml": 0.7086250000000014,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 30.349999999999998
+      }
+    ],
+    "pour_policy_precision_v2/pilot_003": [
+      {
+        "seed": 41001,
+        "target_ml": 20.0,
+        "received_ml": 19.936875,
+        "error_ml": -0.06312499999999943,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 34.2
+      },
+      {
+        "seed": 41001,
+        "target_ml": 30.0,
+        "received_ml": 30.012500000000003,
+        "error_ml": 0.012500000000002842,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 20.983333333333334
+      },
+      {
+        "seed": 41001,
+        "target_ml": 40.0,
+        "received_ml": 40.173875,
+        "error_ml": 0.17387500000000244,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 22.066666666666666
+      }
+    ],
+    "pour_policy_precision_v2/pilot_004": [
+      {
+        "seed": 41001,
+        "target_ml": 40.0,
+        "received_ml": 39.959500000000006,
+        "error_ml": -0.04049999999999443,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 46.75
+      }
+    ],
+    "pour_policy_fast_v3/pilot_001": [
+      {
+        "seed": 60101,
+        "target_ml": 20.0,
+        "received_ml": 51.321375,
+        "error_ml": 31.321375000000003,
+        "tolerance_ml": 0.1,
+        "valid_physics": false,
+        "termination_reason": "invalid_physics_state",
+        "spilled_ml": 0.042875,
+        "max_spilled_ml": 0.042875,
+        "physical_time_s": 4.75
+      },
+      {
+        "seed": 60101,
+        "target_ml": 30.0,
+        "received_ml": 51.364250000000006,
+        "error_ml": 21.364250000000006,
+        "tolerance_ml": 0.1,
+        "valid_physics": false,
+        "termination_reason": "invalid_physics_state",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 3.7666666666666666
+      },
+      {
+        "seed": 60101,
+        "target_ml": 40.0,
+        "received_ml": 51.364250000000006,
+        "error_ml": 11.364250000000006,
+        "tolerance_ml": 0.1,
+        "valid_physics": false,
+        "termination_reason": "invalid_physics_state",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 3.7666666666666666
+      }
+    ],
+    "pour_policy_fast_v3/pilot_002": [
+      {
+        "seed": 60101,
+        "target_ml": 20.0,
+        "received_ml": 45.833375000000004,
+        "error_ml": 25.833375000000004,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "physical_time_limit",
+        "spilled_ml": 2.1866250000000003,
+        "max_spilled_ml": 2.1866250000000003,
+        "physical_time_s": 5.0
+      },
+      {
+        "seed": 60101,
+        "target_ml": 30.0,
+        "received_ml": 48.748875000000005,
+        "error_ml": 18.748875000000005,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "physical_time_limit",
+        "spilled_ml": 2.4010000000000002,
+        "max_spilled_ml": 2.4010000000000002,
+        "physical_time_s": 5.0
+      },
+      {
+        "seed": 60101,
+        "target_ml": 40.0,
+        "received_ml": 50.249500000000005,
+        "error_ml": 10.249500000000005,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "physical_time_limit",
+        "spilled_ml": 1.1147500000000001,
+        "max_spilled_ml": 1.1147500000000001,
+        "physical_time_s": 5.0
+      }
+    ],
+    "pour_policy_fast_v3/pilot_003": [
+      {
+        "seed": 60101,
+        "target_ml": 20.0,
+        "received_ml": 32.928000000000004,
+        "error_ml": 12.928000000000004,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.343,
+        "max_spilled_ml": 0.343,
+        "physical_time_s": 4.683333333333334
+      },
+      {
+        "seed": 60101,
+        "target_ml": 30.0,
+        "received_ml": 39.18775,
+        "error_ml": 9.187750000000001,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.728875,
+        "max_spilled_ml": 0.728875,
+        "physical_time_s": 4.75
+      },
+      {
+        "seed": 60101,
+        "target_ml": 40.0,
+        "received_ml": 42.875,
+        "error_ml": 2.875,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 1.0290000000000001,
+        "max_spilled_ml": 1.0290000000000001,
+        "physical_time_s": 4.8
+      }
+    ],
+    "pour_policy_fast_v3/pilot_004": [
+      {
+        "seed": 60101,
+        "target_ml": 20.0,
+        "received_ml": 28.126,
+        "error_ml": 8.126000000000001,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.214375,
+        "max_spilled_ml": 0.214375,
+        "physical_time_s": 4.633333333333333
+      },
+      {
+        "seed": 60101,
+        "target_ml": 30.0,
+        "received_ml": 35.24325,
+        "error_ml": 5.243250000000003,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.30012500000000003,
+        "max_spilled_ml": 0.30012500000000003,
+        "physical_time_s": 4.7
+      },
+      {
+        "seed": 60101,
+        "target_ml": 40.0,
+        "received_ml": 39.18775,
+        "error_ml": -0.8122499999999988,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.728875,
+        "max_spilled_ml": 0.728875,
+        "physical_time_s": 4.75
+      }
+    ],
+    "pour_policy_direct_v4/pilot_001": [
+      {
+        "seed": 80101,
+        "target_ml": 20.0,
+        "received_ml": 33.18525,
+        "error_ml": 13.185250000000003,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 17.278625,
+        "max_spilled_ml": 17.278625,
+        "physical_time_s": 3.3333333333333335
+      },
+      {
+        "seed": 80101,
+        "target_ml": 30.0,
+        "received_ml": 39.230625,
+        "error_ml": 9.230625000000003,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 12.133625,
+        "max_spilled_ml": 12.133625,
+        "physical_time_s": 3.4
+      },
+      {
+        "seed": 80101,
+        "target_ml": 40.0,
+        "received_ml": 47.334,
+        "error_ml": 7.334000000000003,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 4.0302500000000006,
+        "max_spilled_ml": 4.0302500000000006,
+        "physical_time_s": 3.5
+      }
+    ],
+    "pour_policy_direct_v4/pilot_002": [
+      {
+        "seed": 80101,
+        "target_ml": 20.0,
+        "received_ml": 22.423625,
+        "error_ml": 2.4236250000000013,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 13.5485,
+        "max_spilled_ml": 13.5485,
+        "physical_time_s": 3.783333333333333
+      },
+      {
+        "seed": 80101,
+        "target_ml": 30.0,
+        "received_ml": 26.882625,
+        "error_ml": -3.117374999999999,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 15.735125000000002,
+        "max_spilled_ml": 15.735125000000002,
+        "physical_time_s": 3.8666666666666667
+      },
+      {
+        "seed": 80101,
+        "target_ml": 40.0,
+        "received_ml": 29.540875000000003,
+        "error_ml": -10.459124999999997,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 16.935625,
+        "max_spilled_ml": 16.935625,
+        "physical_time_s": 3.9
+      }
+    ],
+    "pour_policy_direct_v4/pilot_003_diagnostics": [
+      {
+        "seed": 80101,
+        "target_ml": 20.0,
+        "received_ml": 22.423625,
+        "error_ml": 2.4236250000000013,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 13.5485,
+        "max_spilled_ml": 13.5485,
+        "physical_time_s": 3.783333333333333
+      }
+    ],
+    "pour_policy_direct_v4/pilot_004_fixed_mouth_z022": [
+      {
+        "seed": 80101,
+        "target_ml": 20.0,
+        "received_ml": 39.445,
+        "error_ml": 19.445,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.08575,
+        "max_spilled_ml": 0.08575,
+        "physical_time_s": 3.9833333333333334
+      }
+    ],
+    "pour_policy_direct_v4/pilot_005_meter_slow": [
+      {
+        "seed": 80101,
+        "target_ml": 20.0,
+        "received_ml": 13.2055,
+        "error_ml": -6.794499999999999,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.042875,
+        "max_spilled_ml": 0.042875,
+        "physical_time_s": 4.283333333333333
+      }
+    ],
+    "pour_policy_direct_v4/pilot_006_upright_lift_z022": [
+      {
+        "seed": 80101,
+        "target_ml": 20.0,
+        "received_ml": 26.882625,
+        "error_ml": 6.882625000000001,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 4.516666666666667
+      }
+    ],
+    "pour_policy_direct_v4/pilot_007_planned_return_baseline": [
+      {
+        "seed": 80101,
+        "target_ml": 20.0,
+        "received_ml": 37.687125,
+        "error_ml": 17.687125,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 4.55
+      },
+      {
+        "seed": 80101,
+        "target_ml": 30.0,
+        "received_ml": 45.1045,
+        "error_ml": 15.104500000000002,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.042875,
+        "max_spilled_ml": 0.042875,
+        "physical_time_s": 4.616666666666666
+      },
+      {
+        "seed": 80101,
+        "target_ml": 40.0,
+        "received_ml": 48.491625000000006,
+        "error_ml": 8.491625000000006,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 4.616666666666666
+      }
+    ],
+    "pour_policy_direct_v4/pilot_008_planned_meter_baseline": [
+      {
+        "seed": 80101,
+        "target_ml": 20.0,
+        "received_ml": 20.923000000000002,
+        "error_ml": 0.9230000000000018,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 4.516666666666667
+      },
+      {
+        "seed": 80101,
+        "target_ml": 30.0,
+        "received_ml": 27.139875000000004,
+        "error_ml": -2.8601249999999965,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 4.566666666666666
+      },
+      {
+        "seed": 80101,
+        "target_ml": 40.0,
+        "received_ml": 33.228125000000006,
+        "error_ml": -6.771874999999994,
+        "tolerance_ml": 0.1,
+        "valid_physics": true,
+        "termination_reason": "settled_upright",
+        "spilled_ml": 0.0,
+        "max_spilled_ml": 0.0,
+        "physical_time_s": 4.616666666666666
+      }
+    ]
+  },
+  "graph_checks": {
+    "graph_equivalence": {
+      "test": "complete_30ml_nominal_original_vs_cuda_graph",
+      "graph_frames": 1131,
+      "numerically_identical": true,
+      "maximum_position_component_deviation_m": 0.0,
+      "maximum_velocity_component_deviation_m_s": 0.0,
+      "adaptive_substeps_match_every_frame": true
+    },
+    "graph_randomized_reset_check": {
+      "test": "seed1_100_physical_frames_after_nominal_graph_cache",
+      "graph_frames": 100,
+      "numerically_identical": true,
+      "maximum_position_component_deviation_m": 0.0,
+      "maximum_velocity_component_deviation_m_s": 0.0,
+      "adaptive_substeps_match_every_frame": true
+    }
+  },
+  "nominal_benchmark": {
+    "target_ml": 30.0,
+    "received_ml": 29.755250000000004,
+    "tolerance_ml": 0.25,
+    "physical_time_s": 18.85,
+    "wall_seconds": 80.07425070001045,
+    "particle_count": 5330,
+    "mass_conserved": true
+  },
+  "adaptive_response_preflight": {
+    "episodes": 3,
+    "response_samples": 1,
+    "strict_task_passes": 0,
+    "new_goal_policy_trained": false
+  },
+  "static_control": {
+    "completed_at_utc": "2026-11-22T08:43:26.085903+00:00",
+    "completed_physical_steps": 60,
+    "physical_time_s": 1.0,
+    "initial_source_count": 1198,
+    "maximum_mass_drift_kg": 0.0,
+    "all_states_finite": true,
+    "maximum_source_outside_cavity_count": 0
+  }
+}

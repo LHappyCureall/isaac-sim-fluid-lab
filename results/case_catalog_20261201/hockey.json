@@ -1,0 +1,177 @@
+{
+  "feasibility": {
+    "left": {
+      "case": "left",
+      "launch_vx_m_s": -0.3,
+      "launch_vy_m_s": 0.026,
+      "launch_y_m": -0.074,
+      "contact": true,
+      "first_contact_s": 0.7666666666666666,
+      "returned_across_x_565mm": true,
+      "on_table": true,
+      "passed_return": true,
+      "outgoing_peak_vx_m_s": 0.6363510489463806,
+      "recorded_s": 0.9375,
+      "step_hz": 240,
+      "measured_observation_hz": 60,
+      "prelaunch_settle_s": 0.375,
+      "control_parked": false,
+      "trace_sha256": "11381b8a14cd6f4ec7e7470ae591625e0847401d3b5c7528a18eda83e3fcc746"
+    },
+    "center": {
+      "case": "center",
+      "launch_vx_m_s": -0.33,
+      "launch_vy_m_s": 0.0,
+      "launch_y_m": 0.0,
+      "contact": true,
+      "first_contact_s": 0.6875,
+      "returned_across_x_565mm": true,
+      "on_table": true,
+      "passed_return": true,
+      "outgoing_peak_vx_m_s": 0.6997193098068237,
+      "recorded_s": 0.8416666666666667,
+      "step_hz": 240,
+      "measured_observation_hz": 60,
+      "prelaunch_settle_s": 0.375,
+      "control_parked": false,
+      "trace_sha256": "a58da954d2b336f69088d354d5bee300e5268fe14e0d95c84168ddef622be21d"
+    },
+    "right": {
+      "case": "right",
+      "launch_vx_m_s": -0.35,
+      "launch_vy_m_s": -0.028,
+      "launch_y_m": 0.078,
+      "contact": true,
+      "first_contact_s": 0.6375,
+      "returned_across_x_565mm": true,
+      "on_table": true,
+      "passed_return": true,
+      "outgoing_peak_vx_m_s": 0.7149803042411804,
+      "recorded_s": 0.7875,
+      "step_hz": 240,
+      "measured_observation_hz": 60,
+      "prelaunch_settle_s": 0.375,
+      "control_parked": false,
+      "trace_sha256": "3433c9470f230680cb79c2311c8edaab315ab41b1a5bab20fe6a7f8e768a532d"
+    },
+    "control": {
+      "case": "control",
+      "launch_vx_m_s": -0.33,
+      "launch_vy_m_s": 0.0,
+      "launch_y_m": 0.0,
+      "contact": false,
+      "first_contact_s": null,
+      "returned_across_x_565mm": false,
+      "on_table": true,
+      "passed_return": false,
+      "outgoing_peak_vx_m_s": null,
+      "recorded_s": 1.4583333333333333,
+      "step_hz": 240,
+      "measured_observation_hz": 60,
+      "prelaunch_settle_s": 0.375,
+      "control_parked": true,
+      "trace_sha256": "05095008a09c1278858ff2fd3d8f6429360aa3ed19165c6c21f925c1b9496171"
+    }
+  },
+  "vision": {
+    "vision_001": {
+      "selected_lead_s": 0.11,
+      "checkpoint_sha256": "f8f67978127f89b5df9c7a5063cb89a8b1a2db391ecd4cffad950f2cea5c67b2",
+      "test": {
+        "rgb": {
+          "shots": 8,
+          "contacts": 2,
+          "returns": 2,
+          "direct_returns": 0,
+          "bank_returns": 2,
+          "observed_banks": 4,
+          "detections": 265,
+          "frames": 265,
+          "median_error_mm": 15.114663442329345,
+          "p95_error_mm": 20.30561775241067,
+          "sim_seconds": 8.679166666666667,
+          "wall_seconds": 14.94194430008065
+        },
+        "state_reference": {
+          "shots": 8,
+          "contacts": 8,
+          "returns": 8,
+          "direct_returns": 4,
+          "bank_returns": 4,
+          "observed_banks": 4,
+          "detections": 0,
+          "frames": 0,
+          "median_error_mm": null,
+          "p95_error_mm": null,
+          "sim_seconds": 5.379166666666666,
+          "wall_seconds": 13.28649859991856
+        }
+      }
+    },
+    "vision_003": {
+      "selected_lead_s": 0.11,
+      "checkpoint_sha256": "003379cb46ef91cc4dbcbeb73f80db69bcfd2d2d6e42bff863d5eb30fb59146b",
+      "test": {
+        "rgb": {
+          "shots": 8,
+          "contacts": 8,
+          "returns": 8,
+          "direct_returns": 4,
+          "bank_returns": 4,
+          "observed_banks": 4,
+          "detections": 175,
+          "frames": 175,
+          "median_error_mm": 0.4787217858228436,
+          "p95_error_mm": 25.6621161789951,
+          "sim_seconds": 5.745833333333334,
+          "wall_seconds": 9.33750919974409
+        },
+        "state_reference": {
+          "shots": 8,
+          "contacts": 8,
+          "returns": 8,
+          "direct_returns": 4,
+          "bank_returns": 4,
+          "observed_banks": 4,
+          "detections": 0,
+          "frames": 0,
+          "median_error_mm": null,
+          "p95_error_mm": null,
+          "sim_seconds": 5.270833333333333,
+          "wall_seconds": 3.2393058999441564
+        }
+      }
+    },
+    "vision_002": {
+      "status": "stopped_at_calibration",
+      "shots": 0,
+      "check_error_mm": [
+        68.14061913221364,
+        73.71227246191718,
+        140.41267388551557,
+        59.41275052444993
+      ]
+    }
+  },
+  "scripted_controls": {
+    "side_rail_bounced": true,
+    "pause_resume": true,
+    "successive_goal_fixture_scores": [
+      1,
+      1
+    ],
+    "native_stop_recovery": true
+  },
+  "rendered_input_fixture": {
+    "rendered_displacement_px": {
+      "left": -96.0,
+      "right": 95.0
+    },
+    "returned_across_center": true,
+    "contacts": [
+      1,
+      1
+    ],
+    "pause_resume_faceoff": true
+  }
+}

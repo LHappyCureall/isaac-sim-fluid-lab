@@ -1,0 +1,531 @@
+{
+  "hold_001": {
+    "journaled": 6,
+    "unjournaled_traces": 0,
+    "passed": 4,
+    "cups_in_tolerance": 39,
+    "cups": 48,
+    "finished_utc": "2026-12-01T02:05:06.425846+00:00",
+    "three_consecutive_pass": true,
+    "rounds": [
+      {
+        "seed": 301321,
+        "doses_ml": [
+          9.959598,
+          9.310058999999999,
+          9.290376,
+          9.310058999999999,
+          9.290376,
+          9.44784,
+          9.251009999999999,
+          9.329742
+        ],
+        "cup_accuracy": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "peak_spill": 0,
+        "passed": false,
+        "wall_s": 304.4022852999624,
+        "targets_ml": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      },
+      {
+        "seed": 301322,
+        "doses_ml": [
+          9.939915,
+          9.664353,
+          9.585621,
+          9.703719,
+          9.743084999999999,
+          9.565938,
+          9.624986999999999,
+          9.664353
+        ],
+        "cup_accuracy": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "peak_spill": 0,
+        "passed": true,
+        "wall_s": 283.60193749994505,
+        "targets_ml": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      },
+      {
+        "seed": 301323,
+        "doses_ml": [
+          9.998963999999999,
+          9.487205999999999,
+          9.684035999999999,
+          9.605304,
+          9.703719,
+          9.487205999999999,
+          9.605304,
+          9.624986999999999
+        ],
+        "cup_accuracy": [
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "peak_spill": 0,
+        "passed": false,
+        "wall_s": 259.80781100003514,
+        "targets_ml": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      },
+      {
+        "seed": 301324,
+        "doses_ml": [
+          9.861182999999999,
+          9.802133999999999,
+          9.605304,
+          9.585621,
+          9.64467,
+          9.605304,
+          9.664353,
+          9.802133999999999
+        ],
+        "cup_accuracy": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "peak_spill": 0,
+        "passed": true,
+        "wall_s": 267.69002009998076,
+        "targets_ml": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      },
+      {
+        "seed": 301325,
+        "doses_ml": [
+          9.861182999999999,
+          9.624986999999999,
+          9.723402,
+          9.664353,
+          9.703719,
+          9.821817,
+          9.782451,
+          9.64467
+        ],
+        "cup_accuracy": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "peak_spill": 0,
+        "passed": true,
+        "wall_s": 244.61078550003003,
+        "targets_ml": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      },
+      {
+        "seed": 301326,
+        "doses_ml": [
+          9.762768,
+          9.64467,
+          9.624986999999999,
+          9.762768,
+          9.743084999999999,
+          9.664353,
+          9.703719,
+          9.664353
+        ],
+        "cup_accuracy": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "peak_spill": 0,
+        "passed": true,
+        "wall_s": 150.02830889995676,
+        "targets_ml": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      }
+    ]
+  },
+  "variable_001": {
+    "journaled": 2,
+    "unjournaled_traces": 1,
+    "passed": 0,
+    "cups_in_tolerance": 2,
+    "cups": 8,
+    "rounds": [
+      {
+        "seed": 301327,
+        "doses_ml": [
+          12.616802999999999,
+          7.007148,
+          10.687869,
+          8.286543
+        ],
+        "cup_accuracy": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "peak_spill": 5,
+        "passed": false,
+        "wall_s": 90.83516350004356,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      },
+      {
+        "seed": 301328,
+        "doses_ml": [
+          12.557754,
+          6.613487999999999,
+          11.199627,
+          8.384958
+        ],
+        "cup_accuracy": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "peak_spill": 6,
+        "passed": false,
+        "wall_s": 90.81031229998916,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      }
+    ]
+  },
+  "variable_002": {
+    "journaled": 1,
+    "unjournaled_traces": 1,
+    "passed": 0,
+    "cups_in_tolerance": 1,
+    "cups": 4,
+    "rounds": [
+      {
+        "seed": 301327,
+        "doses_ml": [
+          12.616802999999999,
+          7.007148,
+          10.687869,
+          8.286543
+        ],
+        "cup_accuracy": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "peak_spill": 5,
+        "passed": false,
+        "wall_s": 93.80670039996039,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      }
+    ]
+  },
+  "variable_003": {
+    "journaled": 2,
+    "unjournaled_traces": 1,
+    "passed": 0,
+    "cups_in_tolerance": 3,
+    "cups": 8,
+    "rounds": [
+      {
+        "seed": 301327,
+        "doses_ml": [
+          13.738734,
+          6.849684,
+          11.160261,
+          8.365275
+        ],
+        "cup_accuracy": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "peak_spill": 5,
+        "passed": false,
+        "wall_s": 85.59931439999491,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      },
+      {
+        "seed": 301328,
+        "doses_ml": [
+          12.990779999999999,
+          5.0585309999999994,
+          12.538070999999999,
+          7.774785
+        ],
+        "cup_accuracy": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "peak_spill": 3,
+        "passed": false,
+        "wall_s": 93.07018759998027,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      }
+    ]
+  },
+  "variable_004": {
+    "journaled": 6,
+    "unjournaled_traces": 0,
+    "passed": 0,
+    "cups_in_tolerance": 16,
+    "cups": 24,
+    "finished_utc": "2026-12-01T04:28:26.596524+00:00",
+    "three_consecutive_pass": false,
+    "rounds": [
+      {
+        "seed": 301327,
+        "doses_ml": [
+          13.738734,
+          6.987464999999999,
+          11.061846,
+          8.384958
+        ],
+        "cup_accuracy": [
+          true,
+          false,
+          false,
+          true
+        ],
+        "peak_spill": 1,
+        "passed": false,
+        "wall_s": 87.89972590003163,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      },
+      {
+        "seed": 301328,
+        "doses_ml": [
+          13.896198,
+          5.570289,
+          12.577437,
+          8.089713
+        ],
+        "cup_accuracy": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "peak_spill": 2,
+        "passed": false,
+        "wall_s": 117.24944490008056,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      },
+      {
+        "seed": 301329,
+        "doses_ml": [
+          14.250492,
+          6.042681,
+          11.435823,
+          7.715736
+        ],
+        "cup_accuracy": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "peak_spill": 8,
+        "passed": false,
+        "wall_s": 106.92971860000398,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      },
+      {
+        "seed": 301330,
+        "doses_ml": [
+          13.600952999999999,
+          6.022997999999999,
+          12.616802999999999,
+          8.227494
+        ],
+        "cup_accuracy": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "peak_spill": 3,
+        "passed": false,
+        "wall_s": 74.77197410003282,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      },
+      {
+        "seed": 301331,
+        "doses_ml": [
+          14.644152,
+          6.10173,
+          11.396457,
+          7.696053
+        ],
+        "cup_accuracy": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "peak_spill": 2,
+        "passed": false,
+        "wall_s": 57.16451050003525,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      },
+      {
+        "seed": 301332,
+        "doses_ml": [
+          13.167926999999999,
+          5.550606,
+          12.282192,
+          8.384958
+        ],
+        "cup_accuracy": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "peak_spill": 8,
+        "passed": false,
+        "wall_s": 58.57701130001806,
+        "targets_ml": [
+          14.0,
+          6.0,
+          12.0,
+          8.0
+        ]
+      }
+    ]
+  }
+}
