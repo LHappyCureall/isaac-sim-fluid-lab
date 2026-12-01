@@ -32,3 +32,5 @@
 最初试验中，换位后的 RGB 画面滞后一单，验证定位平均误差约 85 mm。修正采图同步后改用全新的标定、验证及测试种子。原始订单、错误记录和试运行保存在 SDK 下的 `training_lab/runs/cup_handling/`。使用说明和本页的成功率仅覆盖上列工况。
 
 使用独立仓库时，设置 `ISAAC_SIM_ROOT`，并按[杯子工位说明](../../../projects/franka_cup_cell/README.md)准备杯网格和 Panda 模型。
+
+新订单持续训练、独立配对测试和演示入口见[抓偏恢复训练说明](ADAPTIVE_REGRASP.md)。

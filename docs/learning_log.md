@@ -1,5 +1,9 @@
 # 学习记录
 
+## 2026-12-02　空杯抓偏恢复持续训练
+
+用 36 次首次抓取拟合抓前纠偏。在 12 个独立桌面布局中，三杯整单通过从 6/12 提高到 12/12，倒杯订单从 6 降至 0。24 次纠偏发生在夹爪接触杯子之前。每轮新增训练样本，验证和测试布局单独生成。[实验说明](../training_lab/cup_handling/vision_training/ADAPTIVE_REGRASP.md) · [验收摘要](../results/franka_cup_regrasp_20261202.json)
+
 ## 2026-12-02　实验源码与场景入口
 
 本地按工况整理 19 个 Python 入口，核对 5 个训练器的命令行、6 个 BAT，以及 37 个已保存 USDC 的根场景层。在独立 Isaac Sim 实例中加载了定量倒水的 5 个 GUI 模块和水冠三模式依赖。[分类索引](EXPERIMENT_SOURCES.md)

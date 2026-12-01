@@ -11,6 +11,13 @@ PUBLIC = (LAB + "README.md", CUPS + "play_visual_cups.bat", CUPS + "train_visual
           *(COURSE + "models/" + name for name in ("camera_model.json", "retry_model.json", "belt_model.json")))
 
 
+ADAPTIVE_CODE = (CUPS + "train_adaptive_regrasp.bat", CUPS + "play_adaptive_regrasp.bat",
+                 *(COURSE + name for name in ("ADAPTIVE_REGRASP.md", "adaptive_regrasp.py",
+                                               "regrasp_cell.py", "regrasp_policy.py", "review_adaptive.py")))
+ADAPTIVE_RESULT = "results/franka_cup_regrasp_20261202.json"
+ADAPTIVE_MODEL = COURSE + "models/regrasp_candidate_20261202.json"
+
+
 def prepare(workspace):
     files = [(name, (workspace / name).read_bytes()) for name in PUBLIC]
     # Local scene links are workstation-specific. Point readers at the published sources.
@@ -20,6 +27,14 @@ def prepare(workspace):
         if name == LAB + "README.md":
             files[i] = (name, data.replace(local_index.encode(), public_index.encode()))
     files.append((RESULT, (workspace / "training_lab/runs/cup_handling/study_003/reviewed.json").read_bytes()))
+    for name in ADAPTIVE_CODE:
+        content = (workspace / name).read_bytes()
+        if name.endswith(".py"):
+            content = content.rstrip(b"\r\n") + b"\n"
+        files.append((name, content))
+    recorded = workspace / "training_lab/runs/cup_handling/adaptive_regrasp/round_000001"
+    files.extend(((ADAPTIVE_RESULT, (recorded / "reviewed.json").read_bytes()),
+                  (ADAPTIVE_MODEL, (recorded / "candidate.json").read_bytes())))
     return files
 
 
@@ -63,3 +78,23 @@ def check(repo):
             if group["cups_placed"]:
                 assert group["worst_placed_error_mm"] <= 8.001
     assert data["stages"]["localization"]["validation_orders"] == 6
+
+    for name in ADAPTIVE_CODE:
+        path = repo / name
+        assert path.is_file(), name
+        if path.suffix == ".py":
+            compile(path.read_text("utf8"), name, "exec")
+    review = json.loads((repo / ADAPTIVE_RESULT).read_text("utf8"))
+    assert review["protocol"] == "adaptive_rgb_fk_regrasp_v1" and review["combined_orders"] == 48
+    assert matches(repo / ADAPTIVE_MODEL, review["candidate_sha"])
+    policy = json.loads((repo / ADAPTIVE_MODEL).read_text("utf8"))
+    assert policy["kind"] == "rgb_fk_regrasp_mm_v1" and review["threshold_mm"] == policy["threshold_mm"]
+    assert review["fitted_first_approaches"] == policy["training_samples"]
+    gates = []
+    for split, n in (("validation", 6), ("test", 12)):
+        parent, candidate = (review["groups"][split][r] for r in ("parent", "candidate"))
+        for m in (candidate, parent):
+            assert m["orders"] == n and 0 <= m["passed"] <= n and 0 <= m["tipped"] <= n
+            assert 3*m["passed"] <= m["placed"] <= 3*n
+        gates.append(candidate["passed"] > parent["passed"] and candidate["tipped"] < parent["tipped"])
+    assert review["promoted"] == all(gates)

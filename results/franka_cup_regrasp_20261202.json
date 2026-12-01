@@ -1,0 +1,66 @@
+{
+  "protocol": "adaptive_rgb_fk_regrasp_v1",
+  "run": "round_000001",
+  "started_utc": "2026-12-01T16:39:52.999193+00:00",
+  "finished_utc": "2026-12-01T16:47:47.123218+00:00",
+  "training_orders": 12,
+  "prior_samples": 0,
+  "fitted_first_approaches": 36,
+  "adverse_first_approaches": 22,
+  "threshold_mm": 12.0,
+  "parent": "original_contact_retry",
+  "radius_range_mm": [
+    0,
+    29
+  ],
+  "candidate_sha": "b68ee634f775566ef995d8c4021b32ca043ad0407754999b4e7f015cae2f94aa",
+  "order_journal_sha": "9013b4c85f0d2d2d48d861f662a6bafacd11ccd792b07887940755a84d7ca2d3",
+  "combined_orders": 48,
+  "groups": {
+    "validation": {
+      "candidate": {
+        "orders": 6,
+        "passed": 6,
+        "tipped": 0,
+        "placed": 18,
+        "corrected": 12,
+        "retries": 0,
+        "mean_physics_s": 25.817,
+        "mean_wall_s": 8.104
+      },
+      "parent": {
+        "orders": 6,
+        "passed": 4,
+        "tipped": 2,
+        "placed": 14,
+        "corrected": 0,
+        "retries": 12,
+        "mean_physics_s": 36.1,
+        "mean_wall_s": 11.745
+      }
+    },
+    "test": {
+      "candidate": {
+        "orders": 12,
+        "passed": 12,
+        "tipped": 0,
+        "placed": 36,
+        "corrected": 24,
+        "retries": 0,
+        "mean_physics_s": 25.817,
+        "mean_wall_s": 8.085
+      },
+      "parent": {
+        "orders": 12,
+        "passed": 6,
+        "tipped": 6,
+        "placed": 28,
+        "corrected": 0,
+        "retries": 16,
+        "mean_physics_s": 31.975,
+        "mean_wall_s": 10.279
+      }
+    }
+  },
+  "promoted": true
+}
