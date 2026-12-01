@@ -25,7 +25,8 @@ REVIEWED = {
 def prepare(workspace):
     mapping = {GAME+n: GAME+n for n in FILES}
     for n in ("play_franka_air_hockey.bat","play_franka_air_hockey_vision.bat"):
-        mapping[n]=n
+        launcher = "training_lab/air_hockey/" + n
+        mapping[launcher] = launcher
     mapping["droplet_out/franka_air_hockey/tactics_20261201/public_summary.json"]=RESULT
     mapping["droplet_out/franka_air_hockey/rail_defense_001/public_summary.json"]=RAIL_RESULT
     mapping["droplet_out/franka_air_hockey/rear_save_001/public_summary.json"]=REAR_RESULT

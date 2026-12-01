@@ -1044,7 +1044,7 @@ def main():
             continue
         rel = path.relative_to(ROOT)
         # Local runtime outputs are ignored by Git and do not affect a checkout.
-        if rel.parts[0] in ("droplet_out", "test", "__pycache__"):
+        if rel.parts[0] in ("droplet_out", "test", "__pycache__") or rel.parts[:2] == ("training_lab", "runs"):
             continue
         if path.suffix in (".py", ".md", ".json"):
             assert path.stat().st_size < 2_000_000, f"Unexpectedly large text file: {rel}"
@@ -1063,6 +1063,8 @@ def main():
     check_cup_cell(ROOT)
     from cup_orders_bundle import check as check_cup_orders
     check_cup_orders(ROOT)
+    from visual_course_bundle import check as check_visual_course
+    check_visual_course(ROOT)
     from case_catalog_bundle import check as check_case_catalog
     check_case_catalog(ROOT)
     _check_ai_results()

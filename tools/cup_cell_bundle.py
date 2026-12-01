@@ -11,7 +11,7 @@ PREVIEW = "docs/images/franka_cup_cell_pick.png"
 
 def prepare(workspace):
     paths = {FOLDER + name: FOLDER + name for name in SOURCES}
-    paths["play_franka_cup_cell.bat"] = "play_franka_cup_cell.bat"
+    paths["training_lab/cup_handling/play_franka_cup_cell.bat"] = "training_lab/cup_handling/play_franka_cup_cell.bat"
     paths["droplet_out/franka_cup_cell/study_001/reviewed.json"] = RESULT
     files = []
     for source, target in paths.items():

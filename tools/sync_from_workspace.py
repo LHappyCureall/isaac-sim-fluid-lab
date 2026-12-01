@@ -1299,6 +1299,8 @@ def prepare_sync(workspace):
     prepared.extend(prepare_cup_cell(root))
     from cup_orders_bundle import prepare as prepare_cup_orders
     prepared.extend(prepare_cup_orders(root))
+    from visual_course_bundle import prepare as prepare_visual_course
+    prepared.extend(prepare_visual_course(root))
     from case_catalog_bundle import prepare as prepare_catalog
     prepared.extend(prepare_catalog(root, PROJECT_ROOT))
     return prepared
@@ -1321,10 +1323,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE)
     parser.add_argument("--dry-run", action="store_true", help="Validate all anchors and list changes; write nothing.")
-    parser.add_argument("--only", choices=["hockey", "cup-cell", "cup-orders"], help="Sync one independent experiment allowlist.")
+    parser.add_argument("--only", choices=["hockey", "cup-cell", "cup-orders", "visual-course"], help="Sync one independent experiment allowlist.")
     args = parser.parse_args(argv)
     workspace = args.workspace.expanduser().resolve()
-    if args.only == "cup-orders":
+    if args.only == "visual-course":
+        from visual_course_bundle import prepare as prepare_visual_course
+        prepared = prepare_visual_course(workspace)
+        snapshots = {}
+    elif args.only == "cup-orders":
         from cup_orders_bundle import prepare as prepare_cup_orders
         prepared = prepare_cup_orders(workspace)
         snapshots = {}

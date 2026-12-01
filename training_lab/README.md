@@ -1,0 +1,14 @@
+# Franka 训练与演示入口
+
+在 Windows 上双击相应的 BAT。独立克隆此仓库时，先将 `ISAAC_SIM_ROOT` 指向含 `python.bat` 的 Isaac Sim 安装目录并准备各实验所需资产。
+
+| 类别 | 启动器 | 内容 |
+| --- | --- | --- |
+| 空杯搬运 | [三杯订单](cup_handling/play_franka_cup_orders.bat) | 按订单把三只空杯摆到同色托盘格 |
+| 空杯搬运 | [随机摆杯演示](cup_handling/play_visual_cups.bat) | 使用顶视 RGB 定位杯子 |
+| 空杯搬运 | [依次训练三个阶段](cup_handling/train_visual_cups.bat) | 视觉定位、条件重抓、传送带选杯 |
+| 历史灌装 | [单杯灌装工位](cup_handling/play_franka_cup_cell.bat) | 回看之前的取杯、灌装和摆盘 |
+| 空气曲棍球 | [视觉对战](air_hockey/play_franka_air_hockey_vision.bat) | 用 WASD 控制球拍与 Franka 对战 |
+| 空气曲棍球 | [坐标对照版](air_hockey/play_franka_air_hockey.bat) | 使用仿真坐标跟踪球 |
+
+新的空杯训练将模型和逐订单记录写入 SDK 下的 `training_lab/runs/cup_handling/`。运行验收条件和各演示参数见[空杯训练说明](cup_handling/vision_training/README.md)。

@@ -37,3 +37,6 @@ exts/
 extscache/
 extsDeprecated/
 python_packages/
+
+# Local Isaac Sim manipulation training episodes
+/training_lab/runs/

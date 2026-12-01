@@ -22,7 +22,7 @@ def prepare(workspace):
     for name in ACTIVE:
         relative = FOLDER + name
         files.append((relative, (workspace / relative).read_bytes()))
-    for src, dest in (("play_franka_cup_orders.bat", "play_franka_cup_orders.bat"),
+    for src, dest in (("training_lab/cup_handling/play_franka_cup_orders.bat", "training_lab/cup_handling/play_franka_cup_orders.bat"),
                       ("droplet_out/franka_cup_transport/reviewed.json", RESULT),
                       ("droplet_out/franka_cup_orders/reviewed.json", ARCHIVED_RESULT)):
         data = (workspace / src).read_bytes()

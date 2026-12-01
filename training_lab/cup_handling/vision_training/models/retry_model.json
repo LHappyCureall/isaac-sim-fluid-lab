@@ -1,0 +1,14 @@
+{
+  "threshold_n": 0.02,
+  "development_grasps": 12,
+  "missed_lifts": 7,
+  "candidate_errors": {
+    "0.02": 1,
+    "0.1": 1,
+    "0.3": 1,
+    "0.6": 1,
+    "1": 1,
+    "1.5": 1
+  },
+  "camera_sha256": "4a9afd7db8cd9ccacd1340409244f43dd5eb45950be91673d3e1a6545ada8071"
+}

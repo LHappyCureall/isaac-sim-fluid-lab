@@ -11,7 +11,7 @@
 ```powershell
 $env:ISAAC_SIM_ROOT = 'D:\isaac-sim'
 & "$env:ISAAC_SIM_ROOT\python.bat" -B projects/franka_air_hockey/prepare_hockey_robot.py
-.\play_franka_air_hockey_vision.bat
+.\training_lab\air_hockey\play_franka_air_hockey_vision.bat
 ```
 
 开局按 **Enter** 自己发球，或按 **F** 让 Franka 先发。之后每一分由丢分方发球。你进球，黄球回到蓝色球拍前，Franka 自动挥拍。Franka 进球，黄球回到橙色球拍前，按 **W** 上前击球。进球后游戏自动进入下一分。
@@ -25,7 +25,7 @@ $env:ISAAC_SIM_ROOT = 'D:\isaac-sim'
 想更灵敏可以从 PowerShell 启动视觉版，数值范围是 0.5–2.0，同时控制玩家球拍的起步与刹车。双击启动器即可使用默认值。
 
 ~~~powershell
-.\play_franka_air_hockey_vision.bat --sensitivity 1.25
+.\training_lab\air_hockey\play_franka_air_hockey_vision.bat --sensitivity 1.25
 ~~~
 
 2026-12-01 使用 Isaac Sim 键盘事件和 240 Hz 物理位置对照测试。默认值下，达到最高速度的 99% 从 150 ms 缩短到 41.7 ms，满速松键后的停止时间从 150 ms 缩短到 20.8 ms，滑行距离从 37.6 mm 缩短到 4.2 mm。A 仍按住时按下 D，球拍在 25 ms 后开始向右移动。计时从模拟器收到输入开始，端到端显示延迟还取决于渲染帧率和显示器。

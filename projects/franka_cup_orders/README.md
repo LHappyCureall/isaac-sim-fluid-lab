@@ -1,13 +1,13 @@
 # Franka 三杯搬运
 
-双击仓库根目录的 `play_franka_cup_orders.bat`。顶视相机读取三个取杯位的颜色，Franka 按订单顺序把每只空杯直接搬到同色托盘格。每杯抓取一次，到位后松爪并退开。
+双击`training_lab/cup_handling/play_franka_cup_orders.bat`。顶视相机读取三个取杯位的颜色，Franka 按订单顺序把每只空杯直接搬到同色托盘格。每杯抓取一次，到位后松爪并退开。
 
 ![仿真顶视相机看到的三只空杯](camera.png)
 
 A 为红杯、B 为绿杯、C 为蓝杯。默认取杯位从左到右为 B、C、A，搬运顺序为 A、B、C。可以在 PowerShell 传入不同排列，两个参数都需要把 A、B、C 各写一次。
 
 ```powershell
-.\play_franka_cup_orders.bat --layout CAB --sequence BCA --seed 12652
+.\training_lab\cup_handling\play_franka_cup_orders.bat --layout CAB --sequence BCA --seed 12652
 ```
 
 使用单独的 Git 工作副本时，将 `ISAAC_SIM_ROOT` 指向带有 `python.bat` 的 SDK 目录。需要同工作区的 Panda IK、Franka 资产、SDK 马克杯和单杯实验标定的每指 30 mm 夹持参数。[单杯项目的资源说明](../franka_cup_cell/README.md)

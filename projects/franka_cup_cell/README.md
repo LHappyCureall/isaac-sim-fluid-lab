@@ -4,7 +4,7 @@
 
 Franka 从左侧夹起空杯，在灌装位放下并松爪。夹爪退开后，装有一份水的料斗移到杯口上方，打开滑板，让水在重力作用下落入杯中。料斗退回后，Franka 根据杯子的实际位姿再次抓取，把装水的杯子运到托盘，松爪并退开。
 
-在 Windows 上双击仓库根目录的 `play_franka_cup_cell.bat`。演示会在单独的 Isaac Sim 窗口自动运行一次。每次在 SDK 根目录下的 `droplet_out/franka_cup_cell/demo_*` 保存新的结果和取样记录。要更换初态，可以从 PowerShell 运行 `.\play_franka_cup_cell.bat --seed 42`。使用单独的公开仓库时，将 `ISAAC_SIM_ROOT` 指向本机 Isaac Sim 安装目录。
+在 Windows 上双击`training_lab/cup_handling/play_franka_cup_cell.bat`。演示会在单独的 Isaac Sim 窗口自动运行一次。每次在 SDK 根目录下的 `droplet_out/franka_cup_cell/demo_*` 保存新的结果和取样记录。要更换初态，可以从 PowerShell 运行 `.\training_lab\cup_handling\play_franka_cup_cell.bat --seed 42`。使用单独的公开仓库时，将 `ISAAC_SIM_ROOT` 指向本机 Isaac Sim 安装目录。
 
 ## 工位与资产
 

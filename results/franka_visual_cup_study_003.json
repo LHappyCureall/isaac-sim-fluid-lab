@@ -1,0 +1,202 @@
+{
+  "kind": "franka_empty_cup_rgb_regrasp_conveyor_v1",
+  "stages": {
+    "localization": {
+      "orders": 40,
+      "groups": {
+        "test_fixed": {
+          "orders": 20,
+          "passed": 6,
+          "knockover_orders": 10,
+          "knockover_unobserved": 0,
+          "cups_attempted": 60,
+          "cups_placed": 27,
+          "first_probe_misses": 20,
+          "retries": 0,
+          "rescued": 0,
+          "mean_observation_error_mm": 14.712,
+          "worst_placed_error_mm": 7.91,
+          "mean_action_s": 25.1,
+          "timed_actions": 20,
+          "mean_wall_s": 8.334
+        },
+        "test_visual": {
+          "orders": 20,
+          "passed": 20,
+          "knockover_orders": 0,
+          "knockover_unobserved": 0,
+          "cups_attempted": 60,
+          "cups_placed": 60,
+          "first_probe_misses": 0,
+          "retries": 0,
+          "rescued": 0,
+          "mean_observation_error_mm": 0.415,
+          "worst_placed_error_mm": 1.725,
+          "mean_action_s": 25.1,
+          "timed_actions": 20,
+          "mean_wall_s": 8.435
+        }
+      },
+      "finished_utc": "2026-12-01T16:01:24.628490+00:00",
+      "model_sha256": "4a9afd7db8cd9ccacd1340409244f43dd5eb45950be91673d3e1a6545ada8071",
+      "sources": {
+        "train.py": "ba75de184a37d88b0d119f1b94ea83f41e947f7e7cfbe148d0650548753aa784",
+        "cell.py": "8bba1ec63e77dd81ee44b557be0077c942f3b85616560798d71577716613a7e4",
+        "vision.py": "d6ec299eeb2e025d126221426c534e143c6445ee9991965e48272d200d60de6a"
+      },
+      "calibration_orders": 12,
+      "validation_orders": 6,
+      "validation_mean_mm": 0.5884088315809236,
+      "test_by_jitter": {
+        "10": {
+          "fixed": 6,
+          "visual": 7
+        },
+        "20": {
+          "fixed": 0,
+          "visual": 7
+        },
+        "30": {
+          "fixed": 0,
+          "visual": 6
+        }
+      }
+    },
+    "recovery": {
+      "orders": 16,
+      "groups": {
+        "development_visual": {
+          "orders": 4,
+          "passed": 1,
+          "knockover_orders": 3,
+          "knockover_unobserved": 0,
+          "cups_attempted": 12,
+          "cups_placed": 4,
+          "first_probe_misses": 7,
+          "retries": 0,
+          "rescued": 0,
+          "mean_observation_error_mm": 0.405,
+          "worst_placed_error_mm": 4.89,
+          "mean_action_s": 25.1,
+          "timed_actions": 4,
+          "mean_wall_s": 8.41
+        },
+        "test_visual": {
+          "orders": 6,
+          "passed": 1,
+          "knockover_orders": 4,
+          "knockover_unobserved": 0,
+          "cups_attempted": 18,
+          "cups_placed": 3,
+          "first_probe_misses": 15,
+          "retries": 0,
+          "rescued": 0,
+          "mean_observation_error_mm": 0.44,
+          "worst_placed_error_mm": 0.717,
+          "mean_action_s": 25.1,
+          "timed_actions": 6,
+          "mean_wall_s": 8.547
+        },
+        "test_retry": {
+          "orders": 6,
+          "passed": 2,
+          "knockover_orders": 4,
+          "knockover_unobserved": 0,
+          "cups_attempted": 18,
+          "cups_placed": 17,
+          "first_probe_misses": 13,
+          "retries": 14,
+          "rescued": 12,
+          "mean_observation_error_mm": 0.384,
+          "worst_placed_error_mm": 5.676,
+          "mean_action_s": 37.933,
+          "timed_actions": 6,
+          "mean_wall_s": 13.623
+        }
+      },
+      "finished_utc": "2026-12-01T16:09:49.596991+00:00",
+      "model_sha256": "ecf92665dd86f6c2221ece8ef03180847156e6308c14bdd9cfe3d7c3d75aff12",
+      "sources": {
+        "train.py": "ba75de184a37d88b0d119f1b94ea83f41e947f7e7cfbe148d0650548753aa784",
+        "cell.py": "8bba1ec63e77dd81ee44b557be0077c942f3b85616560798d71577716613a7e4",
+        "vision.py": "d6ec299eeb2e025d126221426c534e143c6445ee9991965e48272d200d60de6a"
+      }
+    },
+    "conveyor": {
+      "orders": 18,
+      "groups": {
+        "development_indexed": {
+          "orders": 2,
+          "passed": 2,
+          "knockover_orders": 0,
+          "knockover_unobserved": 0,
+          "cups_attempted": 2,
+          "cups_placed": 2,
+          "first_probe_misses": 0,
+          "retries": 0,
+          "rescued": 0,
+          "mean_observation_error_mm": 0.578,
+          "worst_placed_error_mm": 0.26,
+          "mean_action_s": 14.0,
+          "timed_actions": 2,
+          "mean_wall_s": 11.648
+        },
+        "test_indexed": {
+          "orders": 4,
+          "passed": 4,
+          "knockover_orders": 0,
+          "knockover_unobserved": 0,
+          "cups_attempted": 4,
+          "cups_placed": 4,
+          "first_probe_misses": 0,
+          "retries": 0,
+          "rescued": 0,
+          "mean_observation_error_mm": 0.906,
+          "worst_placed_error_mm": 1.345,
+          "mean_action_s": 14.35,
+          "timed_actions": 4,
+          "mean_wall_s": 12.539
+        },
+        "development_moving": {
+          "orders": 6,
+          "passed": 2,
+          "knockover_orders": 1,
+          "knockover_unobserved": 0,
+          "cups_attempted": 6,
+          "cups_placed": 2,
+          "first_probe_misses": 0,
+          "retries": 0,
+          "rescued": 0,
+          "mean_observation_error_mm": 1.133,
+          "worst_placed_error_mm": 4.212,
+          "mean_action_s": 14.3,
+          "timed_actions": 6,
+          "mean_wall_s": 12.404
+        },
+        "test_moving": {
+          "orders": 6,
+          "passed": 4,
+          "knockover_orders": 1,
+          "knockover_unobserved": 0,
+          "cups_attempted": 6,
+          "cups_placed": 5,
+          "first_probe_misses": 0,
+          "retries": 0,
+          "rescued": 0,
+          "mean_observation_error_mm": 0.953,
+          "worst_placed_error_mm": 6.944,
+          "mean_action_s": 14.0,
+          "timed_actions": 6,
+          "mean_wall_s": 11.604
+        }
+      },
+      "finished_utc": "2026-12-01T16:13:43.994294+00:00",
+      "model_sha256": "2678257bdf948fea992ec652f46bcdbc39058f8b0444191489550d16daf994b0",
+      "sources": {
+        "train.py": "ba75de184a37d88b0d119f1b94ea83f41e947f7e7cfbe148d0650548753aa784",
+        "cell.py": "8bba1ec63e77dd81ee44b557be0077c942f3b85616560798d71577716613a7e4",
+        "vision.py": "d6ec299eeb2e025d126221426c534e143c6445ee9991965e48272d200d60de6a"
+      }
+    }
+  }
+}
