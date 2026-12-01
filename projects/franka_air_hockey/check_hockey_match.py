@@ -72,6 +72,34 @@ def acceptance(game, controls, dest, clock_type):
             game.step()
         assert game.phase=="goal" and game.scores==score,(game.phase,game.scores,score)
     result["successive_goal_fixture_scores"] = game.scores.copy()
+    # Each placement is followed by a real PhysX step. A short, playable hop
+    # and a shot passing over an end rail must have different outcomes.
+    game.serve()
+    game.puck.set_transforms(position(.65, 0., .1062), game.index)
+    game.puck.set_velocities(np.array([[0.,0.,.35,0.,0.,0.]], np.float32), game.index)
+    for _ in range(24):
+        game.step()
+    assert game.phase == "live" and game.scores == [1, 1]
+    result["short_hop_in_play"] = True
+    exits = {}
+    for name, xyz, velocity in (
+        ("airborne", (.65, 0., .1062), (0., 0., 1.5)),
+        ("wide_end", (.850, .15, .152), (1., 0., 0.)),
+        ("behind_goal", (.895, 0., .1062), (0., 0., 0.)),
+        ("sideline", (.66, -.255, .147), (0., -.25, 0.)),
+        ("below_deck", (.65, 0., .02), (0., 0., 0.)),
+    ):
+        game.faceoff()
+        game.serve()
+        game.puck.set_transforms(position(*xyz), game.index)
+        game.puck.set_velocities(np.array([[*velocity, 0., 0., 0.]], np.float32), game.index)
+        for _ in range(60):
+            game.step()
+            if game.phase != "live":
+                break
+        assert game.phase == "dead" and game.scores == [1, 1], (name, game.phase, game.scores)
+        exits[name] = game.dead_reason
+    result["dead_ball_fixtures"] = exits
     game.serve()
     assert game.phase=="live" and game.scores==[1,1] and game.hit_counts==[0,0]
     game.restart()

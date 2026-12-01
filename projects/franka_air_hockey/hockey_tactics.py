@@ -96,6 +96,9 @@ class TacticalMatch(VisionMatch):
             return
         hits = self.hit_counts.copy()
         super().step(forward,side)
+        if self.dead_reason == "Invalid puck state":
+            self.finish_point("dead")
+            return
         if self.journal:
             force = self.robot_contact_force_n
             if force > .01:
@@ -141,6 +144,8 @@ class TacticalMatch(VisionMatch):
                    score_start=self.score_start,score_end=self.scores.copy(),ticks=self.round_steps,
                    physics_s=self.round_steps*DT,swings=self.swings,contacts=self.hit_counts.copy(),
                    returned=self.returned,outgoing_velocity_xy_m_s=self.outgoing,impacts=self.impacts)
+        if outcome == "dead":
+            row["dead_reason"] = self.dead_reason
         self.point_open = False
         self.last_point = row
         if self.journal:

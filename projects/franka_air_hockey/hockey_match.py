@@ -19,6 +19,9 @@ PUCK_HOME = (.721, 0., .1062)
 ROBOT_HOME_X = .387
 GOAL_HALF_WIDTH = .105
 END_LINES = (.218, .862)
+# Puck-center limits. The side rails extend to 0.236 m, their tops to 0.140 m.
+OUTER_RAIL_Y = .236
+FLYOUT_Z = .160
 PLAYER_MIN = np.array([.579, -.181])
 PLAYER_MAX = np.array([.802, .181])
 
@@ -170,6 +173,7 @@ class Match:
 
     def ready(self):
         self.phase = "ready"
+        self.dead_reason = None
         self.player_xy = np.array(PLAYER_HOME)
         self.player_velocity = np.zeros(2)
         self.aim = 0.
@@ -219,6 +223,11 @@ class Match:
         self.ready()
         self.notice = "Face-off. Press ENTER to serve."
 
+    def _dead_ball(self, reason):
+        self.phase = "dead"
+        self.dead_reason = reason
+        self.notice = reason + "."
+
     def _robot_observation(self):
         return self.puck.get_transforms()[0]
 
@@ -265,6 +274,7 @@ class Match:
         self.player.set_kinematic_targets(position(*self.player_xy, HEIGHT), self.index)
         if self.round_steps % 4 == 0:
             self._robot(self._robot_observation())
+        previous_puck_xyz = self.puck.get_transforms()[0, :3].copy()
         self.world.step(render=False)
         self._sync_player_display()
         self.round_steps += 1
@@ -272,8 +282,7 @@ class Match:
         disk = self.puck.get_transforms()[0]
         speed = self.puck.get_velocities()[0, :3]
         if not np.isfinite(disk).all() or not np.isfinite(speed).all():
-            self.phase = "dead"
-            self.notice = "Invalid puck state. Press ENTER to re-serve."
+            self._dead_ball("Invalid puck state")
             return
         force = self.contacts.get_normal_contact_force_matrix(DT).reshape(2,3)
         self.robot_contact_force_n = float(np.linalg.norm(force[1]))
@@ -282,19 +291,24 @@ class Match:
             if touch[i] and not self.last_contact[i]:
                 self.hit_counts[i] += 1
         self.last_contact = touch.tolist()
-        # The center must clear the goal mouth while the puck is on the table.
-        if abs(disk[1]) <= GOAL_HALF_WIDTH and .097 < disk[2] < .132:
-            scorer = 0 if disk[0] < END_LINES[0] else 1 if disk[0] > END_LINES[1] else None
-            if scorer is not None:
-                self.scores[scorer] += 1
-                self.phase = "goal"
-                self.notice = ("You score!" if scorer == 0 else "Franka scores!") + "  ENTER: next serve"
-                return
-        if not (.16 < disk[0] < .92 and abs(disk[1]) < .253 and disk[2] > .088):
-            self.phase = "dead"
-            self.notice = "Out of play. Press ENTER to re-serve."
-        inaccessible = disk[0] < PLAYER_MIN[0] - .055 and not any(touch)
+        # Judge the crossing itself, so a disk behind or above a goal can't score by falling.
+        x, y, z = disk[:3]
+        if x < END_LINES[0] or x > END_LINES[1]:
+            scorer = 0 if x < END_LINES[0] else 1
+            if END_LINES[0] <= previous_puck_xyz[0] <= END_LINES[1]:
+                fraction = (END_LINES[scorer] - previous_puck_xyz[0]) / (x - previous_puck_xyz[0])
+                cross_y, cross_z = previous_puck_xyz[1:] + fraction * (disk[1:3] - previous_puck_xyz[1:])
+                if abs(cross_y) <= GOAL_HALF_WIDTH and .097 < cross_z < .132:
+                    self.scores[scorer] += 1
+                    self.phase = "goal"
+                    self.notice = ("You score!" if scorer == 0 else "Franka scores!") + "  ENTER: next serve"
+                    return
+            self._dead_ball("Out past the end rail")
+            return
+        if z > FLYOUT_Z or z < .088 or abs(y) > OUTER_RAIL_Y:
+            self._dead_ball("Puck flew off the rink")
+            return
+        inaccessible = (x < PLAYER_MIN[0] - .055 or abs(y) > .224 or z > .132) and not any(touch)
         self.quiet_steps = self.quiet_steps+1 if inaccessible and np.linalg.norm(speed[:2]) < .018 else 0
         if self.quiet_steps >= 3/DT:
-            self.phase = "dead"
-            self.notice = "Puck at rest. Press ENTER to re-serve."
+            self._dead_ball("Puck stuck out of reach")

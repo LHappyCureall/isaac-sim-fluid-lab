@@ -179,6 +179,14 @@ class FrameClock:
         else:
             self.budget = 0.
             controls.clear_movement()
+        if match.phase == "dead":
+            # The scoring/recording step has closed this point. Use the normal
+            # serve path to reset both paddles, disk velocity and vision history.
+            reason = match.dead_reason
+            match.serve()
+            match.notice = f"{reason}. Your serve - strike the yellow puck."
+            self.budget = 0.
+            controls.clear_movement()
         controls.refresh()
         match.world.render()
         remaining = 1/60 - (time.perf_counter()-now)
