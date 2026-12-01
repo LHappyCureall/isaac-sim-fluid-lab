@@ -2,7 +2,7 @@
 
 ## 进入版本管理
 
-三杯订单的来源、控制参数和三单独立验收由 `tools/cup_orders_bundle.py` 单独同步。每步粒子及接触采样保存在本机。
+三杯搬运的源码、相机图和三单实测由 `tools/cup_orders_bundle.py` 同步。原灌装实验归入 `projects/franka_cup_orders/archive/filling_20261201/`。逐步物理采样保存在本机。
 
 马克杯灌装摆盘工位通过 `tools/cup_cell_bundle.py` 同步实验代码、使用说明、选定的夹持参数和独立测试摘要。SDK 内的杯子网格、机器人资产及逐步记录留在本地。
 

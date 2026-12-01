@@ -1,0 +1,139 @@
+{
+  "kind": "three_empty_cup_transport_v1",
+  "orders": [
+    {
+      "seed": 12121,
+      "layout": "BCA",
+      "sequence": "ABC",
+      "camera_layout": "BCA",
+      "cups": {
+        "A": {
+          "min_carry_lift_mm": 94.6968287229538,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 1.8766770092667393,
+          "final_slot_ok": true
+        },
+        "B": {
+          "min_carry_lift_mm": 94.7505921125412,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 1.7753505907630125,
+          "final_slot_ok": true
+        },
+        "C": {
+          "min_carry_lift_mm": 94.68288123607635,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 1.5663213407977459,
+          "final_slot_ok": true
+        }
+      },
+      "passed": true,
+      "steps": 2922,
+      "physics_s": 24.35,
+      "wall_s": 23.28,
+      "completed_utc": "2026-12-01T15:28:24.904493+00:00",
+      "particle_systems": [],
+      "dispenser_prims": [],
+      "source_sha256": {
+        "run_order.py": "026f3685ea7308af9b98ef74f71c96668649bc03a34647c7bf67e29431f7bb6a",
+        "order_scene.py": "eb93c633f14f22b848b60f57e4647aee4f1ab4d084ca927f06a8e8bf5eec41eb"
+      },
+      "trace_sha256": "4348cbcae45faa31ccbfb4a9d4dd5cd153286ba9c08301b33f1957ea5360f4db"
+    },
+    {
+      "seed": 12652,
+      "layout": "CAB",
+      "sequence": "BCA",
+      "camera_layout": "CAB",
+      "cups": {
+        "B": {
+          "min_carry_lift_mm": 94.72382962703705,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 0.8766312000384451,
+          "final_slot_ok": true
+        },
+        "C": {
+          "min_carry_lift_mm": 94.63936984539032,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 2.060390601042939,
+          "final_slot_ok": true
+        },
+        "A": {
+          "min_carry_lift_mm": 94.79797780513763,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 1.3168793739233857,
+          "final_slot_ok": true
+        }
+      },
+      "passed": true,
+      "steps": 2922,
+      "physics_s": 24.35,
+      "wall_s": 22.08,
+      "completed_utc": "2026-12-01T15:28:48.549048+00:00",
+      "particle_systems": [],
+      "dispenser_prims": [],
+      "source_sha256": {
+        "run_order.py": "026f3685ea7308af9b98ef74f71c96668649bc03a34647c7bf67e29431f7bb6a",
+        "order_scene.py": "eb93c633f14f22b848b60f57e4647aee4f1ab4d084ca927f06a8e8bf5eec41eb"
+      },
+      "trace_sha256": "43defba50382b37edfa87d4237e911b80f5e586786b8532f0882c4bb2e6ee0f2"
+    },
+    {
+      "seed": 12653,
+      "layout": "ABC",
+      "sequence": "CAB",
+      "camera_layout": "ABC",
+      "cups": {
+        "C": {
+          "min_carry_lift_mm": 94.74801421165466,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 0.15937189957809678,
+          "final_slot_ok": true
+        },
+        "A": {
+          "min_carry_lift_mm": 94.74557042121887,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 0.4814130083898351,
+          "final_slot_ok": true
+        },
+        "B": {
+          "min_carry_lift_mm": 94.78684663772583,
+          "bilateral_fraction": 1.0,
+          "carry_ok": true,
+          "stable_after_release": true,
+          "final_slot_error_mm": 0.23151684412926926,
+          "final_slot_ok": true
+        }
+      },
+      "passed": true,
+      "steps": 2922,
+      "physics_s": 24.35,
+      "wall_s": 21.59,
+      "completed_utc": "2026-12-01T15:29:11.742621+00:00",
+      "particle_systems": [],
+      "dispenser_prims": [],
+      "source_sha256": {
+        "run_order.py": "026f3685ea7308af9b98ef74f71c96668649bc03a34647c7bf67e29431f7bb6a",
+        "order_scene.py": "eb93c633f14f22b848b60f57e4647aee4f1ab4d084ca927f06a8e8bf5eec41eb"
+      },
+      "trace_sha256": "1ec1c84659c02395ccabc7bc7c65f2775ff5d6a491805c2c15f864bc48aa83ce"
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}
