@@ -2,6 +2,8 @@
 
 在 Windows 上双击相应的 BAT。独立克隆此仓库时，先将 `ISAAC_SIM_ROOT` 指向含 `python.bat` 的 Isaac Sim 安装目录并准备各实验所需资产。
 
+[按实验找 Python 源码和场景说明](../docs/EXPERIMENT_SOURCES.md)
+
 | 类别 | 启动器 | 内容 |
 | --- | --- | --- |
 | 空杯搬运 | [三杯订单](cup_handling/play_franka_cup_orders.bat) | 按订单把三只空杯摆到同色托盘格 |

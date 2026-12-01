@@ -93,9 +93,14 @@ def public_source(name, raw):
     return text.encode()
 
 def collect(workspace):
+    from workspace_case_paths import workspace_file
+
     inputs, output = {}, {}
     def read(name):
-        data = (workspace / name).read_bytes()
+        path = workspace_file(workspace, name).resolve()
+        if not path.is_relative_to(workspace.resolve()):
+            raise ValueError("Source outside workspace: " + name)
+        data = path.read_bytes()
         inputs[name] = sha(data)
         return data
     def load(name):

@@ -225,7 +225,9 @@ class SyncError(RuntimeError):
 def publication_source(root, relative):
     """Select the reviewed release source without changing local development."""
     root = Path(root).resolve()
-    source = (root / relative).resolve()
+    from workspace_case_paths import workspace_file
+
+    source = workspace_file(root, relative).resolve()
     if Path(relative).is_absolute() or not source.is_relative_to(root) or not source.is_file():
         raise SyncError("Missing or unsafe allowlisted source: " + relative)
     binding = ARCHIVED_SOURCE_BINDINGS.get(relative)

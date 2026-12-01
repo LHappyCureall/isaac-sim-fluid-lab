@@ -8,6 +8,8 @@
 
 空杯视觉训练使用 `tools/visual_course_bundle.py` 的明确清单，仅发布运行源码、标定后的三个模型和整单汇总。原始图像和逐次试抓留在本机。
 
+本地水冠与机器人预览源码迁到 `training_lab/water_droplets/` 和 `training_lab/robot_preview/`。同步工具按 `tools/workspace_case_paths.py` 的明确映射读取；公开路径与已审计的内容哈希继续沿用。工作站的目录连接、场景快捷方式和原始 USDC 留在本机。
+
 实验 BAT 集中在 `training_lab/cup_handling/` 和 `training_lab/air_hockey/`。同步清单保留分类后的启动路径。
 
 曲棍球使用 `tools/hockey_bundle.py` 的明确清单，只同步自写源码、公开启动器、选定控制参数、匿名模拟对照汇总和一张玩家视角截图。真人会话、逐帧数据、USD 和 SDK 都留在本地。

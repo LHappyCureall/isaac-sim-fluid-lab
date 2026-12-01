@@ -13,6 +13,12 @@ PUBLIC = (LAB + "README.md", CUPS + "play_visual_cups.bat", CUPS + "train_visual
 
 def prepare(workspace):
     files = [(name, (workspace / name).read_bytes()) for name in PUBLIC]
+    # Local scene links are workstation-specific. Point readers at the published sources.
+    local_index = "[按实验找 Python 源码和 USDC 场景](FILES.md)"
+    public_index = "[按实验找 Python 源码和场景说明](../docs/EXPERIMENT_SOURCES.md)"
+    for i, (name, data) in enumerate(files):
+        if name == LAB + "README.md":
+            files[i] = (name, data.replace(local_index.encode(), public_index.encode()))
     files.append((RESULT, (workspace / "training_lab/runs/cup_handling/study_003/reviewed.json").read_bytes()))
     return files
 
