@@ -11,6 +11,8 @@ def acceptance(game, controls, dest, clock_type):
     game.restart()
     game.serve()
     events = []
+    robot_returns = []
+    last_striker = None
     previous = [0, 0]
     # A scripted player uses the same two movement axes as the keyboard.
     # Move in to serve, recover, then intercept the returning puck.
@@ -20,19 +22,26 @@ def acceptance(game, controls, dest, clock_type):
         vx = game.puck.get_velocities()[0, 0]
         forwards = 1 if game.hit_counts[0] == 0 or (vx > .03 and disk[0] > .625) else -1 if px < .799 else 0
         side = np.sign(disk[1]-game.player_xy[1]) if abs(disk[1]-game.player_xy[1]) > .004 else 0
+        before_x = float(disk[0])
         game.step(forwards,side)
         for i in range(2):
             if game.hit_counts[i] > previous[i]:
+                last_striker = i
                 events.append({"step":step+1,"side":("player","Franka")[i],
                                "puck_vx":float(game.puck.get_velocities()[0,0])})
         previous = game.hit_counts.copy()
-        if game.phase!="live" or (previous[0]>=2 and previous[1]>=2):
+        # A deflection can need multiple contact steps before crossing midfield.
+        if last_striker == 1 and before_x < .565 <= game.puck.get_transforms()[0, 0]:
+            robot_returns.append(step + 1)
+            last_striker = None
+        if game.phase != "live" or len(robot_returns) == 2:
             break
-    result["rally"] = {"contacts":events,"end_phase":game.phase,"ticks":game.round_steps}
+    result["rally"] = {"contacts":events, "robot_return_crossings":robot_returns,
+                       "end_phase":game.phase, "ticks":game.round_steps}
     print("RALLY",result["rally"], flush=True)
     sides = [e["side"] for e in events]
     assert sides[:4]==["player","Franka","player","Franka"], "Expected two robot returns in a single rally"
-    assert sum(e["side"]=="Franka" and e["puck_vx"]>0 for e in events)>=2
+    assert len(robot_returns) == 2, "Two Franka returns must physically cross midfield"
     game.faceoff()
     game.serve()
     # Exercise player bounds and a real side-wall bounce.

@@ -93,16 +93,76 @@ def acceptance(game, controls, dest, clock_type):
     tap(kb.A)
     advance(clock, 80)
     lateral["short_A"] = side_m() - before
-    assert lateral["short_A"] < -.025
+    assert -.018 < lateral["short_A"] < -.001, lateral
     for direction, sign, label in ((3, 1, "button_D"), (2, -1, "button_A")):
         before = side_m()
         controls.move_buttons[direction].call_clicked_fn()
         advance(clock, 80)
         lateral[label] = side_m() - before
-        assert sign*lateral[label] > .025, lateral
+        assert .012 < sign*lateral[label] < .055, lateral
 
-    game.restart()
-    tap(kb.ENTER)
+    # Compare at the same top speed, with actual Kit events and measured PhysX
+    # positions at 240 Hz. This measures simulation response after input delivery.
+    def input_step():
+        game.step(*controls.axes())
+        controls.advance_pulses()
+        return side_m()
+
+    def fresh_point():
+        game.restart()
+        tap(kb.ENTER)
+
+    def response():
+        fresh_point()
+        key(kb.D, True)
+        speed_ticks = None
+        previous = side_m()
+        for tick in range(1, 43):
+            current = input_step()
+            if speed_ticks is None and (current - previous) / DT >= .52 * .99:
+                speed_ticks = tick
+            previous = current
+        key(kb.D, False)
+        released = side_m()
+        stop_ticks = None
+        for tick in range(1, 45):
+            current = input_step()
+            if stop_ticks is None and abs(current - previous) < 1e-6:
+                stop_ticks = tick
+            previous = current
+        assert speed_ticks and stop_ticks
+        return {"speed_99_ms": 1000 * DT * speed_ticks, "stopped_ms": 1000 * DT * stop_ticks,
+                "release_travel_mm": 1000 * (side_m() - released)}
+
+    sensitivity = game.keyboard_sensitivity
+    game.keyboard_sensitivity = None
+    try:
+        legacy = response()
+    finally:
+        game.keyboard_sensitivity = sensitivity
+    responsive = response()
+    assert responsive["speed_99_ms"] < legacy["speed_99_ms"] and responsive["stopped_ms"] < legacy["stopped_ms"]
+    assert responsive["release_travel_mm"] < .3 * legacy["release_travel_mm"]
+
+    fresh_point()
+    key(kb.A, True)
+    for _ in range(40):
+        input_step()
+    key(kb.D, True)
+    assert controls.axes() == (0, 1)  # A is still down when D arrives.
+    previous = side_m()
+    for reverse_tick in range(1, 15):
+        current = input_step()
+        if current > previous + 1e-6:
+            break
+        previous = current
+    else:
+        raise AssertionError("Player did not reverse direction")
+    key(kb.D, False)
+    assert controls.axes() == (0, -1)
+    key(kb.A, False)
+
+    fresh_point()
     assert game.phase == "live"
     key(kb.W, True)
     assert controls.axes() == (1, 0)
@@ -134,6 +194,8 @@ def acceptance(game, controls, dest, clock_type):
               "sim_s":game.round_steps*DT, "wall_s":wall, "display_frames":frames,
               "rgb_samples_seen_by_display":seen_samples, "contacts":game.hit_counts.copy(),
               "returned_across_center":crossed, "rally_end":game.phase}
+    result["player_response"] = {"sensitivity": sensitivity, "previous": legacy, "adjusted": responsive,
+                                 "overlapping_reverse_ms": 1000 * DT * reverse_tick}
     if game.phase != "live":
         tap(kb.ENTER)
     tap(kb.P)

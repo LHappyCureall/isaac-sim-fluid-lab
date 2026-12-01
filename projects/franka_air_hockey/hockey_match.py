@@ -14,6 +14,8 @@ from panda_ik import ik, joint_names, qhome, vel
 DT = 1 / 240
 TOOL = .155
 HEIGHT = .112
+KEYBOARD_ACCEL_M_S2 = 13.0
+KEYBOARD_BRAKE_M_S2 = 26.0
 PLAYER_HOME = (.800, 0.)
 PUCK_HOME = (.721, 0., .1062)
 ROBOT_PUCK_HOME = (.450, 0., PUCK_HOME[2])
@@ -144,6 +146,7 @@ def make_rink(s):
 
 class Match:
     stroke_seconds = .29
+    keyboard_sensitivity = None  # Scripted training opponents use the original paddle response.
     def __init__(self):
         self.world = World(stage_units_in_meters=1., physics_dt=DT, rendering_dt=1/60, backend="numpy", device="cpu")
         stage = omni.usd.get_context().get_stage()
@@ -285,8 +288,21 @@ class Match:
         axis = np.array([-forward, side], dtype=float)
         axis /= max(1., np.linalg.norm(axis))
         desired = .52 * axis
-        self.player_velocity += np.clip(desired-self.player_velocity, -3.5*DT, 3.5*DT)
-        self.player_xy = np.clip(self.player_xy + self.player_velocity*DT, PLAYER_MIN, PLAYER_MAX)
+        max_delta = 3.5 * DT
+        if self.keyboard_sensitivity is not None:
+            # Release or reverse one axis without braking the other axis.
+            opposed = self.player_velocity * desired < 0.
+            braking = opposed | (desired == 0.)
+            max_delta = np.where(braking, KEYBOARD_BRAKE_M_S2, KEYBOARD_ACCEL_M_S2) * self.keyboard_sensitivity * DT
+            desired = np.where(opposed, 0., desired)
+        self.player_velocity += np.clip(desired - self.player_velocity, -max_delta, max_delta)
+        target_xy = self.player_xy + self.player_velocity * DT
+        self.player_xy = np.clip(target_xy, PLAYER_MIN, PLAYER_MAX)
+        if self.keyboard_sensitivity is not None:
+            # A held key at a rail must not build up velocity into the rail.
+            at_limit = ((self.player_xy <= PLAYER_MIN) & (self.player_velocity < 0.)) | (
+                (self.player_xy >= PLAYER_MAX) & (self.player_velocity > 0.))
+            self.player_velocity[at_limit] = 0.
         self.player.set_kinematic_targets(position(*self.player_xy, HEIGHT), self.index)
         if self.round_steps % 4 == 0:
             self._robot(self._robot_observation())

@@ -12,7 +12,11 @@ parser.add_argument("--test-output", type=Path, help="New JSON file for test res
 parser.add_argument("--vision",action="store_true",help="Track the puck with overhead RGB")
 parser.add_argument("--no-record", action="store_true", help="Play the fixed opponent without storing local human points")
 parser.add_argument("--record-dir", type=Path, help="Local human session directory (vision mode)")
+parser.add_argument("--sensitivity", type=float, default=1.0, metavar="0.5..2.0",
+                    help="Scale keyboard acceleration and braking (default: 1.0)")
 args = parser.parse_args()
+if not 0.5 <= args.sensitivity <= 2.0:
+    parser.error("--sensitivity must be between 0.5 and 2.0")
 from isaacsim import SimulationApp
 
 headless = args.test == "physics"
@@ -31,6 +35,11 @@ from omni.kit.viewport.utility import get_active_viewport
 from hockey_match import Match, DT
 
 
+# All input pulses are measured in fixed physics steps, independent of rendering.
+MISSED_TAP_TICKS = round(.025 / DT)
+BUTTON_NUDGE_TICKS = round(.075 / DT)
+
+
 class Controls:
     def __init__(self, match):
         self.match = match
@@ -41,7 +50,7 @@ class Controls:
         key = carb.input.KeyboardInput
         self.directions = ((key.W,key.UP), (key.S,key.DOWN), (key.A,key.LEFT), (key.D,key.RIGHT))
         self.direction_index = {k: i for i, pair in enumerate(self.directions) for k in pair}
-        self.was_focused = self.app_window.is_focused()
+        self.preferred_direction = [None, None]
         self.unsampled = set()
         self.pulse_ticks = [0] * 4
         self.last_axes = (0, 0)
@@ -75,13 +84,17 @@ class Controls:
 
     def key_event(self,event):
         direction = self.direction_index.get(event.input)
-        if direction is not None and self.match.phase == "live":
+        if direction is not None and self.match.phase == "live" and self.app_window.is_focused():
             if event.type == carb.input.KeyboardEventType.KEY_PRESS:
+                opposite = direction ^ 1
+                self.unsampled.difference_update(self.directions[opposite])
                 self.unsampled.add(event.input)
+                self.preferred_direction[direction // 2] = direction
+                self.pulse_ticks[direction] = self.pulse_ticks[opposite] = 0
             elif event.type == carb.input.KeyboardEventType.KEY_RELEASE and event.input in self.unsampled:
                 # A whole tap can arrive between two render frames.
                 self.unsampled.discard(event.input)
-                self.nudge(direction)
+                self.nudge(direction, MISSED_TAP_TICKS)
         action = self.actions.get(event.input)
         if action and event.type == carb.input.KeyboardEventType.KEY_PRESS:
             self.queue.append(action)
@@ -89,15 +102,14 @@ class Controls:
 
     def clear_movement(self):
         self.unsampled.clear()
+        self.preferred_direction[:] = [None, None]
         self.pulse_ticks[:] = [0] * 4
         self.last_axes = (0, 0)
 
-    def nudge(self, direction):
+    def nudge(self, direction, ticks=BUTTON_NUDGE_TICKS):
         if self.match.phase == "live":
-            # One click (or an otherwise missed tap) gives a visible movement.
-            opposite = (1, 0, 3, 2)[direction]
-            self.pulse_ticks[opposite] = 0
-            self.pulse_ticks[direction] = 36
+            self.pulse_ticks[direction ^ 1] = 0
+            self.pulse_ticks[direction] = ticks
 
     def dispatch(self):
         while self.queue:
@@ -105,16 +117,23 @@ class Controls:
             self.clear_movement()
 
     def axes(self):
-        focused = self.app_window.is_focused()
-        if self.was_focused and not focused:
+        if not self.app_window.is_focused():
             self.clear_movement()
-        self.was_focused = focused
-        active = []
-        for i, keys in enumerate(self.directions):
-            down = any(self.input.get_keyboard_value(self.keyboard, k) > .5 for k in keys)
-            if down:
-                self.unsampled.difference_update(keys)
-            active.append(bool(down or self.pulse_ticks[i]))
+            return self.last_axes
+        held = {k for k in self.direction_index if self.input.get_keyboard_value(self.keyboard, k) > .5}
+        self.unsampled.difference_update(held)
+        active = [any(k in held for k in pair) for pair in self.directions]
+        for first in (0, 2):
+            second = first + 1
+            if active[first] or active[second]:
+                # Physical keys take priority over a queued tap or panel click.
+                self.pulse_ticks[first] = self.pulse_ticks[second] = 0
+                newest = self.preferred_direction[first // 2]
+                if active[first] and active[second] and newest is not None:
+                    active[newest ^ 1] = False
+            else:
+                active[first] = self.pulse_ticks[first] > 0
+                active[second] = self.pulse_ticks[second] > 0
         forward, back, left, right = active
         self.last_axes = (forward-back, right-left)
         return self.last_axes
@@ -207,6 +226,7 @@ def run():
             print(f"Human point recording: {match.journal.path}", flush=True)
     else:
         match = Match()
+    match.keyboard_sensitivity = args.sensitivity
     controls = None
     if not headless:
         viewport = get_active_viewport()
