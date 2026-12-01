@@ -9,6 +9,8 @@ from hockey_track_fit import fit_motion
 
 
 class VisionMatch(Match):
+    rail_defense_enabled = False
+
     def __init__(self):
         self.matrix = None
         self.lead = .15
@@ -59,10 +61,15 @@ class VisionMatch(Match):
             self.seen.clear()
             if self.swing_elapsed is None:
                 self.aim=0.
-        if len(self.seen)>=3 and self.swing_elapsed is None:
+        if len(self.seen)>=3 and (self.swing_elapsed is None or self.rail_defense_enabled):
             times=np.array([n for n,_ in self.seen],dtype=float)*DT
             xy=np.array([pt for _,pt in self.seen])
             latest,v=fit_motion(times,xy,tick*DT)
+            if self.rail_defense_enabled and self._defend_rail(latest, v):
+                return
+            if self.swing_elapsed is not None:
+                self._move_robot()
+                return
             if v[0]<-.055:
                 eta=(.451-latest[0])/v[0]
                 half=.202
@@ -75,6 +82,8 @@ class VisionMatch(Match):
             elif latest[0]<.49 and abs(v[0])<.055 and observed is not None:
                 self.aim=float(np.clip(latest[1],-.176,.176))
                 self._start_stroke(float(latest[1]), latest, v)
+        elif self.rail_defense_enabled and self._defend_rail(None, None):
+            return
         self._move_robot()
 
     def _start_stroke(self, intercept, xy, velocity):

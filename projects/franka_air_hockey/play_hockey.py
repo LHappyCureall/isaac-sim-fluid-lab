@@ -217,8 +217,8 @@ class FrameClock:
 def run():
     if args.vision:
         from hockey_learning import read_profile
-        from hockey_guard import GuardMatch, load_guard
-        match = GuardMatch.from_checkpoint(Path(__file__).with_name('hockey_vision_policy.json'))
+        from hockey_guard import RailGuardMatch, load_guard
+        match = RailGuardMatch.from_checkpoint(Path(__file__).with_name('hockey_vision_policy.json'))
         defaults = read_profile(Path(__file__).with_name("hockey_point_policy.json"))
         defaults.update(load_guard(Path(__file__).with_name("hockey_serve_policy.json")))
         record_dir = None

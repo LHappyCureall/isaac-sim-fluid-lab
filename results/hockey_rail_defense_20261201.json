@@ -1,0 +1,411 @@
+{
+  "date": "2026-12-01",
+  "environment": "Isaac Sim 6.2.0 / PhysX, overhead RGB, stationary player",
+  "description": "Matched synthetic initial states. Each point observed up to 4 simulated seconds. A return requires a Franka touch followed by a legal forward crossing. An own goal is a conceded goal last touched by Franka.",
+  "sources": {
+    "check_hockey_rails.py": "5ef993d2929be99293f082c140f5410c8ef4778d667177ff41e6760618e2b0c8",
+    "hockey_guard.py": "845f8efe5d5176ae5ea530d957edbf435bad0fd2cd87efe23e34b38a033b8728",
+    "hockey_vision.py": "a39b926bd44286b1708d0f5098309cf3143d8dae77089a4ef694a0521511625a",
+    "hockey_match.py": "c4d2b0981b7164be16e25287ed853a3049bde35f5df0d393f91c8a9f595d0d9a",
+    "hockey_tactics.py": "392236b951408f6985f5dc3a2da29985520abfb6e0a54e74a494d11899bfc4a7",
+    "hockey_vision_policy.json": "003379cb46ef91cc4dbcbeb73f80db69bcfd2d2d6e42bff863d5eb30fb59146b",
+    "hockey_point_policy.json": "173a60f37edc8587749e02c5fe309e7df6f1fb19b6996c9afb6530dff29bf93a",
+    "hockey_serve_policy.json": "261c3f364ffc9719e03ed1ecd270c85320ed9c1903ec8e2f47bc60aef08af731"
+  },
+  "conditions": [
+    [
+      "rail",
+      0.704,
+      0.194,
+      -0.55,
+      0.015
+    ],
+    [
+      "fast_rail",
+      0.69,
+      0.183,
+      -0.81,
+      0.091
+    ],
+    [
+      "fast_counter",
+      0.635,
+      0.201,
+      -1.18,
+      -0.03
+    ],
+    [
+      "deep_counter",
+      0.327,
+      0.17,
+      -0.36,
+      -0.062
+    ],
+    [
+      "loose",
+      0.336,
+      0.162,
+      -0.032,
+      0.012
+    ],
+    [
+      "corner",
+      0.348,
+      0.185,
+      -0.215,
+      0.048
+    ],
+    [
+      "bank",
+      0.694,
+      0.148,
+      -0.58,
+      0.245
+    ],
+    [
+      "center",
+      0.707,
+      0.048,
+      -0.49,
+      -0.027
+    ]
+  ],
+  "pairs": [
+    {
+      "case": "rail",
+      "side": -1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "rail",
+      "side": 1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "fast_rail",
+      "side": -1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 1
+      }
+    },
+    {
+      "case": "fast_rail",
+      "side": 1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "fast_counter",
+      "side": -1,
+      "original": {
+        "returned": false,
+        "against": true,
+        "own_goal": true,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 3
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 1
+      }
+    },
+    {
+      "case": "fast_counter",
+      "side": 1,
+      "original": {
+        "returned": false,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 4
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 1
+      }
+    },
+    {
+      "case": "deep_counter",
+      "side": -1,
+      "original": {
+        "returned": false,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 1
+      }
+    },
+    {
+      "case": "deep_counter",
+      "side": 1,
+      "original": {
+        "returned": false,
+        "against": true,
+        "own_goal": true,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 1
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "loose",
+      "side": -1,
+      "original": {
+        "returned": false,
+        "against": false,
+        "own_goal": false,
+        "dead": true,
+        "outcome": "dead",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "loose",
+      "side": 1,
+      "original": {
+        "returned": false,
+        "against": false,
+        "own_goal": false,
+        "dead": true,
+        "outcome": "dead",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": false,
+        "against": false,
+        "own_goal": false,
+        "dead": true,
+        "outcome": "dead",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "corner",
+      "side": -1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 1
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "corner",
+      "side": 1,
+      "original": {
+        "returned": false,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 2
+      },
+      "rail_defense": {
+        "returned": false,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "bank",
+      "side": -1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "bank",
+      "side": 1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "center",
+      "side": -1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    },
+    {
+      "case": "center",
+      "side": 1,
+      "original": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "goal",
+        "backward_contacts": 0
+      },
+      "rail_defense": {
+        "returned": true,
+        "against": false,
+        "own_goal": false,
+        "dead": false,
+        "outcome": "time_limit",
+        "backward_contacts": 0
+      }
+    }
+  ],
+  "totals": {
+    "original": {
+      "returned": 9,
+      "against": 2,
+      "own_goal": 2,
+      "dead": 2,
+      "backward_contacts": 11
+    },
+    "rail_defense": {
+      "returned": 14,
+      "against": 0,
+      "own_goal": 0,
+      "dead": 1,
+      "backward_contacts": 4
+    }
+  }
+}

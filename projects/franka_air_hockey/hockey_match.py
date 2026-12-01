@@ -276,7 +276,10 @@ class Match:
             fraction = min(t / forward_s, 1.) if t <= forward_s else max(0., 1.-(t-forward_s)/.24)
             offset = .107 * fraction**2 * (3.-2.*fraction)
             self.swing_elapsed = None if t >= forward_s + .24 else t + 1/60
-        ref = ik(self.q, np.array([ROBOT_HOME_X + offset, self.aim, HEIGHT]), 0., TOOL)
+        self._drive_robot(ROBOT_HOME_X + offset, self.aim)
+
+    def _drive_robot(self, x, y):
+        ref = ik(self.q, np.array([x, y, HEIGHT]), 0., TOOL)
         self.q += np.clip(ref-self.q, -vel*4*DT*.8, vel*4*DT*.8)
         self.q[7:] = .012
         self.targets[0, self.order] = self.q
