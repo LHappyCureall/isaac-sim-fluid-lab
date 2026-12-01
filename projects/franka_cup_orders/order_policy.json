@@ -1,0 +1,21 @@
+{
+  "kind": "three_cup_metering_v1",
+  "lead_ml": {
+    "A": 1.343,
+    "B": 1.49,
+    "C": 1.317
+  },
+  "training_seeds": [
+    12106,
+    12107
+  ],
+  "simulation_source_sha256": {
+    "run_order.py": "f3561a92e1324c74da88e2ba5a9b095635486e20a343aa31cc6f3f8d91839bc6",
+    "order_scene.py": "1457bbaa975ddbc8086058b910884144c9da68bb05e72ff8281c060113ca25c0"
+  },
+  "training_sha256": [
+    "6dba15e863e6c8f22178a2b63a30ad06e30ff4193aa17f59b17b87d07a178866",
+    "641d65cb7fa466b0d706de3bc6f307c4178f64707db22e68659bd19c0c65d744"
+  ],
+  "frozen_utc": "2026-12-01T13:43:37.034932+00:00"
+}

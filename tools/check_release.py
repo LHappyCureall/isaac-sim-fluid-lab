@@ -1061,6 +1061,8 @@ def main():
     check_hockey(ROOT)
     from cup_cell_bundle import check as check_cup_cell
     check_cup_cell(ROOT)
+    from cup_orders_bundle import check as check_cup_orders
+    check_cup_orders(ROOT)
     from case_catalog_bundle import check as check_case_catalog
     check_case_catalog(ROOT)
     _check_ai_results()

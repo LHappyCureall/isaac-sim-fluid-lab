@@ -1,0 +1,17 @@
+{
+  "kind": "three_cup_orders_20261201",
+  "goals_ml": {"A": 5, "B": 10, "C": 15},
+  "per_cup_absolute_tolerance_ml": 0.5,
+  "tray_radius_mm": 8,
+  "maximum_sampled_table_spill_particles": 1,
+  "maximum_unaccounted_at_end": 1,
+  "calibration": [
+    {"id":"cal_006","seed":12106,"sequence":"ABC","initial_lead_ml":1.65},
+    {"id":"cal_007","seed":12107,"sequence":"CBA","initial_lead_ml":1.65}
+  ],
+  "test": [
+    {"id":"test_001","seed":12131,"layout":"CAB","sequence":"ABC"},
+    {"id":"test_002","seed":12132,"layout":"ABC","sequence":"BCA"},
+    {"id":"test_003","seed":12133,"layout":"BCA","sequence":"CAB"}
+  ]
+}

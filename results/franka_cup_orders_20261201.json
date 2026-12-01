@@ -1,0 +1,294 @@
+{
+  "kind": "three_cup_orders_20261201",
+  "policy_sha256": "765e3563620c8f3817a78de2696c1b681405884e178908cddd3c6c1418cc516a",
+  "pass_count": 0,
+  "order_count": 3,
+  "tests": [
+    {
+      "id": "test_001",
+      "seed": 12131,
+      "layout": "CAB",
+      "sequence": "ABC",
+      "camera_layout": "CAB",
+      "final_ml": {
+        "A": 4.96,
+        "B": 9.813333333333334,
+        "C": 14.88
+      },
+      "errors_ml": {
+        "A": -0.040000000000000036,
+        "B": -0.18666666666666565,
+        "C": -0.11999999999999922
+      },
+      "gates": {
+        "A": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        },
+        "B": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        },
+        "C": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        }
+      },
+      "passed": false,
+      "physics_s": 62.1,
+      "wall_s": 917.72,
+      "peak_sampled_spill": 5,
+      "outside_final": 5,
+      "remaining_ml": 6.213333333333334,
+      "dose_details": {
+        "A": {
+          "goal_ml": 5.0,
+          "lead_ml": 1.343,
+          "release_trigger_ml": 3.8400000000000003,
+          "coarse_ml": 4.453333333333334,
+          "corrections_ml": [
+            4.96
+          ],
+          "actual_ml": 4.96,
+          "delta_ml": -0.040000000000000036,
+          "initial_source_particles": 1350,
+          "after_stock": 1156
+        },
+        "B": {
+          "goal_ml": 10.0,
+          "lead_ml": 1.49,
+          "release_trigger_ml": 8.986666666666666,
+          "coarse_ml": 9.733333333333334,
+          "corrections_ml": [],
+          "actual_ml": 9.813333333333334,
+          "delta_ml": -0.18666666666666565,
+          "initial_source_particles": 1156,
+          "after_stock": 783
+        },
+        "C": {
+          "goal_ml": 15.0,
+          "lead_ml": 1.317,
+          "release_trigger_ml": 13.760000000000002,
+          "coarse_ml": 13.706666666666667,
+          "corrections_ml": [
+            14.533333333333335,
+            14.88
+          ],
+          "actual_ml": 14.88,
+          "delta_ml": -0.11999999999999922,
+          "initial_source_particles": 783,
+          "after_stock": 233
+        }
+      },
+      "spill_limit_first_observed": {
+        "phase": "return_hand",
+        "physics_s": 31.25,
+        "already_on_table": 3
+      }
+    },
+    {
+      "id": "test_002",
+      "seed": 12132,
+      "layout": "ABC",
+      "sequence": "BCA",
+      "camera_layout": "ABC",
+      "final_ml": {
+        "A": 4.906666666666667,
+        "B": 10.213333333333335,
+        "C": 14.986666666666668
+      },
+      "errors_ml": {
+        "A": -0.09333333333333282,
+        "B": 0.2133333333333347,
+        "C": -0.013333333333331865
+      },
+      "gates": {
+        "B": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        },
+        "C": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        },
+        "A": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        }
+      },
+      "passed": false,
+      "physics_s": 64.567,
+      "wall_s": 947.41,
+      "peak_sampled_spill": 9,
+      "outside_final": 9,
+      "remaining_ml": 5.653333333333333,
+      "dose_details": {
+        "B": {
+          "goal_ml": 10.0,
+          "lead_ml": 1.49,
+          "release_trigger_ml": 8.533333333333333,
+          "coarse_ml": 9.120000000000001,
+          "corrections_ml": [
+            10.186666666666667
+          ],
+          "actual_ml": 10.213333333333335,
+          "delta_ml": 0.2133333333333347,
+          "initial_source_particles": 1350,
+          "after_stock": 963
+        },
+        "C": {
+          "goal_ml": 15.0,
+          "lead_ml": 1.317,
+          "release_trigger_ml": 14.053333333333335,
+          "coarse_ml": 14.453333333333335,
+          "corrections_ml": [
+            14.986666666666668
+          ],
+          "actual_ml": 14.986666666666668,
+          "delta_ml": -0.013333333333331865,
+          "initial_source_particles": 963,
+          "after_stock": 397
+        },
+        "A": {
+          "goal_ml": 5.0,
+          "lead_ml": 1.343,
+          "release_trigger_ml": 3.68,
+          "coarse_ml": 3.6,
+          "corrections_ml": [
+            4.4,
+            4.906666666666667
+          ],
+          "actual_ml": 4.906666666666667,
+          "delta_ml": -0.09333333333333282,
+          "initial_source_particles": 396,
+          "after_stock": 212
+        }
+      },
+      "spill_limit_first_observed": {
+        "phase": "return_hand",
+        "physics_s": 12.85,
+        "already_on_table": 3
+      }
+    },
+    {
+      "id": "test_003",
+      "seed": 12133,
+      "layout": "BCA",
+      "sequence": "CAB",
+      "camera_layout": "BCA",
+      "final_ml": {
+        "A": 4.96,
+        "B": 10.08,
+        "C": 14.8
+      },
+      "errors_ml": {
+        "A": -0.040000000000000036,
+        "B": 0.08000000000000007,
+        "C": -0.1999999999999993
+      },
+      "gates": {
+        "C": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        },
+        "A": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        },
+        "B": {
+          "empty_carry": true,
+          "full_carry": true,
+          "station": true,
+          "stable": true,
+          "correct_slot": true,
+          "correct_dose": true
+        }
+      },
+      "passed": false,
+      "physics_s": 64.275,
+      "wall_s": 931.22,
+      "peak_sampled_spill": 5,
+      "outside_final": 9,
+      "remaining_ml": 5.920000000000001,
+      "dose_details": {
+        "C": {
+          "goal_ml": 15.0,
+          "lead_ml": 1.317,
+          "release_trigger_ml": 14.053333333333335,
+          "coarse_ml": 14.533333333333335,
+          "corrections_ml": [
+            14.8
+          ],
+          "actual_ml": 14.8,
+          "delta_ml": -0.1999999999999993,
+          "initial_source_particles": 1350,
+          "after_stock": 782
+        },
+        "A": {
+          "goal_ml": 5.0,
+          "lead_ml": 1.343,
+          "release_trigger_ml": 3.7600000000000002,
+          "coarse_ml": 4.453333333333334,
+          "corrections_ml": [
+            4.96
+          ],
+          "actual_ml": 4.96,
+          "delta_ml": -0.040000000000000036,
+          "initial_source_particles": 782,
+          "after_stock": 595
+        },
+        "B": {
+          "goal_ml": 10.0,
+          "lead_ml": 1.49,
+          "release_trigger_ml": 8.586666666666668,
+          "coarse_ml": 8.773333333333333,
+          "corrections_ml": [
+            9.520000000000001,
+            10.08
+          ],
+          "actual_ml": 10.08,
+          "delta_ml": 0.08000000000000007,
+          "initial_source_particles": 594,
+          "after_stock": 222
+        }
+      },
+      "spill_limit_first_observed": {
+        "phase": "lift_full",
+        "physics_s": 34.65,
+        "already_on_table": 5
+      }
+    }
+  ]
+}
