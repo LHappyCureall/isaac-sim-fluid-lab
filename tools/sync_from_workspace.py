@@ -1295,6 +1295,8 @@ def prepare_sync(workspace):
     prepared.extend(prepare_dispensing(root, PROJECT_ROOT))
     from hockey_bundle import prepare as prepare_hockey
     prepared.extend(prepare_hockey(root))
+    from cup_cell_bundle import prepare as prepare_cup_cell
+    prepared.extend(prepare_cup_cell(root))
     from case_catalog_bundle import prepare as prepare_catalog
     prepared.extend(prepare_catalog(root, PROJECT_ROOT))
     return prepared
@@ -1317,10 +1319,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE)
     parser.add_argument("--dry-run", action="store_true", help="Validate all anchors and list changes; write nothing.")
-    parser.add_argument("--only", choices=["hockey"], help="Sync the independent hockey allowlist on its own.")
+    parser.add_argument("--only", choices=["hockey", "cup-cell"], help="Sync one independent experiment allowlist.")
     args = parser.parse_args(argv)
     workspace = args.workspace.expanduser().resolve()
-    if args.only == "hockey":
+    if args.only == "cup-cell":
+        from cup_cell_bundle import prepare as prepare_cup_cell
+        prepared = prepare_cup_cell(workspace)
+        snapshots = {}
+    elif args.only == "hockey":
         from hockey_bundle import prepare as prepare_hockey
         prepared = prepare_hockey(workspace)
         snapshots = {}

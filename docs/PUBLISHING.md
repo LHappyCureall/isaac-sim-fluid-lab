@@ -2,6 +2,8 @@
 
 ## 进入版本管理
 
+马克杯灌装摆盘工位通过 `tools/cup_cell_bundle.py` 同步实验代码、使用说明、选定的夹持参数和独立测试摘要。SDK 内的杯子网格、机器人资产及逐步记录留在本地。
+
 曲棍球使用 `tools/hockey_bundle.py` 的明确清单，只同步自写源码、公开启动器、选定控制参数、匿名模拟对照汇总和一张玩家视角截图。真人会话、逐帧数据、USD 和 SDK 都留在本地。
 
 曲棍球 README 的展示素材另行收录玩家视角图 `docs/images/franka_air_hockey_player_view.png`、成片 `docs/demos/franka_air_hockey_match.mp4` 和同名的 `_preview.gif`。后续打法迭代只发布最终选定的策略和验收摘要。真人逐分输赢、按键和逐次触球记录、训练明细、中间候选与录制源素材保存在本机。

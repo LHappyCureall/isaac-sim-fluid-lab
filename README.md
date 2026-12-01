@@ -30,6 +30,7 @@ Franka 在匀速传送带上连续分装 10 mL。三个独立初态的 12 杯全
 
 | 文件 | 内容 |
 | --- | --- |
+| `play_franka_cup_cell.bat` | Franka 取空杯、工位定量灌装、夹起满杯摆盘。[运行方法和测试记录](projects/franka_cup_cell/README.md) |
 | `droplet_milkcrown_newton_surface.py` | milkcrown 连续水面、透明水材质和桌面切换 |
 | `droplet_milkcrown_newton_view.py` | 水冠面板切换 Surface / Particles / Both，保持同一次仿真 |
 | `droplet_milkcrown_newton.py` | milkcrown 的隐式 MPM 实现 |

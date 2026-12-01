@@ -1,0 +1,83 @@
+{
+  "task": "narrow SDK mug, gravity fill station, tray placement",
+  "date": "2026-12-01",
+  "calibration": [
+    {
+      "jaw_mm": 26.0,
+      "passes": 2,
+      "mean_finger_N": 7.868791284488909
+    },
+    {
+      "jaw_mm": 30.0,
+      "passes": 2,
+      "mean_finger_N": 2.777075629089818
+    }
+  ],
+  "selected_jaw_mm": 30.0,
+  "policy_sha256": "fef3d397d046f9316a41789e8f7866d6d8ee235b363820b557c70a3bc4034dc9",
+  "count_train": 4,
+  "count_test": 3,
+  "test_passes": 3,
+  "test": [
+    {
+      "seed": 13011,
+      "command_per_finger_mm": 30.0,
+      "passed": true,
+      "station_ml": 10.0,
+      "final_ml": 10.0,
+      "tray_xy_error_mm": 0.16465036550485793,
+      "physical_s": 18.3,
+      "wall_s": 83.59,
+      "final_outside_particles": 0,
+      "max_sampled_spill_particles": 0,
+      "gates": {
+        "empty_pick": true,
+        "station_release": true,
+        "fill": true,
+        "full_pick": true,
+        "tray": true,
+        "retained": true
+      }
+    },
+    {
+      "seed": 13012,
+      "command_per_finger_mm": 30.0,
+      "passed": true,
+      "station_ml": 10.0,
+      "final_ml": 10.0,
+      "tray_xy_error_mm": 0.12134158060600927,
+      "physical_s": 18.3,
+      "wall_s": 83.62,
+      "final_outside_particles": 0,
+      "max_sampled_spill_particles": 0,
+      "gates": {
+        "empty_pick": true,
+        "station_release": true,
+        "fill": true,
+        "full_pick": true,
+        "tray": true,
+        "retained": true
+      }
+    },
+    {
+      "seed": 13013,
+      "command_per_finger_mm": 30.0,
+      "passed": true,
+      "station_ml": 10.0,
+      "final_ml": 10.0,
+      "tray_xy_error_mm": 0.1836718299994607,
+      "physical_s": 18.3,
+      "wall_s": 96.16,
+      "final_outside_particles": 0,
+      "max_sampled_spill_particles": 0,
+      "gates": {
+        "empty_pick": true,
+        "station_release": true,
+        "fill": true,
+        "full_pick": true,
+        "tray": true,
+        "retained": true
+      }
+    }
+  ]
+}

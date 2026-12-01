@@ -1059,6 +1059,8 @@ def main():
     check_dispensing(ROOT)
     from hockey_bundle import check as check_hockey
     check_hockey(ROOT)
+    from cup_cell_bundle import check as check_cup_cell
+    check_cup_cell(ROOT)
     from case_catalog_bundle import check as check_case_catalog
     check_case_catalog(ROOT)
     _check_ai_results()

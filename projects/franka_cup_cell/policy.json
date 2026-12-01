@@ -1,0 +1,9 @@
+{
+  "kind": "cup_cell_contact_grip_v1",
+  "jaw_mm": 30.0,
+  "train_seeds": [
+    12011,
+    12012
+  ],
+  "frozen_utc": "2026-12-01T11:35:35.587341+00:00"
+}
