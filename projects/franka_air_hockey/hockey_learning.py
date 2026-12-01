@@ -1,5 +1,5 @@
 """Local point history and a six-action contextual bandit for air hockey."""
-from collections import defaultdict
+from collections import defaultdict, deque
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -31,6 +31,7 @@ class PointLearner:
     def __init__(self, defaults):
         self.defaults = defaults.copy()
         self.counts = defaultdict(lambda: [0, 0])
+        self.recent_losses = deque(maxlen=2)
 
     def observe(self, row):
         key = row.get("context"), row.get("action")
@@ -40,8 +41,23 @@ class PointLearner:
         entry = self.counts[key]
         entry[0] += int(row["outcome"] == "win")
         entry[1] += 1
+        if row["outcome"] == "loss":
+            self.recent_losses.append(key[1])
+        else:
+            self.recent_losses.clear()
 
     def select(self, ctx):
+        action, reason = self._usual_choice(ctx)
+        if tuple(self.recent_losses) == (action, action):
+            # Try another lane at the same stroke speed. Count trials in this
+            # context only, even when both losses came from different openings.
+            pace = ACTIONS[action][1]
+            alternatives = [a for a in ACTIONS if a != action and ACTIONS[a][1] == pace]
+            probe = min(alternatives, key=lambda a: (self.counts[ctx, a][1], a))
+            return probe, "explore_after_losses"
+        return action, reason
+
+    def _usual_choice(self, ctx):
         default = self.defaults[ctx]
         total = sum(self.counts[ctx, a][1] for a in ACTIONS)
         if total % 4 == 3:

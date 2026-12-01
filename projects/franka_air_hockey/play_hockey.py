@@ -158,7 +158,11 @@ class Controls:
             action = getattr(game, "action", None) or "waiting"
             if game.learner:
                 n = sum(count for wins, count in game.learner.counts.values())
-                self.learning_status.text = f"Local learning ON  |  Scored points with a tactic: {n}  |  {action}"
+                reason = getattr(game, "reason", None)
+                why = {"exploit": "preferred", "explore": "exploring",
+                       "explore_after_losses": "switch after 2 losses"}.get(reason, "")
+                tactic = f"{action} ({why})" if why else action
+                self.learning_status.text = f"Local learning ON  |  Scored points: {n}  |  {tactic}"
             else:
                 self.learning_status.text = f"Fixed opponent  |  {action}"
 

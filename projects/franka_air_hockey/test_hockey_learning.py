@@ -41,3 +41,41 @@ class PointLearningTest(unittest.TestCase):
         self.assertEqual(why,"explore")
         self.assertIn(action,ACTIONS)
         self.assertNotEqual(action,BASE)
+
+    def test_two_losses_switch_lane_across_openings_and_replay(self):
+        with tempfile.TemporaryDirectory() as temp:
+            learner = PointLearner(self.defaults())
+            log = HumanJournal(temp, learner)
+            for ctx, outcome in [("center", "win"), ("center", "win"),
+                                 ("center", "loss"), ("serve", "loss")]:
+                row = dict(schema=1, context=ctx, action=BASE, opponent="human", outcome=outcome)
+                log.finish(row)
+                learner.observe(row)
+            log.close()
+            replay = PointLearner(self.defaults())
+            log = HumanJournal(temp, replay)
+            log.close()
+            for model in (learner, replay):
+                self.assertEqual(model.select("serve"), ("left_normal", "explore_after_losses"))
+                self.assertEqual(model.select("center"), ("left_fast", "explore"))
+                self.assertEqual(model.counts["serve", BASE], [0, 1])
+                self.assertEqual(model.counts["center", BASE], [2, 3])
+
+    def test_only_credited_losses_trigger_and_a_scored_win_clears_them(self):
+        learner = PointLearner(self.defaults())
+        def observe(action, outcome, opponent="human"):
+            learner.observe(dict(schema=1, context="serve", action=action, opponent=opponent, outcome=outcome))
+
+        observe(BASE, "loss")
+        observe(BASE, "loss", "scripted")
+        observe(None, "loss")
+        observe(BASE, "dead")
+        self.assertEqual(learner.select("center"), (BASE, "exploit"))
+        observe("right_fast", "loss")
+        self.assertEqual(learner.select("center"), (BASE, "exploit"))
+        observe(BASE, "loss")
+        observe(BASE, "aborted")
+        observe(BASE, "loss")
+        self.assertEqual(learner.select("center"), ("left_normal", "explore_after_losses"))
+        observe("left_normal", "win")
+        self.assertEqual(learner.select("center"), (BASE, "exploit"))
