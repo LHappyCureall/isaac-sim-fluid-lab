@@ -4,6 +4,12 @@
 
 Franka 在匀速传送带上连续分装 10 mL。三个独立初态的 12 杯全部进入 ±0.5 mL，最大绝对误差 0.178 mL。另有 8 杯和 12 杯的补水工位测试。[流水线实验与逐杯结果](docs/DISPENSING_20261130.md)
 
+[![Franka 向匀速经过的第一只杯分装，画面同步显示四杯实收量](docs/demos/continuous_001_preview.gif)](docs/demos/continuous_001.mp4)
+
+[观看完整四杯分装（MP4，42 秒）](docs/demos/continuous_001.mp4) · [下载 MP4](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/continuous_001.mp4)
+
+视频按原始仿真时间回放第一轮独立测试（初态 301281）。A1、B1、A2、B2 最终分别收到 9.82、10.10、10.00、10.00 mL，峰值洒出 0 粒。
+
 [40mL粗倒与回倾复验](docs/UPSTREAM40_20261128.md)完成33次实时执行：旧洒2粒初态修为零洒出，十个新初态均通过±0.5mL、24秒完整回位及最多洒1粒要求。平均完整动作由14.39缩为4.95秒；MAE由0.206变为0.270mL，精度没有提高。20/30mL与GUI默认保持原版。
 
 [![Franka 向烧杯定量倒入 40 mL 水并返回预握位置（慢放）](docs/demos/robot_droplet_slow.gif)](docs/demos/robot_droplet_slow.gif)
