@@ -1057,6 +1057,8 @@ def main():
         assert result["mass_conserved"] and result["particle_count"] == 5330
     from dispensing_bundle import check as check_dispensing
     check_dispensing(ROOT)
+    from hockey_bundle import check as check_hockey
+    check_hockey(ROOT)
     _check_ai_results()
     _check_full_results()
     _check_precision_results()

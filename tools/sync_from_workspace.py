@@ -1293,6 +1293,8 @@ def prepare_sync(workspace):
     prepared.extend(upstream40.prepare(root, PROJECT_ROOT, prepared))
     from dispensing_bundle import prepare as prepare_dispensing
     prepared.extend(prepare_dispensing(root, PROJECT_ROOT))
+    from hockey_bundle import prepare as prepare_hockey
+    prepared.extend(prepare_hockey(root))
     return prepared
 
 
@@ -1313,11 +1315,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE)
     parser.add_argument("--dry-run", action="store_true", help="Validate all anchors and list changes; write nothing.")
+    parser.add_argument("--only", choices=["hockey"], help="Sync the independent hockey allowlist on its own.")
     args = parser.parse_args(argv)
-    prepared = prepare_sync(args.workspace)
     workspace = args.workspace.expanduser().resolve()
-    snapshots = {name: binding["snapshot"] for name, binding in ARCHIVED_SOURCE_BINDINGS.items()
-                 if publication_source(workspace, name) != (workspace / name).resolve()}
+    if args.only == "hockey":
+        from hockey_bundle import prepare as prepare_hockey
+        prepared = prepare_hockey(workspace)
+        snapshots = {}
+    else:
+        prepared = prepare_sync(workspace)
+        snapshots = {name: binding["snapshot"] for name, binding in ARCHIVED_SOURCE_BINDINGS.items()
+                     if publication_source(workspace, name) != (workspace / name).resolve()}
     changed = []
     for relative, content in prepared:
         destination = PROJECT_ROOT / relative

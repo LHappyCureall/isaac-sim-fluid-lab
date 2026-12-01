@@ -1,0 +1,68 @@
+"""Public source and aggregate-only allowlist for the interactive air-hockey example."""
+import hashlib
+import json
+
+
+GAME = "projects/franka_air_hockey/"
+FILES = ("play_hockey.py", "hockey_match.py", "hockey_camera.py", "hockey_track_fit.py", "hockey_vision.py",
+         "hockey_learning.py", "hockey_tactics.py", "hockey_guard.py", "panda_ik.py", "prepare_hockey_robot.py",
+         "train_hockey_vision.py", "train_hockey_tactics.py", "train_hockey_serve.py", "check_hockey_match.py",
+         "check_hockey_vision_ui.py", "test_hockey_track_fit.py", "test_hockey_learning.py",
+         "hockey_vision_policy.json", "hockey_point_policy.json", "hockey_serve_policy.json")
+RESULT = "results/hockey_tactics_20261201.json"
+PREVIEW = "docs/images/franka_air_hockey_player.png"
+REVIEWED = {
+    RESULT: "aa736eff711c3858c3be00c76d97239e1a35ade2afa8e4f303e4f0654a45cce9",
+    PREVIEW: "ad032f8e1c33572ae0f2918e713dce4737ae739ddaac15a66c074ecdab740b4f",
+}
+
+
+def prepare(workspace):
+    mapping = {GAME+n: GAME+n for n in FILES}
+    for n in ("play_franka_air_hockey.bat","play_franka_air_hockey_vision.bat"):
+        mapping[n]=n
+    mapping["droplet_out/franka_air_hockey/tactics_20261201/public_summary.json"]=RESULT
+    mapping["droplet_out/franka_air_hockey/player_controls_001/installed_vision_left.png"] = PREVIEW
+    output=[]
+    for source, target in mapping.items():
+        data=(workspace/source).read_bytes()
+        if not target.endswith(".png"):
+            content = data.decode("utf-8-sig").replace("\r\n", "\n")
+            if target.endswith((".py", ".bat")):
+                content = content.rstrip("\n") + "\n"
+            data = content.encode("utf8")
+        if target in REVIEWED and hashlib.sha256(data).hexdigest() != REVIEWED[target]:
+            raise ValueError(f"Review the changed public experiment artifact before syncing: {target}")
+        output.append((target,data))
+    return output
+
+
+def check(root):
+    import sys
+    import unittest
+    for name in FILES:
+        path=root/GAME/name
+        assert path.is_file(), name
+        if path.suffix==".py":
+            compile(path.read_text("utf8"),str(path),"exec")
+    data=json.loads((root/RESULT).read_text("utf8"))
+    for study, split_counts in (("mixed_points", (48,16,24)), ("guarded_serves",(0,24,24))):
+        summary=data[study]
+        for split,n in zip(("train","validation","test"),split_counts):
+            counts=summary.get(split,{})
+            assert sum(r["points"] for r in counts.values())==n
+            assert all(r["wins"]+r["losses"]+r["dead"]+r["timeouts"]==r["points"] for r in counts.values())
+    assert data["opponent"]=="scripted"
+    sys.path.insert(0,str(root/GAME))
+    try:
+        from hockey_learning import read_profile, BASE
+        base=read_profile(root/GAME/"hockey_point_policy.json")
+        if not data["mixed_points"]["promoted"]:
+            assert all(a==BASE for a in base.values())
+        if not data["guarded_serves"]["promoted"]:
+            guard=json.loads((root/GAME/"hockey_serve_policy.json").read_text("utf8"))
+            assert all(a==BASE for a in guard["defaults"].values())
+        suite=unittest.defaultTestLoader.loadTestsFromName("test_hockey_learning")
+        assert unittest.TextTestRunner(verbosity=0).run(suite).wasSuccessful()
+    finally:
+        sys.path.pop(0)

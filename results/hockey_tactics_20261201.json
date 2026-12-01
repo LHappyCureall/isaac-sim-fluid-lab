@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-01",
+  "opponent": "scripted",
+  "points_total": 136,
+  "mixed_points": {
+    "schema": 1,
+    "seed_by_split": {
+      "train": 618051,
+      "validation": 618052,
+      "test": 618053
+    },
+    "train": {
+      "straight_normal": {
+        "points": 8,
+        "wins": 4,
+        "losses": 0,
+        "timeouts": 4,
+        "dead": 0,
+        "returns": 8,
+        "robot_contacts": 16
+      },
+      "straight_fast": {
+        "points": 8,
+        "wins": 3,
+        "losses": 1,
+        "timeouts": 4,
+        "dead": 0,
+        "returns": 7,
+        "robot_contacts": 14
+      },
+      "left_normal": {
+        "points": 8,
+        "wins": 2,
+        "losses": 1,
+        "timeouts": 5,
+        "dead": 0,
+        "returns": 7,
+        "robot_contacts": 11
+      },
+      "left_fast": {
+        "points": 8,
+        "wins": 1,
+        "losses": 1,
+        "timeouts": 6,
+        "dead": 0,
+        "returns": 7,
+        "robot_contacts": 10
+      },
+      "right_normal": {
+        "points": 8,
+        "wins": 3,
+        "losses": 0,
+        "timeouts": 5,
+        "dead": 0,
+        "returns": 8,
+        "robot_contacts": 16
+      },
+      "right_fast": {
+        "points": 8,
+        "wins": 3,
+        "losses": 0,
+        "timeouts": 5,
+        "dead": 0,
+        "returns": 8,
+        "robot_contacts": 15
+      }
+    },
+    "candidate": {
+      "serve": "straight_normal",
+      "left": "straight_normal",
+      "center": "straight_normal",
+      "right": "straight_normal"
+    },
+    "validation_choice": "candidate",
+    "frozen_sha256": "7c846c39c9e2df4830625456a48c40eb5561bf07786f6c9d9ac226f88e151cd0",
+    "promoted": false,
+    "goalkeeper": "scripted",
+    "timeout_s": 3.0,
+    "validation": {
+      "baseline": {
+        "points": 8,
+        "wins": 2,
+        "losses": 0,
+        "timeouts": 6,
+        "dead": 0,
+        "returns": 8,
+        "robot_contacts": 16
+      },
+      "candidate": {
+        "points": 8,
+        "wins": 3,
+        "losses": 0,
+        "timeouts": 5,
+        "dead": 0,
+        "returns": 8,
+        "robot_contacts": 19
+      }
+    },
+    "test": {
+      "baseline": {
+        "points": 12,
+        "wins": 5,
+        "losses": 0,
+        "timeouts": 7,
+        "dead": 0,
+        "returns": 12,
+        "robot_contacts": 24
+      },
+      "candidate": {
+        "points": 12,
+        "wins": 5,
+        "losses": 1,
+        "timeouts": 6,
+        "dead": 0,
+        "returns": 12,
+        "robot_contacts": 27
+      }
+    },
+    "test_by_kind": {
+      "baseline": {
+        "serve": {
+          "points": 3,
+          "wins": 1,
+          "losses": 0,
+          "timeouts": 2,
+          "dead": 0,
+          "returns": 3,
+          "robot_contacts": 8
+        },
+        "direct": {
+          "points": 6,
+          "wins": 3,
+          "losses": 0,
+          "timeouts": 3,
+          "dead": 0,
+          "returns": 6,
+          "robot_contacts": 9
+        },
+        "bank": {
+          "points": 3,
+          "wins": 1,
+          "losses": 0,
+          "timeouts": 2,
+          "dead": 0,
+          "returns": 3,
+          "robot_contacts": 7
+        }
+      },
+      "candidate": {
+        "serve": {
+          "points": 3,
+          "wins": 1,
+          "losses": 0,
+          "timeouts": 2,
+          "dead": 0,
+          "returns": 3,
+          "robot_contacts": 10
+        },
+        "direct": {
+          "points": 6,
+          "wins": 4,
+          "losses": 0,
+          "timeouts": 2,
+          "dead": 0,
+          "returns": 6,
+          "robot_contacts": 10
+        },
+        "bank": {
+          "points": 3,
+          "wins": 0,
+          "losses": 1,
+          "timeouts": 2,
+          "dead": 0,
+          "returns": 3,
+          "robot_contacts": 7
+        }
+      }
+    },
+    "seconds": {
+      "physics": 206.18333333333334,
+      "wall_in_points": 461.5623208998004
+    }
+  },
+  "guarded_serves": {
+    "schema": 1,
+    "opponent": "scripted",
+    "selected_away": "away_normal",
+    "validation_choice": "baseline",
+    "promoted": false,
+    "frozen_sha256": "91597dd3d1d8ef2cd6acc8589d0c2a4f931fcd418210f88863dc86fc6dd2b4fd",
+    "validation": {
+      "baseline": {
+        "points": 8,
+        "wins": 6,
+        "losses": 0,
+        "timeouts": 2,
+        "dead": 0,
+        "returns": 8,
+        "robot_contacts": 21
+      },
+      "away_normal": {
+        "points": 8,
+        "wins": 5,
+        "losses": 0,
+        "timeouts": 3,
+        "dead": 0,
+        "returns": 8,
+        "robot_contacts": 19
+      },
+      "away_fast": {
+        "points": 8,
+        "wins": 4,
+        "losses": 0,
+        "timeouts": 3,
+        "dead": 1,
+        "returns": 7,
+        "robot_contacts": 10
+      }
+    },
+    "test": {
+      "baseline": {
+        "points": 12,
+        "wins": 8,
+        "losses": 0,
+        "timeouts": 4,
+        "dead": 0,
+        "returns": 12,
+        "robot_contacts": 27
+      },
+      "away_normal": {
+        "points": 12,
+        "wins": 8,
+        "losses": 0,
+        "timeouts": 4,
+        "dead": 0,
+        "returns": 12,
+        "robot_contacts": 26
+      }
+    },
+    "classified_heldout_first_swing": {
+      "baseline": 12,
+      "away_normal": 12
+    }
+  },
+  "training_robot_serves_first_outgoing_speed_m_s_median": {
+    "straight_normal": 0.42288367567970525,
+    "straight_fast": 0.5278053785104315,
+    "left_normal": 0.4428769606156143,
+    "left_fast": 0.5244655363610633,
+    "right_normal": 0.4086590368947395,
+    "right_fast": 0.4800896244817363
+  },
+  "training_robot_serves_per_action": 2,
+  "keyboard_fixture": {
+    "lateral_displacement_m": {
+      "KeyboardInput.A": -0.10400000214576721,
+      "KeyboardInput.D": 0.10400000214576721,
+      "short_A": -0.07800000160932541,
+      "button_D": 0.07800000160932541,
+      "button_A": -0.07800000160932541
+    },
+    "rendered_displacement_px": {
+      "left": -97.0,
+      "right": 97.0
+    },
+    "sim_s": 0.675,
+    "wall_s": 1.2987715000053868,
+    "display_frames": 9,
+    "rgb_samples_seen_by_display": 8,
+    "contacts": [
+      1,
+      1
+    ],
+    "returned_across_center": true,
+    "rally_end": "live",
+    "pause_resume_faceoff": true,
+    "recording_fixture": {
+      "points": 3,
+      "serve_action": "straight_normal",
+      "real_robot_contacts": 2,
+      "serve_result": "win",
+      "first_impact": {
+        "start_tick": 54,
+        "peak_normal_n": 2.250840663909912,
+        "normal_impulse_ns": 0.0093785027662913
+      },
+      "uncredited_loss": true,
+      "paused_reset_aborted": true
+    }
+  }
+}

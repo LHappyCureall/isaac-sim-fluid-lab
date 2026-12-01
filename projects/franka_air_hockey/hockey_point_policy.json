@@ -1,0 +1,11 @@
+{
+  "schema": "hockey_point_tactics_v1",
+  "defaults": {
+    "serve": "straight_normal",
+    "left": "straight_normal",
+    "center": "straight_normal",
+    "right": "straight_normal"
+  },
+  "simulation_candidate_promoted": false,
+  "study_protocol_sha256": "03b10aee41ba2ce667b30acd69cbe3f2e462286714bceeec43be30d51b2a964c"
+}

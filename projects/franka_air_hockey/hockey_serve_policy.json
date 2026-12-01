@@ -1,0 +1,9 @@
+{
+  "schema": "hockey_goalie_serve_v1",
+  "defaults": {
+    "serve_guard_left": "straight_normal",
+    "serve_guard_right": "straight_normal"
+  },
+  "promoted": false,
+  "study_protocol_sha256": "ed0eb6f5ae0ee67b7bcb8f53d86cb304ccfc4b82560a7e0fc4f0ebc6b8afca9c"
+}
