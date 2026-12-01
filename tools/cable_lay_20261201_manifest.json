@@ -1,0 +1,14 @@
+{
+  "inputs": {
+    "projects/cable_lay_gully/lay_gully.py": "0036d9ecb8f867cd09dedf63c7bc3bb9f38007c222cc203ed77974298de6fb3e",
+    "projects/cable_lay_gully/lay_cases.py": "08a9a48258d610b8b728cd0aa296079d33ffe4287c21c9b268ba39f29eda1488",
+    "projects/cable_lay_gully/add_g1.py": "5ef5a4ccc2399b7e7d1f93007168c9298662a4c28b4e93cc0d204db28c6bf4d1"
+  },
+  "published": {
+    "projects/cable_lay_gully/lay_gully.py": "c1c6abda3379639914b2702ebf750bf578b8d7c6ad4d79c52739ce6199ec3caf",
+    "projects/cable_lay_gully/lay_cases.py": "4d04699f31b7bd00695ea0d26ec6bfaa2fcba70f4cbbd425b45cca3cfd408b0d",
+    "projects/cable_lay_gully/add_g1.py": "33af68a28c4fa48ee662d3a0833480250f781b1bd55bcb491a37219500d403e1",
+    "results/cable_lay_20261201.json": "cdb3faaf31530e7afc210fe727d465b6aa129248f3cd54db90c0688c488a0f95",
+    "docs/CABLE_LAY_20261201.md": "66b18e120c0a88c2e3275c1c5e54148bdffe25e1e8947a3b209978f4117ec382"
+  }
+}

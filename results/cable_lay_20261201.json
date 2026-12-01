@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "ship_speed_m_s": 0.45,
+  "h1": "kinematic playback; hand joints disabled; not a learned locomotion or grasp policy",
+  "gully": {
+    "pass_rule": "unsupported span <= 2 m, bend radius >= 1.5 m, center gap <= 0.25 m",
+    "constant": {
+      "free_span_m": 10.89,
+      "min_bend_radius_m": 24.1,
+      "floor_gap_m": 2.75,
+      "passed": false
+    },
+    "slack": {
+      "slack_ratio": 1.25,
+      "sheave_z_m": 1.15,
+      "free_span_m": 0.0,
+      "min_bend_radius_m": 2.11,
+      "floor_gap_m": 0.04,
+      "passed": true
+    }
+  },
+  "cases": {
+    "pass_rule": "flat offset <= 0.30 m; reefs clearance >= 0.45 m and bend >= 1.5 m; slope and current stay in a 0.5 m corridor",
+    "flat": {
+      "max_offset_m": 0.211,
+      "min_radius_m": 1.903,
+      "passed": true
+    },
+    "reefs": {
+      "clearance_m": 0.746,
+      "min_radius_m": 1.532,
+      "passed": true,
+      "path": "fixed 0.75 m sine around three fixed reefs"
+    },
+    "slope": {
+      "max_offset_m": 0.16,
+      "settle_drift_m": -0.001,
+      "passed": true
+    },
+    "current": {
+      "water_velocity_m_s": [
+        0.0,
+        0.3,
+        0.0
+      ],
+      "max_offset_m": 0.331,
+      "settle_drift_m": 0.001,
+      "passed": true
+    }
+  },
+  "omitted": "Later random-reef controllers and the fixed-joint grasp test are omitted because the laid cable or the body did not meet the stated bar."
+}
