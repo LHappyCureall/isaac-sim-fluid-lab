@@ -34,6 +34,8 @@ git rev-parse --short HEAD
 
 **复习靠边 B 杯倾倒那一单**，可以从复现故障读到策略对照。[edge_diagnose.py](../training_lab/cup_handling/vision_training/edge_diagnose.py) 记录失败单，[edge_policy.py](../training_lab/cup_handling/vision_training/edge_policy.py) 让机械臂在拍照前移开，[edge_trials.py](../training_lab/cup_handling/vision_training/edge_trials.py) 标定纠偏阈值，[edge_match.py](../training_lab/cup_handling/vision_training/edge_match.py) 把冻结候选与当时采用的策略放到相同新布局中比较。[故障图与实测结论](../training_lab/cup_handling/vision_training/EDGE_RECOVERY.md)
 
+**复习四杯靠边时的 A 杯落点**，可对照夹持偏心、松手后的 8 mm 位置判据与新旧策略的配对成绩。[故障复现与参数训练](FOUR_CUP_SLOT_CENTERING.md)
+
 **查成绩**时，最近的三杯独立方向实验看 [review_cup_directions.py](../training_lab/cup_handling/vision_training/review_cup_directions.py)。基础课程看 [review.py](../training_lab/cup_handling/vision_training/review.py)。早期共享偏差实验看 [review_adaptive.py](../training_lab/cup_handling/vision_training/review_adaptive.py)。随机杯的 [review_random_cups.py](../training_lab/cup_handling/vision_training/review_random_cups.py) 还会用新布局实测冻结策略。[edge_review.py](../training_lab/cup_handling/vision_training/edge_review.py) 和 [edge_match_review.py](../training_lab/cup_handling/vision_training/edge_match_review.py) 分别核对靠边实验和新布局对照。已发布的相机、接触阈值和纠偏模型在 [models 目录](../training_lab/cup_handling/vision_training/models)，本机每轮是否采用新模型看该轮 `complete.json` 的 `promoted`。
 
 ### milkcrown 水冠演示、外观与液体运动
