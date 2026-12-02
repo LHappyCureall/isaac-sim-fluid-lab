@@ -52,6 +52,43 @@ git rev-parse --short HEAD
 
 本机 SDK 根目录里约 1 KB 的 `droplet_milkcrown_newton.py`、`droplet_milkcrown_newton_surface.py` 和 `droplet_splash.py` 负责将旧路径转到分类目录。当前本机的 view 和 surface 仍会通过这些入口加载依赖，修改时请打开 `training_lab/water_droplets/` 中的实现。根目录的 `robot_target_volume_*.py` 与 `train_target_volume_*.py` 属于机械臂定量倒水，入口另见[实验源码索引](EXPERIMENT_SOURCES.md)。
 
+## 复现五杯订单与继续训练
+
+[观看首页动画](../README.md#franka-五杯订单演示) · [打开完整 MP4](demos/franka_cup_orders.mp4)
+
+```mermaid
+flowchart TD
+  start["进入 training_lab/cup_handling"] --> replay["复现录像 · 固定种子 9823、5 杯和公开模型"]
+  replay --> play["相机定位 → 依序抓杯 → 同色格落稳"]
+  play --> again["本单结束后点 ▶ Play 重播"]
+  start --> train["继续训练 · 每轮生成新的 1–5 杯订单"]
+  train --> fit["10 张训练订单 → 拟合并冻结候选策略"]
+  fit --> compare["5 张验证订单 + 另 5 张测试订单 · 同布局对比新旧策略"]
+  compare --> decision{"两组都满足替换条件？"}
+  decision -->|是| use["下一轮使用新策略"]
+  decision -->|否| keep["下一轮沿用原策略"]
+```
+
+**复现录像。** 在准备好 Isaac Sim 和杯子资产后，从仓库根目录打开 PowerShell。若使用单独的 GitHub 工作副本，先按[本机环境设置](#先跑通一单)设置 `ISAAC_SIM_ROOT`。
+
+```powershell
+cd .\training_lab\cup_handling
+.\train_random_cups.bat --demo --count 5 --seed 9823 --checkpoint .\vision_training\models\edge_recovery_champion.json
+```
+
+种子固定布局和抓取顺序，`--checkpoint` 固定录像用的策略。第一遍自动开始，结束后点左侧 **▶ Play** 重播。录像中五杯全部通过双指搬运、松手落稳和最终位置检查。用仓库 BAT 对同一单复跑时，终端也输出 `passed True placed 5 tips []`。要改看本机当前策略和随机订单，运行 `.\train_random_cups.bat --demo`。
+
+**继续训练。** 在同一目录选一种运行方式。
+
+| 目的 | PowerShell 命令 |
+| --- | --- |
+| 训练一轮 | `.\train_random_cups.bat` |
+| 训练三轮后退出 | `.\train_random_cups.bat --rounds 3` |
+| 连续训练 | `.\train_random_cups.bat --continuous` |
+| 让训练完成当前轮后退出 | 在另一个同目录终端运行 `.\train_random_cups.bat --stop` |
+
+每轮采 10 张新订单，合并兼容的历史训练样本拟合抓前纠偏。验证和独立测试各用 5 张新订单，候选与原策略逐单配对。两组都须做到通过单数和放稳杯数不减、倒杯单数和倒杯数不增，并且通过单数增加或倒杯单数减少，才采用新策略。查看 SDK 的 `training_lab/runs/cup_handling/random_orders_clear_view/round_*/complete.json`，`promoted` 记录该轮是否替换，`groups` 给出各组成绩。[抓取与落稳判据](../training_lab/cup_handling/vision_training/RANDOM_CUPS.md) · [此前 20 张独立订单的对照结果](../training_lab/cup_handling/vision_training/EDGE_RECOVERY.md)
+
 ## 按问题找实验
 
 | 想复习的问题 | 从哪里运行或回看 | 哪个结果值得对照 |

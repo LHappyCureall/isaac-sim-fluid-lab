@@ -115,3 +115,5 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 首页桌面分拣展示收录 `docs/demos/franka_tabletop_sorting.mp4`、同名的 `_preview.gif` 和 `docs/images/franka_tabletop_sorting_view.jpg`。两机位实录同一演示订单，原始画面和逐步物理记录留在本机。
 
 三杯独立方向实验由 `tools/visual_course_bundle.py` 收录启动器、训练和复核脚本、说明、汇总 JSON 及一张独立测试实测图。逐单方向、首抓标签和接触记录保留在本机。
+
+五杯订单首页展示收录 `docs/demos/franka_cup_orders.mp4`、同名的 `_preview.gif` 和 `docs/images/franka_cup_orders_view.jpg`。展示使用种子 9823 与公开的 `edge_recovery_champion.json`，原始相机帧和逐杯记录保存在本机。

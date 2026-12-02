@@ -9,6 +9,7 @@ __pycache__/
 *.mp4
 !docs/demos/continuous_001.mp4
 !docs/demos/franka_air_hockey_match.mp4
+!docs/demos/franka_cup_orders.mp4
 !docs/demos/franka_tabletop_sorting.mp4
 *.mov
 *.log

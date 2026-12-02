@@ -8,6 +8,8 @@
 
 Franka 从桌上抓起六件物体，按形状投进圆筐和方筐。[观看桌面分拣演示](#franka-桌面分拣演示)
 
+五只彩色空杯如何按单抓取、逐杯落稳，可以跟着[五杯订单实录和复现命令](#franka-五杯订单演示)在本机重播。
+
 Franka 在匀速传送带上连续分装 10 mL。三个独立初态的 12 杯全部进入 ±0.5 mL，最大绝对误差 0.178 mL。另有 8 杯和 12 杯的补水工位测试。[流水线实验与逐杯结果](docs/DISPENSING_20261130.md)
 
 [![Franka 向匀速经过的第一只杯分装，画面同步显示四杯实收量](docs/demos/continuous_001_preview.gif)](docs/demos/continuous_001.mp4)
@@ -206,3 +208,19 @@ V5评分已用于2026-11-23的剂量窗口，没有用来重选V4。规则仍是
 原始动作耗时 29.1 仿真秒，成片约 21 秒。搬运段加速，松爪瞬间以 0.6 倍速展示。运行 `play_tabletop_sorting.bat --seed 8240701` 可复现本桌布局。
 
 [下载 MP4（720p，约 21 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_tabletop_sorting.mp4) · [本机播放、训练与验收条件](training_lab/tabletop_sorting/README.md)
+
+## Franka 五杯订单演示
+
+| 五杯归位 | 同一单的抓取与摆放 · 点击动画观看 MP4 |
+| :---: | :---: |
+| <img src="docs/images/franka_cup_orders_view.jpg" width="310" alt="五只空杯已依颜色摆在对应的托盘格上"> | <a href="docs/demos/franka_cup_orders.mp4"><img src="docs/demos/franka_cup_orders_preview.gif" width="540" alt="Franka 依次搬运黄、红、蓝、紫、绿杯，侧栏在搬运和落稳检查通过后逐杯计数"></a> |
+
+顶视相机定位杯心，Franka 用两指抓起空杯，按 **黄 → 红 → 蓝 → 紫 → 绿** 的订单顺序搬到同色格。种子 `9823` 的本单实测 **5/5 杯放稳、0 只倾倒**。原始动作 43.27 仿真秒，成片约 23 秒，动作以 2 倍速播放，片尾停留 1 秒。
+
+在 `training_lab/cup_handling` 打开 PowerShell，即可复现录像中的布局和模型，或继续训练。
+
+| 复现这五杯 | 用新订单训练三轮 |
+| --- | --- |
+| `.\train_random_cups.bat --demo --count 5 --seed 9823 --checkpoint .\vision_training\models\edge_recovery_champion.json` | `.\train_random_cups.bat --rounds 3` |
+
+[下载 MP4（720p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_cup_orders.mp4) · [图解复现、持续训练与模型验收](docs/ISAAC_SIM_STUDY_GUIDE.md#复现五杯订单与继续训练)

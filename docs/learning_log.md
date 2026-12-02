@@ -1,5 +1,9 @@
 # 学习记录
 
+## 2026-12-02　五杯订单实录
+
+固定公开模型和种子 9823，实录黄、红、蓝、紫、绿五杯依序归位，43.27 仿真秒内放稳 5/5 杯、倒杯 0 只。另用仓库 BAT 复跑同一单，同样全部通过。[观看动画](../README.md#franka-五杯订单演示) · [复现与续训图解](ISAAC_SIM_STUDY_GUIDE.md#复现五杯订单与继续训练)
+
 ## 2026-12-02　三杯各自向不同方向抓偏
 
 在 10 个新订单中采集 30 次首抓，另用 10 个独立布局配对实测。仅接触后重抓、原三杯纠偏、新拟合纠偏分别完成 3/10、10/10、10/10 单。按事先约定的替换条件，演示继续使用原三杯策略。[实验与启动方式](../training_lab/cup_handling/vision_training/THREE_CUP_DIRECTIONS.md) · [逐杯纠偏图](images/franka_three_cup_directions.png) · [实测摘要](../results/franka_three_cup_directions_20261202.json)
