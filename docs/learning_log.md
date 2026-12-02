@@ -1,5 +1,9 @@
 # 学习记录
 
+## 2026-12-02　三杯各自向不同方向抓偏
+
+在 10 个新订单中采集 30 次首抓，另用 10 个独立布局配对实测。仅接触后重抓、原三杯纠偏、新拟合纠偏分别完成 3/10、10/10、10/10 单。按事先约定的替换条件，演示继续使用原三杯策略。[实验与启动方式](../training_lab/cup_handling/vision_training/THREE_CUP_DIRECTIONS.md) · [逐杯纠偏图](images/franka_three_cup_directions.png) · [实测摘要](../results/franka_three_cup_directions_20261202.json)
+
 ## 2026-12-02　随机空杯演示重播
 
 演示接入 Isaac Sim 工具栏，可在一单结束后点击 Play 重播，也支持中途暂停、继续以及 Stop 后重新开始。在独立 Isaac Sim 实例用原三杯订单验证，三次完整执行均放稳三杯，另一次中途停止。[播放方法](../training_lab/cup_handling/vision_training/RANDOM_CUPS.md)

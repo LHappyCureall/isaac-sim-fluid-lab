@@ -10,6 +10,7 @@
 | 空杯搬运 | [随机摆杯演示](cup_handling/play_visual_cups.bat) | 使用顶视 RGB 定位杯子 |
 | 空杯搬运 | [依次训练三个阶段](cup_handling/train_visual_cups.bat) | 视觉定位、条件重抓、传送带选杯 |
 | 空杯搬运 | [持续训练抓偏恢复](cup_handling/train_adaptive_regrasp.bat) · [播放](cup_handling/play_adaptive_regrasp.bat) | 用新订单累积样本，学习在接触杯子前纠正抓取位置 |
+| 空杯搬运 | [三杯独立方向训练](cup_handling/train_three_cup_directions.bat) · [用法](cup_handling/vision_training/THREE_CUP_DIRECTIONS.md) | 每杯从不同方向抓偏，逐杯测量纠偏距离、接触与放稳结果 |
 | 空杯搬运 | [随机数量持续训练](cup_handling/train_random_cups.bat) · [玩法](cup_handling/vision_training/RANDOM_CUPS.md) | 生成 1–5 只杯子的新订单，在配对验证和测试中比较抓取策略 |
 | 桌面分类 | [播放分筐投掷](tabletop_sorting/play_tabletop_sorting.bat) · [训练](tabletop_sorting/train_tabletop_sorting.bat) | Franka 按外形把 12 种物体投到圆筐或方筐 |
 | 历史灌装 | [单杯灌装工位](cup_handling/play_franka_cup_cell.bat) | 回看之前的取杯、灌装和摆盘 |

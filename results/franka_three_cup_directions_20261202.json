@@ -1,0 +1,152 @@
+{
+  "protocol": "three_cup_independent_directions_v1",
+  "run": "round_000001",
+  "finished_utc": "2026-12-02T04:32:39.242277+00:00",
+  "simulations": 50,
+  "distinct_layouts": 25,
+  "minimum_heading_separation_deg": 60,
+  "radii_mm": [
+    8,
+    16,
+    21,
+    25,
+    29
+  ],
+  "parent_sha": "b68ee634f775566ef995d8c4021b32ca043ad0407754999b4e7f015cae2f94aa",
+  "candidate_sha": "2041c4086e62bbd6a7c3f1c490a1d04af46b2864a8862ba643165e0c561465d5",
+  "train_samples": 30,
+  "prior_samples": 0,
+  "candidate_threshold_mm": 12.0,
+  "groups": {
+    "train": {
+      "orders": 10,
+      "passed": 4,
+      "tipped": 6,
+      "placed": 22,
+      "corrected": 0,
+      "retries": 19,
+      "mean_physics_s": 35.55,
+      "mean_wall_s": 12.259,
+      "first_grasps": 30,
+      "mean_before_mm": 22.357,
+      "mean_after_mm": 22.357,
+      "improved_first_grasps": 0,
+      "orders_all_three_improved": 0
+    },
+    "validation": {
+      "candidate": {
+        "orders": 5,
+        "passed": 5,
+        "tipped": 0,
+        "placed": 15,
+        "corrected": 12,
+        "retries": 0,
+        "mean_physics_s": 25.96,
+        "mean_wall_s": 8.794,
+        "first_grasps": 15,
+        "mean_before_mm": 19.856,
+        "mean_after_mm": 5.447,
+        "improved_first_grasps": 12,
+        "orders_all_three_improved": 4
+      },
+      "parent": {
+        "orders": 5,
+        "passed": 5,
+        "tipped": 0,
+        "placed": 15,
+        "corrected": 12,
+        "retries": 0,
+        "mean_physics_s": 25.96,
+        "mean_wall_s": 8.706,
+        "first_grasps": 15,
+        "mean_before_mm": 19.957,
+        "mean_after_mm": 3.401,
+        "improved_first_grasps": 12,
+        "orders_all_three_improved": 4
+      }
+    },
+    "test": {
+      "candidate": {
+        "orders": 10,
+        "passed": 10,
+        "tipped": 0,
+        "placed": 30,
+        "corrected": 24,
+        "retries": 0,
+        "mean_physics_s": 25.96,
+        "mean_wall_s": 8.833,
+        "first_grasps": 30,
+        "mean_before_mm": 19.891,
+        "mean_after_mm": 5.57,
+        "improved_first_grasps": 24,
+        "orders_all_three_improved": 8
+      },
+      "parent": {
+        "orders": 10,
+        "passed": 10,
+        "tipped": 0,
+        "placed": 30,
+        "corrected": 24,
+        "retries": 0,
+        "mean_physics_s": 25.96,
+        "mean_wall_s": 8.931,
+        "first_grasps": 30,
+        "mean_before_mm": 20.011,
+        "mean_after_mm": 3.615,
+        "improved_first_grasps": 24,
+        "orders_all_three_improved": 8
+      },
+      "contact": {
+        "orders": 10,
+        "passed": 3,
+        "tipped": 6,
+        "placed": 25,
+        "corrected": 0,
+        "retries": 20,
+        "mean_physics_s": 36.1,
+        "mean_wall_s": 12.672,
+        "first_grasps": 30,
+        "mean_before_mm": 20.164,
+        "mean_after_mm": 20.164,
+        "improved_first_grasps": 0,
+        "orders_all_three_improved": 0
+      }
+    }
+  },
+  "heldout_first_approach": {
+    "contact": {
+      "placed_by_cup": {
+        "A": 8,
+        "B": 9,
+        "C": 8
+      },
+      "corrected": 0,
+      "pointed_toward_actual_cup": 0,
+      "corrected_mean_before_mm": null,
+      "corrected_mean_after_mm": null
+    },
+    "parent": {
+      "placed_by_cup": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "corrected": 24,
+      "pointed_toward_actual_cup": 24,
+      "corrected_mean_before_mm": 22.861,
+      "corrected_mean_after_mm": 2.365
+    },
+    "candidate": {
+      "placed_by_cup": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "corrected": 24,
+      "pointed_toward_actual_cup": 24,
+      "corrected_mean_before_mm": 22.7,
+      "corrected_mean_after_mm": 4.798
+    }
+  },
+  "promoted": false
+}

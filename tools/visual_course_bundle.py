@@ -18,6 +18,13 @@ ADAPTIVE_RESULT = "results/franka_cup_regrasp_20261202.json"
 ADAPTIVE_MODEL = COURSE + "models/regrasp_candidate_20261202.json"
 
 
+DIRECTION_CODE = (CUPS + "train_three_cup_directions.bat",
+                  *(COURSE + name for name in ("train_cup_directions.py", "directional_cell.py",
+                                                "review_cup_directions.py", "THREE_CUP_DIRECTIONS.md")))
+DIRECTION_RESULT = "results/franka_three_cup_directions_20261202.json"
+DIRECTION_FIGURE = "docs/images/franka_three_cup_directions.png"
+
+
 def prepare(workspace):
     files = [(name, (workspace / name).read_bytes()) for name in PUBLIC]
     # Local scene links are workstation-specific. Point readers at the published sources.
@@ -37,6 +44,10 @@ def prepare(workspace):
                   (ADAPTIVE_MODEL, (recorded / "candidate.json").read_bytes())))
     from random_cups_bundle import prepare as prepare_random_cups
     files.extend(prepare_random_cups(workspace))
+    direction_run = workspace / "training_lab/runs/cup_handling/independent_directions/round_000001"
+    files.extend((name, (workspace / name).read_bytes()) for name in DIRECTION_CODE)
+    files.append((DIRECTION_RESULT, (direction_run / "reviewed.json").read_bytes()))
+    files.append((DIRECTION_FIGURE, (direction_run / "corrections.png").read_bytes()))
     return files
 
 
@@ -102,3 +113,19 @@ def check(repo):
     assert review["promoted"] == all(gates)
     from random_cups_bundle import check as check_random_cups
     check_random_cups(repo)
+    for name in DIRECTION_CODE:
+        assert (repo / name).is_file(), name
+        if name.endswith(".py"):
+            compile((repo / name).read_text("utf8"), name, "exec")
+    directions = json.loads((repo / DIRECTION_RESULT).read_text("utf8"))
+    assert directions["protocol"] == "three_cup_independent_directions_v1"
+    assert directions["simulations"] == 50 and directions["distinct_layouts"] == 25
+    assert directions["train_samples"] == 30 and matches(repo / ADAPTIVE_MODEL, directions["parent_sha"])
+    assert (repo / DIRECTION_FIGURE).read_bytes().startswith(bytes.fromhex("89504e470d0a1a0a"))
+    for role, group in directions["groups"]["test"].items():
+        assert group["orders"] == 10 and 0 <= group["passed"] <= group["orders"]
+        assert sum(directions["heldout_first_approach"][role]["placed_by_cup"].values()) == group["placed"]
+    assert directions["promoted"] == all(
+        directions["groups"][s]["candidate"]["passed"] > directions["groups"][s]["parent"]["passed"]
+        and directions["groups"][s]["candidate"]["tipped"] < directions["groups"][s]["parent"]["tipped"]
+        for s in ("validation", "test"))
