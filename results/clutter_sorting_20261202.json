@@ -1,0 +1,288 @@
+{
+  "verified_on": "2026-12-02",
+  "rounds": {
+    "fixed_16_36": {
+      "selected": "clear_jaws_v1",
+      "candidate_sha": "a3875c4155fccd532183747c44255e32fe9265d84d4b19025d147a9b61685089",
+      "baseline_sha": "3012f226a9e493758f4ebf887dfd9899266f1ac9f49eea4c15e17683121117ac",
+      "val_pass": false,
+      "test_pass": false,
+      "promoted": false,
+      "validation": {
+        "baseline": {
+          "strict": 42,
+          "correct": 47,
+          "wrong": 3,
+          "neighbour_events": 22,
+          "attempts": 58,
+          "count": 52,
+          "orders": 0,
+          "tables": 2,
+          "wall_s": 124.8
+        },
+        "fixed": {
+          "strict": 37,
+          "correct": 48,
+          "wrong": 3,
+          "neighbour_events": 16,
+          "attempts": 50,
+          "count": 52,
+          "orders": 0,
+          "tables": 2,
+          "wall_s": 110.11
+        },
+        "clear_jaws_v1": {
+          "strict": 40,
+          "correct": 48,
+          "wrong": 2,
+          "neighbour_events": 2,
+          "attempts": 49,
+          "count": 52,
+          "orders": 0,
+          "tables": 2,
+          "wall_s": 108.42
+        }
+      },
+      "test": {
+        "baseline": {
+          "16": {
+            "strict": 30,
+            "correct": 32,
+            "wrong": 0,
+            "neighbour_events": 2,
+            "attempts": 32,
+            "count": 32,
+            "orders": 1,
+            "tables": 2,
+            "wall_s": 67.69
+          },
+          "36": {
+            "strict": 49,
+            "correct": 63,
+            "wrong": 8,
+            "neighbour_events": 29,
+            "attempts": 71,
+            "count": 72,
+            "orders": 0,
+            "tables": 2,
+            "wall_s": 155.59
+          }
+        },
+        "candidate": {
+          "16": {
+            "strict": 29,
+            "correct": 31,
+            "wrong": 0,
+            "neighbour_events": 2,
+            "attempts": 35,
+            "count": 32,
+            "orders": 1,
+            "tables": 2,
+            "wall_s": 74.2
+          },
+          "36": {
+            "strict": 56,
+            "correct": 64,
+            "wrong": 5,
+            "neighbour_events": 7,
+            "attempts": 78,
+            "count": 72,
+            "orders": 0,
+            "tables": 2,
+            "wall_s": 170.74
+          }
+        }
+      },
+      "verified_attempts": 373,
+      "held_out_tables_per_role": 4
+    },
+    "range_1_36": {
+      "selected": "clear_jaws_v1",
+      "candidate_sha": "5a2c82c812f30dbf6cb16005f2d1257963f5bdaae85e0af72f053c13ad90f69e",
+      "baseline_sha": "3012f226a9e493758f4ebf887dfd9899266f1ac9f49eea4c15e17683121117ac",
+      "val_pass": true,
+      "test_pass": false,
+      "promoted": false,
+      "validation": {
+        "baseline": {
+          "strict": 35,
+          "correct": 39,
+          "wrong": 5,
+          "neighbour_events": 18,
+          "attempts": 60,
+          "count": 47,
+          "orders": 1,
+          "tables": 3,
+          "wall_s": 133.24
+        },
+        "fixed": {
+          "strict": 35,
+          "correct": 42,
+          "wrong": 4,
+          "neighbour_events": 25,
+          "attempts": 59,
+          "count": 47,
+          "orders": 1,
+          "tables": 3,
+          "wall_s": 128.91
+        },
+        "clear_jaws_v1": {
+          "strict": 41,
+          "correct": 45,
+          "wrong": 1,
+          "neighbour_events": 6,
+          "attempts": 48,
+          "count": 47,
+          "orders": 2,
+          "tables": 3,
+          "wall_s": 107.73
+        }
+      },
+      "test": {
+        "baseline": {
+          "1": {
+            "strict": 1,
+            "correct": 2,
+            "wrong": 0,
+            "neighbour_events": 0,
+            "attempts": 2,
+            "count": 2,
+            "orders": 1,
+            "tables": 2,
+            "wall_s": 6.42
+          },
+          "10": {
+            "strict": 10,
+            "correct": 10,
+            "wrong": 0,
+            "neighbour_events": 1,
+            "attempts": 10,
+            "count": 10,
+            "orders": 1,
+            "tables": 1,
+            "wall_s": 21.41
+          },
+          "13": {
+            "strict": 11,
+            "correct": 12,
+            "wrong": 1,
+            "neighbour_events": 0,
+            "attempts": 11,
+            "count": 13,
+            "orders": 0,
+            "tables": 1,
+            "wall_s": 23.97
+          },
+          "36": {
+            "strict": 60,
+            "correct": 65,
+            "wrong": 5,
+            "neighbour_events": 31,
+            "attempts": 79,
+            "count": 72,
+            "orders": 0,
+            "tables": 2,
+            "wall_s": 172.19
+          }
+        },
+        "candidate": {
+          "1": {
+            "strict": 1,
+            "correct": 2,
+            "wrong": 0,
+            "neighbour_events": 0,
+            "attempts": 2,
+            "count": 2,
+            "orders": 1,
+            "tables": 2,
+            "wall_s": 6.05
+          },
+          "10": {
+            "strict": 10,
+            "correct": 10,
+            "wrong": 0,
+            "neighbour_events": 0,
+            "attempts": 13,
+            "count": 10,
+            "orders": 1,
+            "tables": 1,
+            "wall_s": 27.98
+          },
+          "13": {
+            "strict": 10,
+            "correct": 12,
+            "wrong": 1,
+            "neighbour_events": 0,
+            "attempts": 11,
+            "count": 13,
+            "orders": 0,
+            "tables": 1,
+            "wall_s": 23.8
+          },
+          "36": {
+            "strict": 62,
+            "correct": 70,
+            "wrong": 2,
+            "neighbour_events": 5,
+            "attempts": 72,
+            "count": 72,
+            "orders": 0,
+            "tables": 2,
+            "wall_s": 158.23
+          }
+        }
+      },
+      "verified_attempts": 367,
+      "held_out_tables_per_role": 6
+    },
+    "range_1_36_round_2": {
+      "selected": "clear_jaws_v1",
+      "candidate_sha": "d25c7d1ced6300c87818ed3c8c33afbb3662d9d862b1271463ded229989b0e4c",
+      "baseline_sha": "3012f226a9e493758f4ebf887dfd9899266f1ac9f49eea4c15e17683121117ac",
+      "val_pass": false,
+      "test_pass": null,
+      "promoted": false,
+      "validation": {
+        "baseline": {
+          "strict": 51,
+          "correct": 63,
+          "wrong": 4,
+          "neighbour_events": 18,
+          "attempts": 70,
+          "count": 68,
+          "orders": 0,
+          "tables": 3,
+          "wall_s": 129.59
+        },
+        "fixed": {
+          "strict": 42,
+          "correct": 60,
+          "wrong": 6,
+          "neighbour_events": 20,
+          "attempts": 63,
+          "count": 68,
+          "orders": 0,
+          "tables": 3,
+          "wall_s": 116.7
+        },
+        "clear_jaws_v1": {
+          "strict": 54,
+          "correct": 62,
+          "wrong": 5,
+          "neighbour_events": 6,
+          "attempts": 75,
+          "count": 68,
+          "orders": 0,
+          "tables": 3,
+          "wall_s": 139.53
+        }
+      },
+      "test": {
+        "baseline": {},
+        "candidate": {}
+      },
+      "verified_attempts": 208,
+      "held_out_tables_per_role": 0
+    }
+  }
+}

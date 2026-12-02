@@ -92,6 +92,8 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 
 ## 每日提交流程
 
+密排分拣的脚本、实测拼图和三轮分组摘要由 `tools/tabletop_sorting_bundle.py` 显式同步。近邻模型保留了训练观测向量，随同原始训练数据保存在本地。克隆后可按[密排操作说明](../training_lab/tabletop_sorting/CLUTTER_SORTING.md)自行生成。快球防守仅公开实际接入的拦截策略、脚本测试入口和冻结后的匿名汇总。
+
 1. 确认 remote 是自己的 `LHappyCureall/isaac-sim-fluid-lab`，读取远端变更；遇到冲突时保留双方修改并报告。
 2. 同步已允许的自写文件，更新当日实际完成的学习记录。
 3. 运行 `python tools/check_release.py`，检查 diff。物理逻辑变更还需运行相应 Isaac Sim 验证，不能用旧结果声称新代码已验证。

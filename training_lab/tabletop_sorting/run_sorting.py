@@ -35,7 +35,7 @@ def inside(name,xyz,kind):
     return bool(footprint and .106 < z < RIM+.004)
 
 
-def evidence(name,kind,tr,start,opening):
+def evidence(name,kind,tr,start,opening, *, size_mm=None):
     # Columns: physics tick, xyz, linear velocity xyz, finger contact forces L/R.
     contact=tr[:,7:].max(1)>.015
     both=tr[:,7:].min(1)>.025
@@ -44,7 +44,7 @@ def evidence(name,kind,tr,start,opening):
     released=None if not len(during) else int(during[-1]+1)
     flight=0.; air_frames=0; vy=None; outside=False
     if released is not None:
-        zmargin=max(CATALOG[name][1:4])/2000
+        zmargin=max(CATALOG[name][1:4] if size_mm is None else size_mm)/2000
         j=released
         while j<len(tr) and not contact[j] and tr[j,3]>RIM+zmargin+.002:
             j+=1

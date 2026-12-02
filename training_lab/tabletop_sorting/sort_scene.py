@@ -162,7 +162,7 @@ class Rig:
     def step(self,target,jaw):
         if not self.app.is_running(): raise InterruptedError("Isaac Sim was closed")
         if self.tick%2==0:
-            ref=ik(self.q,target,0.,.100); ref[7:]=jaw
+            ref=ik(self.q,target,getattr(self,"wrist_yaw",0.),.100); ref[7:]=jaw
             self.q+=np.clip(ref-self.q,-vel*2*DT*.88,vel*2*DT*.88)
             self.cmd[0,self.dofs]=self.q
             self.arm.set_dof_position_targets(self.cmd,self.idx)
@@ -177,15 +177,17 @@ class Rig:
             self.step(self.target+(end-self.target)*u,self.jaw+(jaw-self.jaw)*u)
         self.target=end; self.jaw=jaw
 
-    def toss(self,name,xy,kind,release_y,lane,delay,preview_path):
+    def toss(self,name,xy,kind,release_y,lane,delay,preview_path, *, pick_z=None,pick_yaw=0.):
         # Only the referee uses 'name' to read body/contact evidence.
         cx,cy=BINS[kind]; x=cx+lane
         self.watch=name; self.trace=[]
-        z=BENCH+.019
+        z=BENCH+.019 if pick_z is None else pick_z
+        self.wrist_yaw=pick_yaw
         self.move(.72,[*xy,.265],.04)
         self.move(.55,[*xy,z],.04)
         self.move(.34,[*xy,z],.007)
         self.move(.47,[*xy,.257],.007)
+        self.wrist_yaw=0.
         self.move(.72,[x,-.063,.295],.007)
         start=len(self.trace)
         speed=.66; y=-.063; h=.295; opened=False
