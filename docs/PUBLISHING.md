@@ -111,3 +111,5 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 桌面分类投掷的自写源码、入口、固定演示模型、核验摘要和一张实际演示图由 `tools/tabletop_sorting_bundle.py` 显式同步。训练相机样本和逐次物理轨迹仅保存在本机。
 
 靠边抓杯研究通过 `tools/edge_release_bundle.py` 发布自写脚本、两次对照汇总、一张诊断图及验收通过的默认模型；逐单数据、RGB 原帧和接触力轨迹保存在本机。
+
+首页桌面分拣展示收录 `docs/demos/franka_tabletop_sorting.mp4`、同名的 `_preview.gif` 和 `docs/images/franka_tabletop_sorting_view.jpg`。两机位实录同一演示订单，原始画面和逐步物理记录留在本机。

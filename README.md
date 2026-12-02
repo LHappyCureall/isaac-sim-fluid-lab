@@ -6,6 +6,8 @@
 
 用 WASD 控制橙色球拍，与通过相机追踪冰球的 Franka 对打。真人对局在本机更新选招偏好。[观看对战演示](#空气曲棍球对战演示) · [启动游戏与查看测试结果](docs/FRANKA_AIR_HOCKEY.md)
 
+Franka 从桌上抓起六件物体，按形状投进圆筐和方筐。[观看桌面分拣演示](#franka-桌面分拣演示)
+
 Franka 在匀速传送带上连续分装 10 mL。三个独立初态的 12 杯全部进入 ±0.5 mL，最大绝对误差 0.178 mL。另有 8 杯和 12 杯的补水工位测试。[流水线实验与逐杯结果](docs/DISPENSING_20261130.md)
 
 [![Franka 向匀速经过的第一只杯分装，画面同步显示四杯实收量](docs/demos/continuous_001_preview.gif)](docs/demos/continuous_001.mp4)
@@ -192,3 +194,15 @@ V5评分已用于2026-11-23的剂量窗口，没有用来重选V4。规则仍是
 这 11 秒来自同一分。脚本模拟玩家的 WASD 操作，橙色球拍先发球，Franka 通过顶视相机追踪黄色冰球。亮起的键对应当时的输入，两侧数字是本分各自的触球次数。
 
 [下载 MP4（11 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_air_hockey_match.mp4) · [在 Isaac Sim 里和 Franka 对打](docs/FRANKA_AIR_HOCKEY.md)
+
+## Franka 桌面分拣演示
+
+| 抓取视角 | 六件分筐 · 点击动画观看 MP4 |
+| :---: | :---: |
+| <img src="docs/images/franka_tabletop_sorting_view.jpg" width="310" alt="Franka 夹起绿色球形物体，准备投向蓝色圆筐"> | <a href="docs/demos/franka_tabletop_sorting.mp4"><img src="docs/demos/franka_tabletop_sorting_preview.gif" width="540" alt="Franka 依次抓起六件物体，松爪投向圆筐或方筐，侧栏随实际落稳更新计数"></a> |
+
+顶视 RGB 相机按轮廓识别物体。Franka 用双指夹起物体，向前挥动并在筐沿前松手。侧栏在物体进入目标筐并连续落稳 0.3 秒后计数。这一桌最终是 **圆筐 2 件，方筐 4 件**。
+
+原始动作耗时 29.1 仿真秒，成片约 21 秒。搬运段加速，松爪瞬间以 0.6 倍速展示。运行 `play_tabletop_sorting.bat --seed 8240701` 可复现本桌布局。
+
+[下载 MP4（720p，约 21 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_tabletop_sorting.mp4) · [本机播放、训练与验收条件](training_lab/tabletop_sorting/README.md)
