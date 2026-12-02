@@ -1,5 +1,9 @@
 # 学习记录
 
+## 2026-12-02　随机空杯演示重播
+
+演示接入 Isaac Sim 工具栏，可在一单结束后点击 Play 重播，也支持中途暂停、继续以及 Stop 后重新开始。在独立 Isaac Sim 实例用原三杯订单验证，三次完整执行均放稳三杯，另一次中途停止。[播放方法](../training_lab/cup_handling/vision_training/RANDOM_CUPS.md)
+
 ## 2026-12-02　三杯靠边时的视觉遮挡
 
 复现 B 杯在夹爪下降时被碰倒。让开杯口后再拍照，并在七张靠边订单中标定 9 mm 纠偏阈值。与训练第 6 轮策略对比，20 张新订单完成 14→19 单，倒杯 2→0 只；仍有一单未放稳。已切换本机默认演示并复验原单。[诊断图](images/franka_cup_edge_diagnosis.png) · [实测报告](../training_lab/cup_handling/vision_training/EDGE_RECOVERY.md) · [核验摘要](../results/franka_edge_cups_20261202.json)

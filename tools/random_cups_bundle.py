@@ -8,7 +8,7 @@ MODEL = COURSE+"models/random_orders_champion_20261202.json"
 BASE = COURSE+"models/regrasp_candidate_20261202.json"
 RESULT = "results/franka_random_cups_20261202.json"
 PUBLIC = (LAB+"train_random_cups.bat", *(COURSE+n for n in
-    ("RANDOM_CUPS.md","random_orders.py","random_cup_cell.py","train_random_cups.py","review_random_cups.py")))
+    ("RANDOM_CUPS.md","random_orders.py","random_cup_cell.py","random_cups_demo.py","train_random_cups.py","review_random_cups.py")))
 
 
 def prepare(workspace):
