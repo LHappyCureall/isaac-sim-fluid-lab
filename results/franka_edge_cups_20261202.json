@@ -1,0 +1,466 @@
+{
+  "protocol": "edge_recovery_incumbent_comparison_v1",
+  "calibration_study": {
+    "protocol": "edge_recovery_rgb_grasp_v1",
+    "selected": "clear_9mm",
+    "promoted": true,
+    "model_sha": "7c1cdde53d1bd7a0a2eea36a796d9b647d885f0b686f782cec431064c94f05bb",
+    "baseline_sha": "b68ee634f775566ef995d8c4021b32ca043ad0407754999b4e7f015cae2f94aa",
+    "counts": {
+      "calibration": 21,
+      "replay": 1,
+      "validation": 20,
+      "test": 30
+    },
+    "diagnosis": {
+      "first_tilt_time_s": 2.4167,
+      "first_tilt_deg": 32.101,
+      "phase": "descend",
+      "finger_force_n": [
+        0.0,
+        222.21934509277344
+      ],
+      "peak_descent_deg": 49.961,
+      "original_placed": 2,
+      "reproduced_placed": 2
+    },
+    "pilot": {
+      "original": {
+        "passed": false,
+        "placed": 2,
+        "tips": 1,
+        "first_camera_error_mm": 16.621,
+        "first_bilateral_probe_n": 0.0
+      },
+      "view_only": {
+        "passed": false,
+        "placed": 2,
+        "tips": 0,
+        "first_camera_error_mm": 0.359,
+        "first_bilateral_probe_n": 2.16
+      },
+      "threshold_only": {
+        "passed": false,
+        "placed": 1,
+        "tips": 0,
+        "first_camera_error_mm": 16.901,
+        "first_bilateral_probe_n": 1.666
+      },
+      "combined": {
+        "passed": true,
+        "placed": 3,
+        "tips": 0,
+        "first_camera_error_mm": 0.425,
+        "first_bilateral_probe_n": 3.002
+      }
+    },
+    "training": {
+      "clear_3mm": {
+        "orders": 7,
+        "pass_orders": 7,
+        "tip_orders": 0,
+        "tipped_cups": 0,
+        "placed": 21,
+        "requested": 21,
+        "mean_physics_s": 27.074,
+        "mean_wall_s": 9.469
+      },
+      "clear_6mm": {
+        "orders": 7,
+        "pass_orders": 7,
+        "tip_orders": 0,
+        "tipped_cups": 0,
+        "placed": 21,
+        "requested": 21,
+        "mean_physics_s": 27.023,
+        "mean_wall_s": 9.522
+      },
+      "clear_9mm": {
+        "orders": 7,
+        "pass_orders": 7,
+        "tip_orders": 0,
+        "tipped_cups": 0,
+        "placed": 21,
+        "requested": 21,
+        "mean_physics_s": 26.971,
+        "mean_wall_s": 9.489
+      }
+    },
+    "replay_pass": true,
+    "validation": {
+      "baseline": {
+        "orders": 10,
+        "pass_orders": 6,
+        "tip_orders": 1,
+        "tipped_cups": 1,
+        "placed": 26,
+        "requested": 30,
+        "mean_physics_s": 26.402,
+        "mean_wall_s": 12.308
+      },
+      "candidate": {
+        "orders": 10,
+        "pass_orders": 9,
+        "tip_orders": 0,
+        "tipped_cups": 0,
+        "placed": 29,
+        "requested": 30,
+        "mean_physics_s": 26.874,
+        "mean_wall_s": 11.089
+      }
+    },
+    "test": {
+      "baseline": {
+        "orders": 15,
+        "pass_orders": 14,
+        "tip_orders": 0,
+        "tipped_cups": 0,
+        "placed": 44,
+        "requested": 45,
+        "mean_physics_s": 25.817,
+        "mean_wall_s": 9.086
+      },
+      "candidate": {
+        "orders": 15,
+        "pass_orders": 15,
+        "tip_orders": 0,
+        "tipped_cups": 0,
+        "placed": 45,
+        "requested": 45,
+        "mean_physics_s": 26.767,
+        "mean_wall_s": 9.495
+      }
+    },
+    "test_by_count": {
+      "1": {
+        "baseline": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 3,
+          "requested": 3,
+          "mean_physics_s": 8.839,
+          "mean_wall_s": 3.287
+        },
+        "candidate": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 3,
+          "requested": 3,
+          "mean_physics_s": 9.789,
+          "mean_wall_s": 3.672
+        }
+      },
+      "2": {
+        "baseline": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 6,
+          "requested": 6,
+          "mean_physics_s": 17.328,
+          "mean_wall_s": 6.307
+        },
+        "candidate": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 6,
+          "requested": 6,
+          "mean_physics_s": 18.278,
+          "mean_wall_s": 6.583
+        }
+      },
+      "3": {
+        "baseline": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 9,
+          "requested": 9,
+          "mean_physics_s": 25.697,
+          "mean_wall_s": 9.099
+        },
+        "candidate": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 9,
+          "requested": 9,
+          "mean_physics_s": 26.647,
+          "mean_wall_s": 9.88
+        }
+      },
+      "4": {
+        "baseline": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 12,
+          "requested": 12,
+          "mean_physics_s": 34.306,
+          "mean_wall_s": 11.969
+        },
+        "candidate": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 12,
+          "requested": 12,
+          "mean_physics_s": 35.256,
+          "mean_wall_s": 12.177
+        }
+      },
+      "5": {
+        "baseline": {
+          "orders": 3,
+          "pass_orders": 2,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 14,
+          "requested": 15,
+          "mean_physics_s": 42.914,
+          "mean_wall_s": 14.766
+        },
+        "candidate": {
+          "orders": 3,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 15,
+          "requested": 15,
+          "mean_physics_s": 43.864,
+          "mean_wall_s": 15.161
+        }
+      }
+    },
+    "test_rescued": 1,
+    "test_regressed": 0,
+    "paired_sha": "dbc006a888b6688ed6759e7194ed1bd769fe9b649e2aeae38a75d3fd84e40450"
+  },
+  "incumbent_match": {
+    "baseline": "round_000006",
+    "baseline_sha": "6e441b9a8733f0f4ce29873865433b9176f707e19be34541e07e8c84bff26fbd",
+    "candidate_sha": "7c1cdde53d1bd7a0a2eea36a796d9b647d885f0b686f782cec431064c94f05bb",
+    "replay": {
+      "baseline": false,
+      "candidate": true
+    },
+    "validation": {
+      "baseline": {
+        "orders": 10,
+        "pass_orders": 8,
+        "tip_orders": 1,
+        "tipped_cups": 1,
+        "placed": 27,
+        "requested": 30,
+        "mean_physics_s": 26.618,
+        "mean_wall_s": 9.136
+      },
+      "candidate": {
+        "orders": 10,
+        "pass_orders": 9,
+        "tip_orders": 1,
+        "tipped_cups": 1,
+        "placed": 29,
+        "requested": 30,
+        "mean_physics_s": 26.91,
+        "mean_wall_s": 9.2
+      }
+    },
+    "test": {
+      "baseline": {
+        "orders": 20,
+        "pass_orders": 14,
+        "tip_orders": 2,
+        "tipped_cups": 2,
+        "placed": 54,
+        "requested": 60,
+        "mean_physics_s": 26.785,
+        "mean_wall_s": 9.272
+      },
+      "candidate": {
+        "orders": 20,
+        "pass_orders": 19,
+        "tip_orders": 0,
+        "tipped_cups": 0,
+        "placed": 59,
+        "requested": 60,
+        "mean_physics_s": 26.874,
+        "mean_wall_s": 9.271
+      }
+    },
+    "test_by_count": {
+      "baseline": {
+        "1": {
+          "orders": 4,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 3,
+          "requested": 4,
+          "mean_physics_s": 8.958,
+          "mean_wall_s": 3.301
+        },
+        "2": {
+          "orders": 4,
+          "pass_orders": 4,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 8,
+          "requested": 8,
+          "mean_physics_s": 17.477,
+          "mean_wall_s": 6.086
+        },
+        "3": {
+          "orders": 4,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 11,
+          "requested": 12,
+          "mean_physics_s": 25.996,
+          "mean_wall_s": 8.984
+        },
+        "4": {
+          "orders": 4,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 15,
+          "requested": 16,
+          "mean_physics_s": 35.979,
+          "mean_wall_s": 12.351
+        },
+        "5": {
+          "orders": 4,
+          "pass_orders": 1,
+          "tip_orders": 2,
+          "tipped_cups": 2,
+          "placed": 17,
+          "requested": 20,
+          "mean_physics_s": 45.515,
+          "mean_wall_s": 15.637
+        }
+      },
+      "candidate": {
+        "1": {
+          "orders": 4,
+          "pass_orders": 4,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 4,
+          "requested": 4,
+          "mean_physics_s": 9.908,
+          "mean_wall_s": 3.664
+        },
+        "2": {
+          "orders": 4,
+          "pass_orders": 4,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 8,
+          "requested": 8,
+          "mean_physics_s": 18.427,
+          "mean_wall_s": 6.375
+        },
+        "3": {
+          "orders": 4,
+          "pass_orders": 4,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 12,
+          "requested": 12,
+          "mean_physics_s": 26.946,
+          "mean_wall_s": 9.336
+        },
+        "4": {
+          "orders": 4,
+          "pass_orders": 3,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 15,
+          "requested": 16,
+          "mean_physics_s": 35.465,
+          "mean_wall_s": 12.109
+        },
+        "5": {
+          "orders": 4,
+          "pass_orders": 4,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 20,
+          "requested": 20,
+          "mean_physics_s": 43.625,
+          "mean_wall_s": 14.871
+        }
+      }
+    },
+    "strata": {
+      "baseline": {
+        "unrestricted": {
+          "orders": 10,
+          "pass_orders": 7,
+          "tip_orders": 1,
+          "tipped_cups": 1,
+          "placed": 27,
+          "requested": 30,
+          "mean_physics_s": 27.06,
+          "mean_wall_s": 9.349
+        },
+        "edge": {
+          "orders": 10,
+          "pass_orders": 7,
+          "tip_orders": 1,
+          "tipped_cups": 1,
+          "placed": 27,
+          "requested": 30,
+          "mean_physics_s": 26.51,
+          "mean_wall_s": 9.195
+        }
+      },
+      "candidate": {
+        "unrestricted": {
+          "orders": 10,
+          "pass_orders": 10,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 30,
+          "requested": 30,
+          "mean_physics_s": 26.874,
+          "mean_wall_s": 9.251
+        },
+        "edge": {
+          "orders": 10,
+          "pass_orders": 9,
+          "tip_orders": 0,
+          "tipped_cups": 0,
+          "placed": 29,
+          "requested": 30,
+          "mean_physics_s": 26.874,
+          "mean_wall_s": 9.291
+        }
+      }
+    },
+    "eligible": true,
+    "test_regressed": 1,
+    "test_rescued": 6
+  },
+  "decision": {
+    "utc": "2026-12-02T03:11:59.634557+00:00",
+    "candidate_sha": "7c1cdde53d1bd7a0a2eea36a796d9b647d885f0b686f782cec431064c94f05bb",
+    "incumbent": "round_000006",
+    "incumbent_sha": "6e441b9a8733f0f4ce29873865433b9176f707e19be34541e07e8c84bff26fbd",
+    "deployed": true,
+    "reason": "Passed both matched splits and both test strata against the active incumbent."
+  }
+}

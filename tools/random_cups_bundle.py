@@ -28,6 +28,8 @@ def prepare(workspace):
     if champ!="three_cup_champion":
         pairs.append((MODEL,raw))
     pairs.append((RESULT,(json.dumps(published,indent=2,allow_nan=False)+"\n").encode()))
+    from edge_release_bundle import prepare as prepare_edge_study
+    pairs.extend(prepare_edge_study(workspace))
     return pairs
 
 
@@ -66,3 +68,5 @@ def check(repo):
     assert data["checkpoint_file"]==(BASE if champion=="three_cup_champion" else MODEL)
     model = (repo/data["checkpoint_file"]).read_bytes().replace(b"\r\n",b"\n")
     assert data["champion_sha"] in {hashlib.sha256(v).hexdigest() for v in (model,model.replace(b"\n",b"\r\n"))}
+    from edge_release_bundle import check as check_edge_study
+    check_edge_study(repo)
