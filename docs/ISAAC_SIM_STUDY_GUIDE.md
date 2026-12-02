@@ -17,6 +17,41 @@ git rev-parse --short HEAD
 
 **第一次换机器**，先确认 SDK 中有示例马克杯的网格与碰撞描述，以及已转换的 Panda USD。抓杯程序支持用 `CUP_CELL_FRANKA_USD` 指向准备好的模型。40 mL 手动工位和连续分装还会核对本地输入或关节轨迹缓存。公开仓库提供源码、部分已验收参数和精选结果，SDK、原始训练数据及第三方资产需在本机准备。[杯子资产与尺寸](../projects/franka_cup_cell/README.md) · [外部依赖](../THIRD_PARTY_NOTICES.md) · [分装运行条件](DISPENSING_20261130.md)
 
+## 抓杯和 milkcrown 文件速查
+
+### 抓杯演示、续训与抓法修改
+
+下面的命令在 `training_lab/cup_handling/` 目录中运行。例如，从仓库根目录先执行 `cd .\training_lab\cup_handling`。BAT 会启动 SDK Python 并加载所需模块。
+
+| 想做什么 | 平时运行 | 想改行为时看哪里 |
+| --- | --- | --- |
+| **演示三杯分别向不同方向抓偏** | `.\train_three_cup_directions.bat --demo --seed 4289342`。一单结束后点 **Play** 重播 | [directional_cell.py](../training_lab/cup_handling/vision_training/directional_cell.py) 给每只杯的首次接近加偏差，并在夹爪接触前实测纠偏前后的距离。 |
+| **继续训练三杯独立纠偏** | `.\train_three_cup_directions.bat`，每轮生成新订单 | [train_cup_directions.py](../training_lab/cup_handling/vision_training/train_cup_directions.py) 的 `RADII` 设置偏差长度，`offsets()` 设置三个方向的最小夹角。[regrasp_policy.py](../training_lab/cup_handling/vision_training/regrasp_policy.py) 拟合纠偏方向、距离和干预阈值。 |
+| **演示或续训随机 1–5 杯** | 演示用 `.\train_random_cups.bat --demo`。训练一轮用 `.\train_random_cups.bat`，三轮加 `--rounds 3` | [random_cups_demo.py](../training_lab/cup_handling/vision_training/random_cups_demo.py) 管播放、暂停和重播。训练转给 [run_promoted_cups.py](../training_lab/cup_handling/vision_training/run_promoted_cups.py)，它载入已验收策略，复用 [train_random_cups.py](../training_lab/cup_handling/vision_training/train_random_cups.py) 的采样、拟合与执行函数。 |
+| 重跑基础视觉课程或早期三杯对照 | `.\play_visual_cups.bat` 看基础演示，`.\train_visual_cups.bat` 复测固定课程。`.\train_adaptive_regrasp.bat` 跑共享偏差方向的三杯实验 | [train.py](../training_lab/cup_handling/vision_training/train.py) 管杯心定位、条件重抓和输送带选杯三阶段。[adaptive_regrasp.py](../training_lab/cup_handling/vision_training/adaptive_regrasp.py) 用新订单累积训练样本，同单三杯共享一个偏差方向。 |
+
+**改效果时，先定位到动作发生的环节。** 杯心识别有偏差，看 [vision.py](../training_lab/cup_handling/vision_training/vision.py) 的 RGB 分割和像素到桌面坐标变换。想改抬升、搬运或落稳判定，看 [cell.py](../training_lab/cup_handling/vision_training/cell.py)。想改首抓悬停时如何纠偏、试抬失败后如何重拍，看 [regrasp_cell.py](../training_lab/cup_handling/vision_training/regrasp_cell.py)。随机订单的杯位、朝向和首抓偏差由 [random_orders.py](../training_lab/cup_handling/vision_training/random_orders.py) 的 `fixture()` 生成，多杯工位由 [random_cup_cell.py](../training_lab/cup_handling/vision_training/random_cup_cell.py) 实现。
+
+**复习靠边 B 杯倾倒那一单**，可以从复现故障读到策略对照。[edge_diagnose.py](../training_lab/cup_handling/vision_training/edge_diagnose.py) 记录失败单，[edge_policy.py](../training_lab/cup_handling/vision_training/edge_policy.py) 让机械臂在拍照前移开，[edge_trials.py](../training_lab/cup_handling/vision_training/edge_trials.py) 标定纠偏阈值，[edge_match.py](../training_lab/cup_handling/vision_training/edge_match.py) 把冻结候选与当时采用的策略放到相同新布局中比较。[故障图与实测结论](../training_lab/cup_handling/vision_training/EDGE_RECOVERY.md)
+
+**查成绩**时，最近的三杯独立方向实验看 [review_cup_directions.py](../training_lab/cup_handling/vision_training/review_cup_directions.py)。基础课程看 [review.py](../training_lab/cup_handling/vision_training/review.py)。早期共享偏差实验看 [review_adaptive.py](../training_lab/cup_handling/vision_training/review_adaptive.py)。随机杯的 [review_random_cups.py](../training_lab/cup_handling/vision_training/review_random_cups.py) 还会用新布局实测冻结策略。[edge_review.py](../training_lab/cup_handling/vision_training/edge_review.py) 和 [edge_match_review.py](../training_lab/cup_handling/vision_training/edge_match_review.py) 分别核对靠边实验和新布局对照。已发布的相机、接触阈值和纠偏模型在 [models 目录](../training_lab/cup_handling/vision_training/models)，本机每轮是否采用新模型看该轮 `complete.json` 的 `promoted`。
+
+### milkcrown 水冠演示、外观与液体运动
+
+工作站上，下面八个 Python 源文件都在 **SDK 根目录的 `training_lab/water_droplets/`**。GitHub 上，三个常用 Newton 文件放在仓库根目录，早期试验放在 `projects/droplet_impact_pilots/`。表中链接指向各自的公开源码。
+
+| 想做什么 | 打开或修改哪个文件 | 操作 |
+| --- | --- | --- |
+| **平时演示水冠** | [droplet_milkcrown_newton_view.py](../droplet_milkcrown_newton_view.py) | 在本机 Isaac Sim 的 **Window → Script Editor** 打开此文件，点 **Run → Play**。在面板切换 **Surface / Particles / Both**，可在同一次撞击中对照粒子和连续液面。 |
+| **改水色、透明水面或桌面** | [droplet_milkcrown_newton_surface.py](../droplet_milkcrown_newton_surface.py) | `TABLE_STYLE` 选桌面，`WATER_COLOR` 改水色，`WATER_ROUGHNESS` 改表面粗糙度。保存后重新打开并 Run 演示入口。只看连续水面也可直接运行 surface 版。 |
+| **改液滴大小、落高或水冠运动** | [droplet_milkcrown_newton.py](../droplet_milkcrown_newton.py) | `RADIUS` 改液滴半径，`DROP_HEIGHT` 改初始中心高度，`FILM_DEPTH` 改液膜厚度，`VISCOSITY` 改黏度。修改后重新运行演示，让 Newton 从新初态求解。 |
+| 对照早期画面和材质做法 | [droplet_milkcrown_newton_play.py](../projects/droplet_impact_pilots/droplet_milkcrown_newton_play.py)、[apply_water_material.py](../projects/droplet_impact_pilots/apply_water_material.py) | 前者是时间线驱动的粒子版，支持 Play / Pause / Stop。后者给已有水面单独应用透明材质。现在的 surface 版会自动应用水材质。 |
+| 研究早期物理试验 | [droplet_milkcrown.py](../projects/droplet_impact_pilots/droplet_milkcrown.py)、[droplet_splash.py](../projects/droplet_impact_pilots/droplet_splash.py)、[droplet_run.py](../projects/droplet_impact_pilots/droplet_run.py) | 第一份用 PhysX PBD 模拟液滴撞薄液膜。第二份做基础液滴撞击。第三份无窗口运行 splash 并保存采样画面。 |
+
+**水冠的迭代方式是改参数后重新仿真。** 复习物理效果时可固定相机和材质，只改一次落高，再用 **Both** 比较水冠展开。这里没有抓杯实验那样的订单训练和模型晋级流程。
+
+本机 SDK 根目录里约 1 KB 的 `droplet_milkcrown_newton.py`、`droplet_milkcrown_newton_surface.py` 和 `droplet_splash.py` 负责将旧路径转到分类目录。当前本机的 view 和 surface 仍会通过这些入口加载依赖，修改时请打开 `training_lab/water_droplets/` 中的实现。根目录的 `robot_target_volume_*.py` 与 `train_target_volume_*.py` 属于机械臂定量倒水，入口另见[实验源码索引](EXPERIMENT_SOURCES.md)。
+
 ## 按问题找实验
 
 | 想复习的问题 | 从哪里运行或回看 | 哪个结果值得对照 |
