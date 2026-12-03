@@ -224,3 +224,17 @@ V5评分已用于2026-11-23的剂量窗口，没有用来重选V4。规则仍是
 | `.\train_random_cups.bat --demo --count 5 --seed 9823 --checkpoint .\vision_training\models\edge_recovery_champion.json` | `.\train_random_cups.bat --rounds 3` |
 
 [下载 MP4（720p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_cup_orders.mp4) · [图解复现、持续训练与模型验收](docs/ISAAC_SIM_STUDY_GUIDE.md#复现五杯订单与继续训练)
+
+## Franka 连续来料分拣
+
+| 传送带工位 | 八件连续抓投 · 点击动画观看 MP4 |
+| :---: | :---: |
+| <img src="docs/images/franka_conveyor_shapes_view.jpg" width="310" alt="Franka 面前的来料输送带、圆筐和方筐"> | <a href="docs/demos/franka_conveyor_shapes.mp4"><img src="docs/demos/franka_conveyor_shapes_preview.gif" width="540" alt="八件物料连续进入工位，Franka 抓取分筐，侧栏显示投后落稳计数"></a> |
+
+Franka 用顶视 RGB-D 相机识别工件，松爪后直接返回抓取区。视频来自一张固定的八件演示单（种子 `87216402`）。**8/8 件最终留在正确筐内，7/8 件通过严格抓投检查**。其中大切角板进入了方筐，但投放过程未满足全部检查条件。
+
+整单耗时 **40.21 仿真秒**，成片约 22 秒。全景以 2 倍速播放，两处投放特写保留原速。
+
+另两张各 44 件的独立订单上，片中七特征短回程策略最终正确入筐 **85/88**，默认策略为 **80/88**。每仿真分钟正确入筐数分别为 **13.40** 和 **11.36**。七特征版严格抓投通过 83/88 件，尚未达到逐件全部通过的默认更新条件。
+
+[下载 MP4（720p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_conveyor_shapes.mp4) · [另两张 44 件订单上的三种策略对照](docs/learning_log.md#2026-12-03-连续来料分拣)
