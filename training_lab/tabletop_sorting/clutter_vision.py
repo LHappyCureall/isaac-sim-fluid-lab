@@ -4,10 +4,10 @@ from scipy import ndimage
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial import ConvexHull, distance
 
-from clutter_stock import CAM, STOCK
+from clutter_stock import CAM, STOCK, spec
 
 
-def silhouette(mask,xx,yy,depth,w,h):
+def silhouette(mask,xx,yy,depth,w,h, *, outline=False):
     ys,xs=np.nonzero(mask)
     if len(xs)<78:
         return None
@@ -37,7 +37,11 @@ def silhouette(mask,xx,yy,depth,w,h):
           (np.quantile(z,.9)-np.quantile(z,.25))*1000]
     x=CAM[0]+(u+.5-w/2)*depths/w
     y=CAM[1]-(v+.5-h/2)*depths/w
-    return dict(xy=[float(x.mean()),float(y.mean())],z=float(np.quantile(z,.90)),shape=list(map(float,desc)),
+    extra = {}
+    if outline:
+        from conveyor_outline_features import outline_features
+        extra['shape_extra_v1'] = outline_features(len(xs), widths, heights, depths, w, aligned[hull.vertices])
+    return dict(**extra,xy=[float(x.mean()),float(y.mean())],z=float(np.quantile(z,.90)),shape=list(map(float,desc)),
                 major_yaw=float(np.arctan2(-axes[1,1],axes[0,1])),pixels=len(xs),pixel=[float(u.mean()),float(v.mean())])
 
 
@@ -67,11 +71,24 @@ def split_component(mask):
     return [mask & (closest==i) for i in range(len(selected))]
 
 
-def observe(rgb,depth):
+def observe(rgb,depth,world_roi=None, *, outline=False):
     h,w=depth.shape
-    v,u=np.indices((h,w))
-    valid=np.isfinite(depth)&(depth>.44)&(depth<.68)
-    d=np.where(valid,depth,0.)
+    u0 = v0 = 0
+    if world_roi is not None:
+        # Project both ends of the accepted depth range. Keep global pixel
+        # coordinates for backprojection and for all silhouette measurements.
+        x0, x1, y0, y1 = world_roi
+        us = [w/2 + (x-CAM[0])*w/d for x in (x0,x1) for d in (.44,.68)]
+        vs = [h/2 - (y-CAM[1])*w/d for y in (y0,y1) for d in (.44,.68)]
+        u0, u1 = max(0,int(np.floor(min(us)))-2), min(w,int(np.ceil(max(us)))+2)
+        v0, v1 = max(0,int(np.floor(min(vs)))-2), min(h,int(np.ceil(max(vs)))+2)
+        depth_region = depth[v0:v1,u0:u1]
+        rgb = rgb[v0:v1,u0:u1]
+    else:
+        depth_region = depth
+    v,u=np.ogrid[v0:v0+depth_region.shape[0],u0:u0+depth_region.shape[1]]
+    valid=np.isfinite(depth_region)&(depth_region>.44)&(depth_region<.68)
+    d=np.where(valid,depth_region,0.)
     x=CAM[0]+(u+.5-w/2)*d/w
     y=CAM[1]-(v+.5-h/2)*d/w
     area=valid & (x>.202)&(x<.725)&(y>-.288)&(y<.039)&(CAM[2]-d>.109)
@@ -95,7 +112,7 @@ def observe(rgb,depth):
                 continue
             solid=ndimage.binary_fill_holes(part)
             for component in split_component(np.pad(solid,1)):
-                result=silhouette(component[1:-1,1:-1],box[1].start,box[0].start,depth,w,h)
+                result=silhouette(component[1:-1,1:-1],u0+box[1].start,v0+box[0].start,depth,w,h,outline=outline)
                 if result:
                     views.append(result)
     return views
@@ -107,7 +124,7 @@ def associate(views,names,poses):
         return []
     xy=np.asarray([v["xy"] for v in views])
     err=distance.cdist(xy,poses[:,:2])
-    truth_top=poses[:,2]+np.array([STOCK[n][3] for n in names])/2000
+    truth_top=poses[:,2]+np.array([spec(n)[3] for n in names])/2000
     dz=abs(np.asarray([v["z"] for v in views])[:,None]-truth_top)
     valid=(err<=.024)&(dz<=.024)
     ii,jj=linear_sum_assignment(np.where(valid,err+.8*dz,2.))
@@ -124,12 +141,22 @@ def fit(samples,k):
 def infer(view,model,feature_matrix=None):
     rows=model["training"]
     x=feature_matrix if feature_matrix is not None else np.array([v["shape"] for v in rows])
-    d=np.linalg.norm((x-view["shape"])/model["scale"],axis=1)
+    observed = view["shape"]
+    if "height_reference_z_m" in model:
+        height_mm = 1000.0 * (view["z"] - model["height_reference_z_m"])
+        if not np.isfinite(height_mm):
+            raise ValueError("Non-finite RGB-D surface height at the pickup station")
+        observed = np.append(observed, height_mm)
+    d=np.linalg.norm((x-observed)/model["scale"],axis=1)
     idx=np.argsort(d)[:model["k"]]
     weights=1/(.25+d[idx])
     vote=sum(w for w,i in zip(weights,idx) if rows[i]["bin"]=="round")/sum(weights)
     height=float(np.average([rows[i]["height_mm"] for i in idx],weights=weights))
-    return ("round" if vote>=.5 else "box"),height,abs(vote-.5)*2
+    parent = ("round" if vote>=.5 else "box"),height,abs(vote-.5)*2
+    if "refined" in model and "shape_extra_v1" in view and "z" in view:
+        from conveyor_refined_vision import infer_refined
+        return infer_refined(view, model, parent)
+    return parent
 
 
 def choose(views,model,policy,history,feature_matrix=None):

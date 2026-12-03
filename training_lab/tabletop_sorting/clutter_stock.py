@@ -18,9 +18,34 @@ CAM = np.array([.465,-.145,.78])
 BENCH_Z = .1
 
 
+def variant(name):
+    return name.partition("__")[0]
+
+
+def spec(name):
+    sku = variant(name)
+    if sku in STOCK:
+        return STOCK[sku]
+    from conveyor_general_stock import EXTRA_STOCK
+    return EXTRA_STOCK[sku]
+
+
+def instance_pool(capacity):
+    """One named rigid body per possible copy of each stock variant."""
+    copies = (capacity + len(STOCK) - 1) // len(STOCK)
+    return [name if i == 0 else f"{name}__{i+1}"
+            for i in range(copies) for name in STOCK]
+
+
 def names_for(count,rng):
-    if not 1 <= count <= len(STOCK):
-        raise ValueError(f"Count must be between 1 and {len(STOCK)}")
+    if count < 1:
+        raise ValueError("Count must be positive")
+    if count > len(STOCK):
+        full,remainder=divmod(count,len(STOCK))
+        names=instance_pool(full*len(STOCK))
+        if remainder:
+            names.extend(f"{name}__{full+1}" for name in names_for(remainder,rng))
+        return rng.permutation(names).tolist()
     if count == len(STOCK):
         return rng.permutation(list(STOCK)).tolist()
     # Keep the original draw for the historical 16-piece benchmark.
@@ -57,7 +82,9 @@ def layout(names,seed,stacked):
     names=list(names)
     rng.shuffle(names)
     upper_count=len(names)//4 if stacked else 0
-    supports=[n for n in names if n.rsplit("_",1)[0] in FLAT]
+    if stacked and len(names)>36:
+        upper_count=max(upper_count,len(names)-28)
+    supports=[n for n in names if variant(n).rsplit("_",1)[0] in FLAT]
     rng.shuffle(supports)
     upper_count=min(upper_count,len(supports))
     supports=supports[:upper_count]
@@ -65,7 +92,7 @@ def layout(names,seed,stacked):
     rows={}
     bottom=[i for i in names if i not in upper]
     for n in bottom:
-        kind,w,d,h=STOCK[n]
+        kind,w,d,h=spec(n)
         radius=math.hypot(w,d)/2000 if kind=="box" else max(w,d)/2000
         for _ in range(8000):
             xy=rng.uniform([.275,-.253],[.653,-.045])
@@ -80,7 +107,7 @@ def layout(names,seed,stacked):
     for n,base in zip(upper,supports):
         pivot=rows[base]
         rows[n]=dict(xy=(np.asarray(pivot["xy"])+rng.uniform(-.004,.004,2)).tolist(),
-                     z=pivot["z"]+STOCK[base][3]/2000+STOCK[n][3]/2000+.003,stack_on=base)
+                     z=pivot["z"]+spec(base)[3]/2000+spec(n)[3]/2000+.003,stack_on=base)
     for n,r in rows.items():
         r.update(yaw=float(rng.uniform(-180,180)),mass_g=float(rng.uniform(13,32)),color=int(rng.integers(6)))
         r.pop("radius",None)
@@ -89,7 +116,7 @@ def layout(names,seed,stacked):
 
 def repack_bottom(names,rng):
     def radius(name):
-        kind,w,d,_=STOCK[name]
+        kind,w,d,_=spec(name)
         return (math.hypot(w,d) if kind=="box" else max(w,d))/2000
 
     positions=[]
@@ -115,5 +142,5 @@ def repack_bottom(names,rng):
             point=candidates[rng.choice(best)]
         positions.append(point)
         radii.append(r)
-    return {n:dict(xy=xy.tolist(),z=BENCH_Z+STOCK[n][3]/2000+.001,placement=mode)
+    return {n:dict(xy=xy.tolist(),z=BENCH_Z+spec(n)[3]/2000+.001,placement=mode)
             for n,xy in zip(ordered,positions)}

@@ -1,0 +1,95 @@
+{
+  "audit_sha256": {
+    "collection": "53f30a12d94a0732d5a0af8b86a2a404a826f5083e47a1767b4887296195f115",
+    "evaluation": "d49c40141cdb5e51c2dddbedd2dc83efcbcbe052b689f1766a56c12e84d08b19"
+  },
+  "candidate_by_order": {
+    "test_a": {
+      "classified": 44,
+      "correct": 44,
+      "pieces": 44,
+      "strict": 43
+    },
+    "test_b": {
+      "classified": 44,
+      "correct": 44,
+      "pieces": 44,
+      "strict": 44
+    },
+    "test_c": {
+      "classified": 44,
+      "correct": 43,
+      "pieces": 44,
+      "strict": 43
+    },
+    "validation": {
+      "classified": 44,
+      "correct": 44,
+      "pieces": 44,
+      "strict": 44
+    }
+  },
+  "collection": {
+    "calibration_pieces": 88,
+    "fit_pieces": 176,
+    "physical_orders": 6
+  },
+  "evaluation": {
+    "distinct_variants_per_order": 44,
+    "physical_orders": 18,
+    "piece_attempts": 792
+  },
+  "held_out_candidate_strict_failures": {
+    "not_settled_after_pick": {
+      "kite_small": 1
+    },
+    "release_after_front_rim": {
+      "carton_large": 1
+    }
+  },
+  "held_out_metrics": {
+    "active": {
+      "classified": 120,
+      "correct": 117,
+      "correct_per_sim_min": 11.08,
+      "detected": 132,
+      "multi_lifts": 0,
+      "physics_s": 633.6,
+      "pieces": 132,
+      "single_lifts": 132,
+      "strict": 111,
+      "wall_s": 291.13,
+      "wrong": 12
+    },
+    "candidate": {
+      "classified": 132,
+      "correct": 131,
+      "correct_per_sim_min": 13.755,
+      "detected": 132,
+      "multi_lifts": 0,
+      "physics_s": 571.425,
+      "pieces": 132,
+      "single_lifts": 132,
+      "strict": 130,
+      "wall_s": 265.93,
+      "wrong": 0
+    },
+    "previous": {
+      "classified": 130,
+      "correct": 130,
+      "correct_per_sim_min": 13.657,
+      "detected": 132,
+      "multi_lifts": 0,
+      "physics_s": 571.125,
+      "pieces": 132,
+      "single_lifts": 132,
+      "strict": 126,
+      "wall_s": 267.78,
+      "wrong": 2
+    }
+  },
+  "promoted": false,
+  "selected_box_landing": "spread",
+  "task": "simulated_rolling_conveyor_round_vs_box",
+  "verified_on": "2026-12-03"
+}

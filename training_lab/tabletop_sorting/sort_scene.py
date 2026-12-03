@@ -177,20 +177,30 @@ class Rig:
             self.step(self.target+(end-self.target)*u,self.jaw+(jaw-self.jaw)*u)
         self.target=end; self.jaw=jaw
 
-    def toss(self,name,xy,kind,release_y,lane,delay,preview_path, *, pick_z=None,pick_yaw=0.):
+    def approach_pick(self, xy):
+        self.move(.72,[*xy,.265],.04)
+
+    def return_after_throw(self, x, y):
+        self.move(.32,[x,y,.345],.04)
+        self.move(.65,self.park,.04)
+
+    def toss(self,name,xy,kind,release_y,lane,delay,preview_path, *, pick_z=None,pick_yaw=0.,
+             park_observation_s=.55, close_s=.34, throw_height_m=.295):
         # Only the referee uses 'name' to read body/contact evidence.
         cx,cy=BINS[kind]; x=cx+lane
         self.watch=name; self.trace=[]
         z=BENCH+.019 if pick_z is None else pick_z
         self.wrist_yaw=pick_yaw
-        self.move(.72,[*xy,.265],.04)
+        approach_start = self.tick
+        self.approach_pick(xy)
+        self.approach_ticks = self.tick-approach_start
         self.move(.55,[*xy,z],.04)
-        self.move(.34,[*xy,z],.007)
+        self.move(close_s,[*xy,z],.007)
         self.move(.47,[*xy,.257],.007)
         self.wrist_yaw=0.
-        self.move(.72,[x,-.063,.295],.007)
+        self.move(.72,[x,-.063,throw_height_m],.007)
         start=len(self.trace)
-        speed=.66; y=-.063; h=.295; opened=False
+        speed=.66; y=-.063; h=throw_height_m; opened=False
         for i in range(48):
             v=speed*min(1.,(i+1)/10)
             y+=v*DT
@@ -202,8 +212,10 @@ class Rig:
                 self.save_preview(preview_path)
         if not opened: raise RuntimeError("Scheduled release outside swing")
         self.target=np.array([x,y,h]); self.jaw=jaw
-        self.move(.32,[x,y,.345],.04)
-        self.move(.65,self.park,.04)
-        self.move(.55,self.park,.04)
+        return_start = self.tick
+        self.return_trace_start = len(self.trace)
+        self.return_after_throw(x,y)
+        self.return_ticks = self.tick-return_start
+        self.move(park_observation_s,self.target,.04)
         trace=np.asarray(self.trace); self.trace=None
         return trace,start,open_index,open_index+delay

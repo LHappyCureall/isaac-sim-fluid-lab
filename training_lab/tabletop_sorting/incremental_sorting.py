@@ -108,9 +108,9 @@ def classifier(observations,parent,validation):
 
 
 def execute(a,root,out):
-    from clutter_counts import counts_for_round,deployment_path
+    from clutter_counts import TRAY_CAPACITY,counts_for_round,deployment_path
     from clutter_experience import SCHEMA,read,gather_history,capture
-    from clutter_trials import order,play
+    from clutter_trials import play
     from isaacsim import SimulationApp
     history,hard,used,action_labels,sources=gather_history(root)
     seed=a.seed if a.seed is not None else secrets.randbelow(999_000_000)
@@ -122,8 +122,7 @@ def execute(a,root,out):
     seeds={s for s,_,_ in train+vision}|{s for _,s in val+tests}
     if seeds&used or seed<0:
         raise ValueError("This seed range overlaps a previous round or is negative. Omit --seed for a fresh round.")
-    for n,s in val+tests:
-        order(n,s,a.item)
+    capacity=min(TRAY_CAPACITY,max(train_sizes+vision_sizes+val_sizes+test_sizes))
     deployment=deployment_path(root,MODEL,a.bounds,a.item)
     incumbent=deployment if deployment.is_file() else MODEL
     shutil.copyfile(incumbent,out/"baseline.json")
@@ -131,6 +130,7 @@ def execute(a,root,out):
     parent_sha=sha(out/"baseline.json")
     write(out/"protocol.json",dict(start=stamp(),seed=seed,seeds=sorted(seeds),train=train,vision_validation=vision,
           calibration=val,held_out=tests,count_range=a.bounds,required_item=a.item,baseline_file=incumbent.name,
+          tray_capacity=TRAY_CAPACITY,feed="Successive reset trays and empty bins. All trays count toward the order.",
           deployment_file=deployment.name,history_sources=sources,hard_objects=dict(hard),historical_action_labels=action_labels,
           baseline_sha=parent_sha,schema=SCHEMA,benchmark=a.benchmark,collect_only=a.collect_only,
           gate="Each split: strict count improves; all-strict orders do not fall; wrong bins and neighbour events do not rise; strict and correct counts do not fall at any evaluated count.",
@@ -143,7 +143,7 @@ def execute(a,root,out):
     status=1
     try:
         from clutter_scene import DenseRig
-        rig=DenseRig(app,False)
+        rig=DenseRig(app,False,capacity=capacity)
         new,coverage=capture(rig,train,hard,item=a.item)
         if len(new)<min(50,(sum(train_sizes)+1)//2):
             raise RuntimeError("Too few reliable new camera labels")

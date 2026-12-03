@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 
 from clutter_experience import lines,read
-from clutter_stock import STOCK
-from clutter_trials import settled_in
+from clutter_stock import spec
+from clutter_trials import settled_in, summarize_trays, tray_rows
 from run_sorting import evidence
 
 
@@ -36,17 +36,27 @@ def audit_run(root):
     require(len(rows)==len(expected) and {(r["count"],r["seed"],r["split"]) for r in rows}==expected,"Incomplete pairs")
     paired={}
     attempts=0
-    for r in rows:
+    def physical_trays():
+        for row in rows:
+            n,s,role=row["count"],row["seed"],row["split"]
+            path=root/f"{role}_{n}_{s}"
+            require(read(path/"scene.json")==row,"Order journal mismatch")
+            bounds=protocol.get("count_range")
+            require(bounds is None or bounds[0]<=n<=bounds[1],"Order count outside training scope")
+            if "tray_count" in row:
+                observed=summarize_trays((t for _,t in tray_rows(path,row)),s,role,row["order"])
+                require(observed==row,"Order totals differ from physical trays")
+            yield from tray_rows(path,row)
+    physical_count=0
+    for path,r in physical_trays():
+        physical_count+=1
         n,s,role=r["count"],r["seed"],r["split"]
-        path=root/f"{role}_{n}_{s}"
         if role.startswith("test_"):
             require((path/"layout.json").stat().st_mtime_ns >= (root/"freeze.json").stat().st_mtime_ns,"Test precedes freeze")
         layout=digest(path/"layout.json")
         require(layout==paired.setdefault((n,s),layout),"Layout differs within pair")
         placed=read(path/"layout.json")
         require(len(placed)==n and set(placed)==set(r["items"]),"Table size or stock identities differ")
-        bounds=protocol.get("count_range")
-        require(bounds is None or bounds[0]<=n<=bounds[1],"Table count outside training scope")
         require(not protocol.get("required_item") or protocol["required_item"] in placed,"Required stock variant missing")
         require(read(path/"scene.json")==r,"Scene journal mismatch")
         clean=set()
@@ -65,8 +75,8 @@ def audit_run(root):
             moved=set()
             for j,name in enumerate(names):
                 if lifted[j]:
-                    ev=evidence(name,log["bin"],tr[:,j],log["start"],op,size_mm=STOCK[name][1:])
-                    if lifted.sum()==1 and ev["dynamic"] and ev["settled"] and STOCK[name][0]==log["bin"]:
+                    ev=evidence(name,log["bin"],tr[:,j],log["start"],op,size_mm=spec(name)[1:])
+                    if lifted.sum()==1 and ev["dynamic"] and ev["settled"] and spec(name)[0]==log["bin"]:
                         clean.add(name)
                 elif name!=log["matched"] and tr[0,j,2]<=.05 and np.linalg.norm(tr[:,j,1:3]-tr[0,j,1:3],axis=1).max()>.010:
                     moved.add(name)
@@ -80,7 +90,7 @@ def audit_run(root):
                 np.all(np.diff(frames[:,:,0],axis=0)==1),"Final frames")
         correct=strict=wrong=0
         for j,name in enumerate(names):
-            kind=STOCK[name][0]
+            kind=spec(name)[0]
             ok=settled_in(frames[:,j],name,kind)
             missed=settled_in(frames[:,j],name,"box" if kind=="round" else "round")
             correct+=ok
@@ -91,7 +101,7 @@ def audit_run(root):
     choice=max(("fixed","clear_jaws_v1"),key=lambda role:rank(v[role],v["baseline"]))
     require(choice==freeze["selected"] and qualifies(v[choice],v["baseline"])==freeze["val_pass"] and
             {k:total(x) for k,x in v.items()}==freeze["validation"],"Validation selection mismatch")
-    return dict(tables=len(rows),matched_layouts=len(paired),verified_attempts=attempts,freeze_utc=freeze["utc"],
+    return dict(tables=len(rows),physical_trays=physical_count,matched_layouts=len(paired),verified_attempts=attempts,freeze_utc=freeze["utc"],
                 candidate_sha=freeze["sha"],paired_layouts_and_contact_scores_verified=True)
 
 

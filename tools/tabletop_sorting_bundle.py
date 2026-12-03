@@ -2,6 +2,8 @@
 import hashlib
 import json
 
+import conveyor_refined_result
+
 LAB = "training_lab/tabletop_sorting/"
 FILES = ("README.md", "sort_vision.py", "sort_scene.py", "run_sorting.py", "review_sorting.py",
          "play_tabletop_sorting.bat", "train_tabletop_sorting.bat", "sorting_model.json", "demo_overview.png")
@@ -13,6 +15,15 @@ CLUTTER_FILES = (
     "train_clutter_sorting.bat", "clutter_results_20261202.png",
 )
 CLUTTER_RESULT = "results/clutter_sorting_20261202.json"
+CONVEYOR_FILES = (
+    "run_conveyor_sorting.py", "conveyor_sorting_scene.py", "train_conveyor_sorting.py",
+    "conveyor_efficiency.py", "conveyor_round_training.py", "conveyor_general_stock.py",
+    "conveyor_general_training.py", "conveyor_shape_classifier.py", "train_conveyor_shape_vision.py",
+    "train_conveyor_continuation.py", "train_conveyor_height.py", "conveyor_outline_features.py",
+    "collect_conveyor_outlines.py", "conveyor_refined_vision.py", "conveyor_box_landing.py",
+    "train_conveyor_refined.py", "start_conveyor_refined.py", "play_conveyor_sorting.bat",
+    "train_conveyor_sorting.bat", "train_conveyor_shape_vision.bat", "train_conveyor_refined.bat",
+)
 ROUNDS = (
     ("fixed_16_36", "clutter_increment_20261202_170541_470507", "b7f4d934989414ffdaec388c091a6b2899fb3c2ba6a2964adaca5800151b13b8"),
     ("range_1_36", "clutter_increment_20261202_175801_214910", "3c67195debe27bd5909f33c2511a268e42a001d4c60b0c7adc8f9dc8679e94a2"),
@@ -46,14 +57,20 @@ def aggregate_clutter(runs):
 
 def prepare(workspace):
     files = [(LAB+n, (workspace/LAB/n).read_bytes()) for n in FILES+CLUTTER_FILES]
+    for name in CONVEYOR_FILES:
+        raw = (workspace / LAB / name).read_bytes()
+        ending = b"\r\n" if raw.endswith(b"\r\n") else b"\n"
+        files.append((LAB + name, raw.rstrip(b"\r\n") + ending))
     run = workspace/"training_lab/runs/tabletop_sorting/train_20261202_005900_060988"
     files.append((RESULT, (run/"reviewed.json").read_bytes()))
     files.append((CLUTTER_RESULT, aggregate_clutter(run.parent)))
+    files.append(conveyor_refined_result.prepare(workspace))
     return files
 
 
 def check(repo):
-    for n in FILES+CLUTTER_FILES:
+    conveyor_refined_result.check(repo)
+    for n in FILES+CLUTTER_FILES+CONVEYOR_FILES:
         p = repo/LAB/n
         assert p.is_file(), n
         if n.endswith(".py"):

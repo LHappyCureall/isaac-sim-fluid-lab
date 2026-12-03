@@ -7,7 +7,7 @@ from isaacsim.core.api import World
 from isaacsim.core.utils.viewports import set_camera_view
 from pxr import Gf, PhysxSchema, UsdGeom as G, UsdPhysics as P, Vt
 
-from clutter_stock import STOCK
+from clutter_stock import STOCK, instance_pool, spec, variant
 from cup_scene import BENCH, DT
 from panda_ik import ik, joint_names, qhome
 from sort_scene import Rig, SortingScene, ellipsoid
@@ -52,9 +52,14 @@ def solid(stage,path,family,size):
                  for a in np.linspace(-np.pi/2,np.pi/2,17)+offset]
     elif family in outlines:
         outline=outlines[family]
-    else:
+    elif family in ("hexagon", "pentagon", "puck", "oval_puck"):
         sides={"hexagon":6,"pentagon":5,"puck":40,"oval_puck":40}[family]
         outline=[(np.cos(a),np.sin(a)) for a in np.arange(sides)*2*np.pi/sides]
+    else:
+        from conveyor_general_stock import profile_outline
+        outline = profile_outline(family, w, d)
+        if outline is None:
+            raise ValueError(f"Unknown part geometry: {family}")
     # Each polygon is star-shaped about this interior point, including the L and T.
     center={"elbow":(-.58,-.56),"tee":(0,.43)}.get(family,(0.,0.))
     pts=[(x*w/2,y*d/2,z*h/2) for z in (-1,1) for x,y in outline]
@@ -68,9 +73,10 @@ def solid(stage,path,family,size):
 
 
 class ClutterScene(SortingScene):
-    def objects(self):
+    def objects(self,names):
         self.visuals={}
-        for i,(name,(_,w,d,h)) in enumerate(STOCK.items()):
+        for i,name in enumerate(names):
+            _,w,d,h=spec(name)
             path="/World/Items/"+name
             item=G.Xform.Define(self.stage,path)
             item.AddTranslateOp().Set(Gf.Vec3d(1.14+.058*(i%12),.64+.058*(i//12),BENCH+h/2000+.001))
@@ -81,20 +87,21 @@ class ClutterScene(SortingScene):
             body.CreateLinearDampingAttr(.65)
             body.CreateAngularDampingAttr(2.5)
             PhysxSchema.PhysxContactReportAPI.Apply(prim).CreateThresholdAttr(0.)
-            family=name.rsplit("_",1)[0]
+            family=variant(name).rsplit("_",1)[0]
             geom=solid(self.stage,path+"/Body",family,np.array([w,d,h])/1000)
             self.collide(geom.GetPrim())
             self.visuals[name]=geom
 
 
 class DenseRig(Rig):
-    def __init__(self,app,gui):
+    def __init__(self,app,gui,capacity=len(STOCK), *, extra_parts=()):
         self.app,self.gui,self.preview=app,gui,None
         self.world=World(stage_units_in_meters=1.,physics_dt=DT,rendering_dt=1/30,backend="numpy",device="cpu")
         ctx=omni.usd.get_context()
         self.scene=ClutterScene(ctx.get_stage())
         self.scene.table()
-        self.scene.objects()
+        roster=instance_pool(capacity) + list(extra_parts)
+        self.scene.objects(roster)
         base,fingers=self.scene.robot()
         if gui:
             set_camera_view([.98,-.84,.90],[.46,.0,.14])
@@ -107,7 +114,7 @@ class DenseRig(Rig):
         self.contacts=self.sim.create_rigid_contact_view("/World/Items/*",fingers)
         paths=list(self.bodies.prim_paths)
         self.names=[p.split("/")[-1] for p in paths]
-        if set(self.names)!=set(STOCK) or self.contacts.filter_count!=2:
+        if set(self.names)!=set(roster) or self.contacts.filter_count!=2:
             raise ValueError("Incomplete stock or finger sensors")
         contact_paths=list(self.contacts.sensor_paths)
         self.contact_order=[contact_paths.index(p) for p in paths]
@@ -146,7 +153,7 @@ class DenseRig(Rig):
                 masses[i]=row["mass_g"]/1000
                 self.scene.visuals[n].CreateDisplayColorAttr([PALETTE[row["color"]]])
             else:
-                poses[i]=[1.14+.058*(i%12),.64+.058*(i//12),BENCH+STOCK[n][3]/2000+.001,0,0,0,1]
+                poses[i]=[1.14+.058*(i%12),.64+.058*(i//12),BENCH+spec(n)[3]/2000+.001,0,0,0,1]
         self.bodies.set_transforms(poses,self.indices)
         self.bodies.set_masses(masses,self.indices)
         self.bodies.set_velocities(np.zeros((len(poses),6),np.float32),self.indices)

@@ -91,7 +91,7 @@ def run(args,rig,out,base_dir):
 
 
 def main():
-    from clutter_counts import add_table_options,table_bounds,deployment_path
+    from clutter_counts import TRAY_CAPACITY,add_table_options,table_bounds,deployment_path,draw_count
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mode",choices=("train","pilot","demo"),default="train")
     add_table_options(p)
@@ -110,7 +110,7 @@ def main():
         import numpy as np
         if a.seed<0:
             p.error("Seed must be non-negative")
-        a.count=16 if bounds is None else int(np.random.default_rng(a.seed).integers(bounds[0],bounds[1]+1))
+        a.count=16 if bounds is None else draw_count(np.random.default_rng(a.seed),*bounds)
         if a.model is None:
             default=HERE/"clutter_model.json"
             scoped=deployment_path(sdk/"training_lab/runs/tabletop_sorting",default,bounds,a.item)
@@ -129,7 +129,8 @@ def main():
     try:
         from clutter_scene import DenseRig
         from run_sorting import save
-        rig=DenseRig(app,gui)
+        capacity=min(a.count,TRAY_CAPACITY) if a.mode=="demo" else 36
+        rig=DenseRig(app,gui,capacity=capacity)
         result=run(a,rig,out,base)
         save(out/"summary.json",result)
         print("FINISHED",out,flush=True)

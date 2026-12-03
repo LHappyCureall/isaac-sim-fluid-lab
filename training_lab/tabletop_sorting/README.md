@@ -1,5 +1,7 @@
 # Franka 桌面分类投掷
 
+**流水线来料分拣** · 用 [play_conveyor_sorting.bat](play_conveyor_sorting.bat) 观看密排分筐，用 [train_conveyor_sorting.bat](train_conveyor_sorting.bat) 在新来料订单上继续训练。[操作与结果记录](CONVEYOR_SORTING.md)
+
 每桌放六件轻物。Franka 从顶视 RGB 图像找出物体，夹起后在运动中松手，把圆形物体投进圆筐、块状物体投进方筐。筐有实体侧壁，物体靠双指接触、惯性、重力和碰撞运动。
 
 | 圆筐 | 方筐 |

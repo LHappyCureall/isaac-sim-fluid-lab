@@ -6,7 +6,8 @@ import time
 
 import numpy as np
 from PIL import Image
-from clutter_stock import STOCK, include_item, layout, names_for
+from clutter_counts import TRAY_CAPACITY, feed_trays
+from clutter_stock import include_item, layout, names_for, spec
 from clutter_vision import associate, choose, observe
 from run_sorting import DT, evidence, inside, save
 
@@ -30,9 +31,54 @@ def settled_in(frames,name,kind):
     return all(inside(name,r[1:4],kind) and np.linalg.norm(r[4:7])<.035 and max(r[7:])<.015 for r in frames)
 
 
+def tray_rows(room, row):
+    """Locate the original per-body evidence for both single and multi-tray orders."""
+    if "tray_count" not in row:
+        yield room, row
+        return
+    for index, (expected_count, expected_seed) in enumerate(feed_trays(row["count"], row["seed"]), 1):
+        path = room / f"tray_{index:06d}"
+        tray = json.loads((path / "scene.json").read_text(encoding="utf8"))
+        if (tray["count"], tray["seed"], tray["split"], tray["order"]) != (
+                expected_count, expected_seed, row["split"], row["order"]):
+            raise ValueError(f"Unexpected tray identity in {path}")
+        yield path, tray
+
+
+def summarize_trays(trays, seed, split, policy):
+    keys = ("count", "initial_seen", "ever_seen", "elevated_after_settle", "attempts",
+            "strict", "correct", "wrong", "neighbour_events", "physics_s", "wall_s")
+    result = dict.fromkeys(keys, 0)
+    result.update(seed=seed, split=split, order=policy, tray_count=0)
+    for tray in trays:
+        for key in keys:
+            result[key] += tray[key]
+        result["tray_count"] += 1
+    for key in ("physics_s", "wall_s"):
+        result[key] = round(result[key], 3)
+    return result
+
+
 def play(rig,count,seed,model,split,out,limit=None,*,item=None):
+    room = out / f"{split}_{count}_{seed}"
+    if count <= TRAY_CAPACITY:
+        row = play_tray(rig,count,seed,model,split,room,limit,item)
+    else:
+        room.mkdir()
+        def run_trays():
+            for index, (size, tray_seed) in enumerate(feed_trays(count, seed), 1):
+                print(f"FEED {split} order {seed}: batch {index}, {size} pieces", flush=True)
+                yield play_tray(rig,size,tray_seed,model,split,room / f"tray_{index:06d}",limit,item)
+        row = summarize_trays(run_trays(), seed, split, model["order"])
+        if row["count"] != count:
+            raise ValueError("Incomplete order")
+        save(room / "scene.json", row)
+    record(out / "scenes.jsonl", row)
+    return row
+
+
+def play_tray(rig,count,seed,model,split,room,limit,item):
     start_wall=time.monotonic()
-    room=out/f"{split}_{count}_{seed}"
     room.mkdir()
     items=order(count,seed,item)
     if len(items)!=count:
@@ -41,7 +87,7 @@ def play(rig,count,seed,model,split,out,limit=None,*,item=None):
     rig.reset(items)
     indices={n:rig.names.index(n) for n in items}
     original=rig.bodies.get_transforms().copy()
-    elevated=[n for n,j in indices.items() if original[j,2]>.112+STOCK[n][3]/2000]
+    elevated=[n for n,j in indices.items() if original[j,2]>.112+spec(n)[3]/2000]
     history=[]
     seen=set()
     clean=set()
@@ -78,9 +124,9 @@ def play(rig,count,seed,model,split,out,limit=None,*,item=None):
             (tr[:opened,j,7:9].min(axis=1)>.025)&(tr[:opened,j,3]>.21))>=6]
         findings={}
         for n in grabbed:
-            ev=evidence(n,kind,tr[:,indices[n],:],begin,applied,size_mm=STOCK[n][1:])
+            ev=evidence(n,kind,tr[:,indices[n],:],begin,applied,size_mm=spec(n)[1:])
             findings[n]=ev
-            if len(grabbed)==1 and kind==STOCK[n][0] and ev["dynamic"] and ev["settled"]:
+            if len(grabbed)==1 and kind==spec(n)[0] and ev["dynamic"] and ev["settled"]:
                 clean.add(n)
         neighbours=[]
         for n,j in indices.items():
@@ -114,7 +160,7 @@ def play(rig,count,seed,model,split,out,limit=None,*,item=None):
                         frames=frames[-36:,list(indices.values()),:].astype(np.float32))
     final={}
     for n,j in indices.items():
-        target=STOCK[n][0]
+        target=spec(n)[0]
         other="round" if target=="box" else "box"
         location="correct" if settled_in(frames[-36:,j],n,target) else (
             "wrong" if settled_in(frames[-36:,j],n,other) else "unsettled_or_outside")
@@ -127,6 +173,5 @@ def play(rig,count,seed,model,split,out,limit=None,*,item=None):
              neighbour_events=events,distinct_neighbours=sorted(moved),items=final,
              physics_s=round(rig.tick*DT,3),wall_s=round(time.monotonic()-start_wall,3))
     save(room/"scene.json",row)
-    record(out/"scenes.jsonl",row)
     print("TABLE",split,count,seed,{k:row[k] for k in ("strict","correct","wrong","attempts","neighbour_events","wall_s")},flush=True)
     return row
