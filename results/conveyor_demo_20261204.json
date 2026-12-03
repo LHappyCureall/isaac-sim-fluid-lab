@@ -1,0 +1,103 @@
+{
+  "scope": "One fixed eight-piece demonstration order in Isaac Sim. Sample counts describe this recording.",
+  "recorded_local_date": "2026-12-04",
+  "model_sha256": "584057cbae1957cd42b3715d4f35761d88883403915bac9d2d96c7ef6d20b854",
+  "seed": 87216402,
+  "feed_sha256": "bbfccef585d217b97fffd737e7165f22e93b7def850d20117a197fb9ee3ffc62",
+  "physics_s": 38.375,
+  "requested": 8,
+  "detected": 8,
+  "classified": 8,
+  "single_lifts": 8,
+  "correct": 8,
+  "strict": 8,
+  "wrong_bin": 0,
+  "multi_lifts": 0,
+  "camera_fallbacks": 0,
+  "return_finger_contact_picks": 0,
+  "final_bins": {
+    "round": 4,
+    "box": 4
+  },
+  "items": [
+    {
+      "piece": 1,
+      "name": "smooth_cam_large",
+      "target_bin": "round",
+      "final_bin": "round",
+      "strict": true
+    },
+    {
+      "piece": 2,
+      "name": "pentagon_small",
+      "target_bin": "box",
+      "final_bin": "box",
+      "strict": true
+    },
+    {
+      "piece": 3,
+      "name": "oval_puck_small",
+      "target_bin": "round",
+      "final_bin": "round",
+      "strict": true
+    },
+    {
+      "piece": 4,
+      "name": "tee_large",
+      "target_bin": "box",
+      "final_bin": "box",
+      "strict": true
+    },
+    {
+      "piece": 5,
+      "name": "rounded_triangle_large",
+      "target_bin": "round",
+      "final_bin": "round",
+      "strict": true
+    },
+    {
+      "piece": 6,
+      "name": "clipped_plate_large",
+      "target_bin": "box",
+      "final_bin": "box",
+      "strict": true
+    },
+    {
+      "piece": 7,
+      "name": "barrel_large",
+      "target_bin": "round",
+      "final_bin": "round",
+      "strict": true
+    },
+    {
+      "piece": 8,
+      "name": "slant_block_small",
+      "target_bin": "box",
+      "final_bin": "box",
+      "strict": true
+    }
+  ],
+  "media": {
+    "mp4": {
+      "path": "docs/demos/franka_conveyor_shapes.mp4",
+      "sha256": "8a06e7e3600fc80fb8890acd5bb38e785ccd511e4d31fa5f91dab9360cd52b5a",
+      "duration_s": 21.0,
+      "frames": 504
+    },
+    "preview": {
+      "path": "docs/demos/franka_conveyor_shapes_preview.gif",
+      "sha256": "62442251b5e560e5509c8260ab4fe7774b2237838bb4070b0e509858a6d0b785"
+    },
+    "poster": {
+      "path": "docs/images/franka_conveyor_shapes_view.jpg",
+      "sha256": "516bf5649ea8743d3b54b0196fba77ac6444b323b61aea6e2aad92b0f8361492"
+    }
+  },
+  "local_evidence_sha256": {
+    "summary.json": "2f6f73a1260c0793e2199510653f4512c1da7cda4d4124c88b599be3094681a9",
+    "results.jsonl": "284ff0d58a8103790f6439afb98e019d9a49ae6c3926c3d4abe8c60a17ad7506",
+    "film.json": "66c88181f9de06793b9f09c1de9367bcdd425c95b6d9fb6bc60cb11836666c3f",
+    "edit.json": "5764bb0b59c9ce181b571f3d00453d34039a23ba17e7e5bf41151610fccd7457",
+    "record_line.py": "0e149da0ba27fe68a4a06fe0857dc1e1082b4b36f7270d2bdfd55b4f6b2e5a88"
+  }
+}
