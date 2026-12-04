@@ -41,6 +41,10 @@ def wait_for_part(rig, snap, profile, timings):
     stopped_scans = 0
     period = .075 if profile else .16
     max_shift = .0022 * round(period/DT) / round(.16/DT)
+    if getattr(rig, "early_scan", None) is not None:
+        ready, previous = rig.early_scan.confirm(rig, timings, max_shift)
+        if ready is not None:
+            return ready
     while (rig.tick-start)*DT < 12:
         if rig.ending and not rig.admissions:
             return None
@@ -71,6 +75,10 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
     from run_sorting import evidence
     start_infer = time.perf_counter()
     kind,height,confidence=infer(view,model["vision"],matrix)
+    initial_kind = kind
+    if model.get("conveyor_barrel_refinement"):
+        from conveyor_barrel_refinement import infer_correction
+        kind, height, confidence = infer_correction(view, kind, height, confidence, model["conveyor_barrel_refinement"])
     infer_s = time.perf_counter()-start_infer
     profile = model.get("conveyor_pick")
     z = view["z"]-.48*height/1000
@@ -117,6 +125,18 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
         from conveyor_sorting_scene import TOP
         lane, release_y, throw_height = box_target(
             landing, lanes[kind] - 1, view["z"] - TOP, lane, release_y, throw_height)
+    from sort_vision import BINS
+    scheduled_lane = lane
+    selection = None
+    if getattr(rig, "landing_sensor", None) is not None:
+        from conveyor_landing_choice import measure_landing
+        lane, selection = measure_landing(rig, kind, BINS[kind], mode, throw_height,
+                                          scheduled_lane, model.get("conveyor_landing_choice"))
+        if model.get("conveyor_landing_guard"):
+            from conveyor_landing_guard import guard_lane
+            unguarded = lane
+            lane = guard_lane(view, kind, scheduled_lane, lane, selection, model["conveyor_landing_guard"])
+            selection.update(unguarded_lane_m=unguarded, guard_used=lane != unguarded, used=lane != scheduled_lane)
     yaw=0.
     if model.get("grasp")=="clear_jaws_v1":
         from clutter_incremental_policy import pick_angle
@@ -137,8 +157,11 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
     tcp = hand[:3,3] + .100*hand[:3,2]
     return_contact = bool(np.any(tr[rig.return_trace_start:,:,7:9] > .025))
     return dict(predicted=kind,confidence=float(confidence),camera_xy=view["xy"],camera_top_m=view["z"], optical_shape=view["shape"], optical_outline=view.get("shape_extra_v1"),
-                round_mode=mode, close_s=close_s, throw_height_m=throw_height, release_y_m=release_y,
-                lane_m=lane, after_pick_xyz_m=ev["final_xyz"], after_pick_speed_m_s=ev["last_sample_speed_m_s"],
+                initial_kind=initial_kind, round_mode=mode, close_s=close_s, throw_height_m=throw_height, release_y_m=release_y,
+                lane_m=lane, scheduled_lane_m=scheduled_lane, landing_selection=selection,
+                landing_aim_x_m=BINS[kind][0]+lane,
+                landing_abs_x_error_mm=1000*abs(ev["final_xyz"][0]-(BINS[kind][0]+lane)),
+                after_pick_xyz_m=ev["final_xyz"], after_pick_speed_m_s=ev["last_sample_speed_m_s"],
                 bilateral_peak_n=float(tr[:opened,j,7:9].min(axis=1).max()),
                 highest_preopen_m=float(tr[:opened,j,3].max()),
                 approach_s=rig.approach_ticks*DT, return_s=rig.return_ticks*DT,
@@ -186,6 +209,15 @@ def run(rig, args, root, model):
 
     rig.measure_outline = bool(getattr(args,"collect_labels",False) or model["vision"].get("refined"))
     rig.return_profile = model.get("conveyor_return")
+    rig.early_scan = None
+    if model.get("conveyor_early_scan"):
+        from conveyor_early_scan import PROFILE, EarlyScan
+        if model["conveyor_early_scan"] != PROFILE:
+            raise ValueError("Unrecognized early station observation profile")
+        rig.early_scan = EarlyScan(at_station, model["conveyor_pick"])
+    if model.get("conveyor_landing_choice") is not None:
+        from conveyor_landing_choice import attach_bin_camera
+        attach_bin_camera(rig)
     if getattr(args, "recipes_fn", None) is not None:
         supply = args.recipes_fn(args.seed, args.count)
     elif getattr(args,"focused",False):

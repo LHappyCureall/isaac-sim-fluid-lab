@@ -2,6 +2,7 @@
 import hashlib
 import json
 
+import conveyor_dec04_results
 import conveyor_refined_result
 
 LAB = "training_lab/tabletop_sorting/"
@@ -15,6 +16,14 @@ CLUTTER_FILES = (
     "train_clutter_sorting.bat", "clutter_results_20261202.png",
 )
 CLUTTER_RESULT = "results/clutter_sorting_20261202.json"
+BRISK_ARCHIVE = LAB + "research/brisk_20261204/"
+BRISK_STUDY = "conveyor_fast_landing_20261203_233816_415338/source_snapshot/"
+BRISK_FILES = (
+    (BRISK_STUDY + "trial.py", "5e6a2d0b5d37031060cf003368749e80dae23835dcf5d880ce09835526b3ae9a"),
+    (BRISK_STUDY + "design.json", "c9032ca7b2e8d149034c319a54c57d1f3602d6dbd915195c78f3dbc3865f7360"),
+    ("prior_refined_comparison_20261203_233816_415338/compare_previous.py",
+     "1b12678d5d43a9f232ac27f31ee4fd4eca9cbab93cae6aea403f7ed2634a569c"),
+)
 CONVEYOR_FILES = (
     "run_conveyor_sorting.py", "conveyor_sorting_scene.py", "train_conveyor_sorting.py",
     "conveyor_efficiency.py", "conveyor_round_training.py", "conveyor_general_stock.py",
@@ -23,6 +32,10 @@ CONVEYOR_FILES = (
     "collect_conveyor_outlines.py", "conveyor_refined_vision.py", "conveyor_box_landing.py",
     "train_conveyor_refined.py", "start_conveyor_refined.py", "play_conveyor_sorting.bat",
     "train_conveyor_sorting.bat", "train_conveyor_shape_vision.bat", "train_conveyor_refined.bat",
+    "conveyor_landing_choice.py", "train_conveyor_landing_choice.py", "review_conveyor_landing_choice.py",
+    "train_conveyor_landing_choice.bat", "conveyor_barrel_refinement.py", "conveyor_early_scan.py",
+    "conveyor_landing_guard.py", "train_conveyor_recovery.py", "review_conveyor_recovery.py",
+    "train_conveyor_recovery.bat",
 )
 ROUNDS = (
     ("fixed_16_36", "clutter_increment_20261202_170541_470507", "b7f4d934989414ffdaec388c091a6b2899fb3c2ba6a2964adaca5800151b13b8"),
@@ -55,6 +68,30 @@ def aggregate_clutter(runs):
     return (json.dumps(result, indent=2, allow_nan=False) + "\n").encode("utf8")
 
 
+def brisk_archive(runs):
+    files = []
+    for relative, expected in BRISK_FILES:
+        source = runs / relative
+        raw = source.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise ValueError(f"Review changed brisk archive source: {relative}")
+        if source.name == "trial.py":
+            # SDK assets belong to the installed simulator. Experiments and runs belong to the checkout.
+            replacements = (
+                (b'Path(os.environ.get("ISAAC_PATH", "C:/omninverse"))',
+                 b'Path(os.environ.get("ISAAC_PATH") or os.environ["ISAAC_SIM_ROOT"])'),
+                (b'project = sdk / "training_lab/tabletop_sorting"', b'project = HERE.parents[1]'),
+                (b'root = project.parents[1]\n    robot_usd =', b'root = Path(os.environ["ISAAC_PATH"])\n    robot_usd ='),
+            )
+            raw = raw.replace(b"\r\n", b"\n")
+            for old, new in replacements:
+                if raw.count(old) != 1:
+                    raise ValueError("Review the brisk driver path conversion")
+                raw = raw.replace(old, new)
+        files.append((BRISK_ARCHIVE + source.name, raw.rstrip(b"\r\n") + b"\n"))
+    return files
+
+
 def prepare(workspace):
     files = [(LAB+n, (workspace/LAB/n).read_bytes()) for n in FILES+CLUTTER_FILES]
     for name in CONVEYOR_FILES:
@@ -64,12 +101,25 @@ def prepare(workspace):
     run = workspace/"training_lab/runs/tabletop_sorting/train_20261202_005900_060988"
     files.append((RESULT, (run/"reviewed.json").read_bytes()))
     files.append((CLUTTER_RESULT, aggregate_clutter(run.parent)))
+    files.extend(brisk_archive(run.parent))
     files.append(conveyor_refined_result.prepare(workspace))
+    files.append(conveyor_dec04_results.prepare(workspace))
     return files
 
 
 def check(repo):
     conveyor_refined_result.check(repo)
+    conveyor_dec04_results.check(repo)
+    for relative, source_hash in BRISK_FILES:
+        p = repo / BRISK_ARCHIVE / relative.rsplit("/", 1)[-1]
+        expected = "22a366e13ce9dc3e4670901cbe89c8742a3ac35e4aaf63845f2631d0252fac24" if p.name == "trial.py" else source_hash
+        public = p.read_bytes().replace(b"\r\n", b"\n")
+        if hashlib.sha256(public).hexdigest() != expected:
+            raise ValueError(f"Changed published brisk archive file: {p.name}")
+        if p.suffix == ".py":
+            compile(public, p.name, "exec")
+        else:
+            assert set(json.loads(public)["profiles"]) == {"mild", "brisk"}
     for n in FILES+CLUTTER_FILES+CONVEYOR_FILES:
         p = repo/LAB/n
         assert p.is_file(), n

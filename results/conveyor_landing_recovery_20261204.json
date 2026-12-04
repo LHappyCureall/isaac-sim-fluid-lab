@@ -1,0 +1,288 @@
+{
+  "landing_choice": {
+    "audit_sha256": "cd623772d6e68e2cabfbe3c6da6dee0623b542247c0004a09649cd2200949002",
+    "held_out_selected_strict_failures": {
+      "classification+retained": {
+        "barrel_small": 1
+      },
+      "settled+retained": {
+        "pentagon_large": 1
+      }
+    },
+    "held_out_totals": {
+      "candidate": {
+        "classified": 87,
+        "correct": 86,
+        "multi_lifts": 0,
+        "physics_s": 359.659,
+        "pieces": 88,
+        "post_pick_x_mae_mm": 10.105,
+        "single_lifts": 88,
+        "strict": 86,
+        "strict_per_sim_min": 14.347,
+        "wall_s": 155.37
+      },
+      "parent": {
+        "classified": 87,
+        "correct": 85,
+        "multi_lifts": 0,
+        "physics_s": 359.959,
+        "pieces": 88,
+        "post_pick_x_mae_mm": 14.078,
+        "single_lifts": 88,
+        "strict": 85,
+        "strict_per_sim_min": 14.168,
+        "wall_s": 155.77
+      }
+    },
+    "physical_attempts": 528,
+    "physical_orders": 12,
+    "pieces_per_order": 44,
+    "promoted": false,
+    "selected": "conservative",
+    "selected_by_order": {
+      "test_a": {
+        "classified": 43,
+        "correct": 43,
+        "pieces": 44,
+        "strict": 43
+      },
+      "test_b": {
+        "classified": 44,
+        "correct": 43,
+        "pieces": 44,
+        "strict": 43
+      },
+      "val": {
+        "classified": 44,
+        "correct": 44,
+        "pieces": 44,
+        "strict": 44
+      }
+    },
+    "verified_on": "2026-12-04"
+  },
+  "preceding_experiments": {
+    "brisk": {
+      "audit_sha256": "05ca7b86aee2bad5a16095c036bc66b44fb7997804703a8ce24152b8ffbf4fc1",
+      "eligible": false,
+      "held_out_totals": {
+        "active": {
+          "classified": 119,
+          "correct": 117,
+          "physics_s": 634.575,
+          "pieces": 132,
+          "strict": 111,
+          "wall_s": 281.22
+        },
+        "candidate": {
+          "classified": 131,
+          "correct": 125,
+          "physics_s": 539.601,
+          "pieces": 132,
+          "strict": 125,
+          "wall_s": 249.45
+        },
+        "prior": {
+          "classified": 132,
+          "correct": 128,
+          "physics_s": 570.825,
+          "pieces": 132,
+          "strict": 128,
+          "wall_s": 257.62
+        }
+      },
+      "new_physical_attempts": 704,
+      "selected": "brisk",
+      "verified_on": "2026-12-03"
+    },
+    "outline_collection": {
+      "audit_sha256": "4588e686afa5083e188dff066a8bd5fb43ce7d100987556331dfd511a2615a94",
+      "calibration": 88,
+      "new_physical_attempts": 264,
+      "training": 176,
+      "verified_on": "2026-12-03"
+    },
+    "prior_comparison": {
+      "audit_sha256": "d9fdab7fdbd9e7454da2db8f76d69a11d0aa5548878887bc20ab207d6f8e4a76",
+      "held_out_totals": {
+        "current": {
+          "classified": 132,
+          "correct": 131,
+          "physics_s": 570.9,
+          "pieces": 132,
+          "strict": 127,
+          "wall_s": 244.61
+        },
+        "prior_refined": {
+          "classified": 132,
+          "correct": 129,
+          "physics_s": 571.05,
+          "pieces": 132,
+          "strict": 129,
+          "wall_s": 249.97
+        }
+      },
+      "new_physical_attempts": 176,
+      "verified_on": "2026-12-03"
+    },
+    "refined": {
+      "audit_sha256": "05e837435c9e365f8f3e5afe7695bef336abcd7b0eb5856577657b42c100eb5d",
+      "eligible": false,
+      "held_out_totals": {
+        "active": {
+          "classified": 120,
+          "correct": 119,
+          "physics_s": 633.75,
+          "pieces": 132,
+          "strict": 114,
+          "wall_s": 265.7
+        },
+        "candidate": {
+          "classified": 132,
+          "correct": 131,
+          "physics_s": 570.9,
+          "pieces": 132,
+          "strict": 127,
+          "wall_s": 244.61
+        },
+        "previous": {
+          "classified": 132,
+          "correct": 131,
+          "physics_s": 570.9,
+          "pieces": 132,
+          "strict": 127,
+          "wall_s": 243.14
+        }
+      },
+      "new_physical_attempts": 792,
+      "selected": "existing",
+      "verified_on": "2026-12-03"
+    }
+  },
+  "recovery_and_early_scan": {
+    "audit_sha256": "7a25fd4e672d7e6d2652679d583c2c2733ae435a6d61ea5c5ef0c8b7b0e38d61",
+    "held_out_selected_strict_failures": {
+      "dynamic": {
+        "elbow_large": 1
+      },
+      "settled+retained": {
+        "cross_small": 1,
+        "pentagon_large": 1
+      }
+    },
+    "held_out_totals": {
+      "accuracy": {
+        "actions": {
+          "barrel_changes": 0,
+          "clearance_changes": 2,
+          "early_confirmed": 0,
+          "early_confirmed_strict_fail": 0,
+          "early_frames": 0,
+          "guarded_strict_pass": 2,
+          "wait_s": 24.825
+        },
+        "classified": 88,
+        "correct": 85,
+        "multi_lifts": 0,
+        "physics_s": 359.509,
+        "pieces": 88,
+        "post_pick_x_mae_mm": 14.708,
+        "single_lifts": 88,
+        "strict": 85,
+        "strict_per_sim_min": 14.186,
+        "wall_s": 157.1
+      },
+      "active": {
+        "actions": {
+          "barrel_changes": 0,
+          "clearance_changes": 0,
+          "early_confirmed": 0,
+          "early_confirmed_strict_fail": 0,
+          "early_frames": 0,
+          "guarded_strict_pass": 0,
+          "wait_s": 24.975
+        },
+        "classified": 79,
+        "correct": 79,
+        "multi_lifts": 0,
+        "physics_s": 422.575,
+        "pieces": 88,
+        "post_pick_x_mae_mm": 12.881,
+        "single_lifts": 88,
+        "strict": 76,
+        "strict_per_sim_min": 10.791,
+        "wall_s": 175.83
+      },
+      "fast": {
+        "actions": {
+          "barrel_changes": 0,
+          "clearance_changes": 1,
+          "early_confirmed": 86,
+          "early_confirmed_strict_fail": 3,
+          "early_frames": 86,
+          "guarded_strict_pass": 1,
+          "wait_s": 11.925
+        },
+        "classified": 88,
+        "correct": 86,
+        "multi_lifts": 0,
+        "physics_s": 346.609,
+        "pieces": 88,
+        "post_pick_x_mae_mm": 12.564,
+        "single_lifts": 88,
+        "strict": 85,
+        "strict_per_sim_min": 14.714,
+        "wall_s": 151.78
+      },
+      "parent": {
+        "actions": {
+          "barrel_changes": 0,
+          "clearance_changes": 0,
+          "early_confirmed": 0,
+          "early_confirmed_strict_fail": 0,
+          "early_frames": 0,
+          "guarded_strict_pass": 0,
+          "wait_s": 24.825
+        },
+        "classified": 88,
+        "correct": 87,
+        "multi_lifts": 0,
+        "physics_s": 359.509,
+        "pieces": 88,
+        "post_pick_x_mae_mm": 11.985,
+        "single_lifts": 88,
+        "strict": 87,
+        "strict_per_sim_min": 14.52,
+        "wall_s": 156.22
+      }
+    },
+    "physical_attempts": 704,
+    "physical_orders": 16,
+    "pieces_per_order": 44,
+    "promoted": false,
+    "selected": "fast",
+    "selected_by_order": {
+      "test_a": {
+        "classified": 44,
+        "correct": 44,
+        "pieces": 44,
+        "strict": 43
+      },
+      "test_b": {
+        "classified": 44,
+        "correct": 42,
+        "pieces": 44,
+        "strict": 42
+      },
+      "val": {
+        "classified": 44,
+        "correct": 44,
+        "pieces": 44,
+        "strict": 44
+      }
+    },
+    "verified_on": "2026-12-04"
+  },
+  "task": "simulated_rolling_conveyor_round_vs_box"
+}

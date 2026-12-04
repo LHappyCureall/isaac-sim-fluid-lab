@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "fixed_before_current_standard_evaluation": true,
+  "condition": "Execute once if the unmodified standard launcher candidate does not jointly meet its strict gates and exceed the last refined candidate's throughput in all four matched acceptance orders.",
+  "source_collection": "conveyor_outlines_20261203_232926_735698",
+  "selected_vision": "Use only the standard candidate trained from source_collection. Inherit all its model fields except those explicitly overridden in profiles.",
+  "last_refined_sha256": "8853670ae1d9a45c18a74ee09b00b38c20816e98e4b61f08a85c1100783cebfa",
+  "active_sha256": "f26b702a51ac4f586ed0ef96e3b28881e56c892fbe670ea2c02155a3ad477fa1",
+  "prior_evidence": "Previous independent orders, now development evidence: large carton opened at commanded y .027 m and departed after reaching the front rim; small kite opened at y .017 m with swing z .255 m and finished ahead of the target bin. Both used lane -.055 m. Causes of the latter shortfall remain unresolved.",
+  "profiles": {
+    "mild": {
+      "conveyor_return": {"standby_xyz_m": [0.360,-0.129,0.285], "cross_s": 0.50, "approach_s": 0.34},
+      "conveyor_landing": {"mode":"spread_rows", "thick_threshold_m":0.024, "thick_open_y_m":0.020, "lateral_m":[-0.055,-0.018,0.018,0.055], "open_y_m":[0.026,0.031,0.036], "swing_z_m":[0.275,0.285,0.300]}
+    },
+    "brisk": {
+      "conveyor_return": {"standby_xyz_m": [0.360,-0.129,0.285], "cross_s": 0.46, "approach_s": 0.32},
+      "conveyor_landing": {"mode":"spread_rows", "thick_threshold_m":0.024, "thick_open_y_m":0.017, "lateral_m":[-0.049,-0.018,0.018,0.049], "open_y_m":[0.028,0.033,0.038], "swing_z_m":[0.280,0.292,0.305]}
+    }
+  },
+  "schedule": {
+    "development_a":["mild","brisk"],
+    "development_b":["brisk","mild"],
+    "validation":["active","candidate","prior"],
+    "test_a":["prior","candidate","active"],
+    "test_b":["candidate","active","prior"],
+    "test_c":["active","prior","candidate"]
+  },
+  "minimum_speed_ratio":1.03,
+  "selection": "Select on two development orders only. Rank by zero multiple lifts, fallback or return contact and observed idle error <=15 mm, then total strict, worst strict, correct and successful pieces per simulated minute. Break full ties by order in profiles.",
+  "validation_gate": "Require detection, classification, single lift, correct bin and strict dynamic toss for all 44 actual parts, clear return and error <=15 mm, and >=1.03x correct pieces per simulation minute against each of both references in that order; on failure stop and leave all three tests unused.",
+  "test_gate": "Same gate separately on each of three new independent full-catalog orders. No tuning or switching after development. Development, validation and test measure real Isaac Sim rigid-body actions.",
+  "budget": {"orders_if_validation_fails":7, "max_orders":16, "pieces_per_order":44}
+}

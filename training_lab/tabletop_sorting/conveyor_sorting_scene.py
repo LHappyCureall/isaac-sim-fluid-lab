@@ -118,6 +118,20 @@ class ConveyorRig(DenseRig):
         # the station. Keep the centre of the overhead RGB-D view clear.
         self.move(.18, [x, y-.025, .330], .04)
         self.move(profile["cross_s"], profile["standby_xyz_m"], .04)
+        self._observe_next_hold = getattr(self, "early_scan", None) is not None
+
+    def move(self, seconds, target, jaw):
+        if getattr(self, "_observe_next_hold", False):
+            # The toss caller now holds the returned pose and open jaw while the
+            # thrown piece settles. Sample within this exact stationary segment.
+            from conveyor_early_scan import PERIOD_S
+            self._observe_next_hold = False
+            ticks, interval = round(seconds / DT), round(PERIOD_S / DT)
+            if ticks > interval and np.array_equal(self.target, target) and self.jaw == jaw:
+                super().move((ticks - interval) * DT, target, jaw)
+                self.early_scan.capture(self, interval)
+                return super().move(interval * DT, target, jaw)
+        return super().move(seconds, target, jaw)
 
     def toggle_pause(self):
         if self.pause_requested:
@@ -196,6 +210,8 @@ class ConveyorRig(DenseRig):
         drive = not np.any(centers <= END_X+.038)
         if drive != self.driving:
             self.velocity.Set(Gf.Vec3f(-SPEED if drive else 0.,0,0))
+            if drive and getattr(self, "early_scan", None) is not None:
+                self.early_scan.belt_started()
             if drive and len(centers):
                 # A stopped belt lets a resting body sleep. Restart contact solving
                 # without changing the body's pose or velocity.
@@ -223,6 +239,8 @@ class ConveyorRig(DenseRig):
             self.max_on_belt = max(self.max_on_belt,len(centers))
 
     def begin_order(self):
+        self.early_scan = None
+        self._observe_next_hold = False
         self.ending = False
         self.feed_count = 0
         self.feed_hash = sha256()

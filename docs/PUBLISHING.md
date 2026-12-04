@@ -123,3 +123,5 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 连续来料分拣展示收录 `docs/demos/franka_conveyor_shapes.mp4`、同目录的 `franka_conveyor_shapes_preview.gif` 和 `docs/images/franka_conveyor_shapes_view.jpg`。原始相机帧、逐件日志和候选模型保存在本机。
 
 传送带分拣的自写控制器、训练入口和 BAT 由 `tools/tabletop_sorting_bundle.py` 的 `CONVEYOR_FILES` 显式同步。12 月 3 日轮廓及落点实验只从已审计记录提取整单统计。包含相机观测的近邻模型、逐件标注和训练目录保存在本机。[实测和复现入口](../training_lab/tabletop_sorting/CONVEYOR_SORTING.md)
+
+12 月 4 日的短回程、落点选择和提前观察对照按同一范围归档。`tools/conveyor_dec04_results.py` 读取指定轮次的已审计记录，输出[分组指标](../results/conveyor_landing_recovery_20261204.json)。独立测试与开发故障复查分别计数。研究入口依赖本机历史检查点和训练观测，公开操作说明列有从空白环境启动的基础训练入口。
