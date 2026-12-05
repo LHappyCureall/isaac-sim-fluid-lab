@@ -79,6 +79,9 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
     if model.get("conveyor_barrel_refinement"):
         from conveyor_barrel_refinement import infer_correction
         kind, height, confidence = infer_correction(view, kind, height, confidence, model["conveyor_barrel_refinement"])
+    if model.get("conveyor_dome_refinement"):
+        from conveyor_dome_refinement import infer_dome_correction
+        kind, height, confidence = infer_dome_correction(view, kind, height, confidence, model["conveyor_dome_refinement"])
     infer_s = time.perf_counter()-start_infer
     profile = model.get("conveyor_pick")
     z = view["z"]-.48*height/1000
@@ -129,14 +132,22 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
     scheduled_lane = lane
     selection = None
     if getattr(rig, "landing_sensor", None) is not None:
-        from conveyor_landing_choice import measure_landing
-        lane, selection = measure_landing(rig, kind, BINS[kind], mode, throw_height,
-                                          scheduled_lane, model.get("conveyor_landing_choice"))
-        if model.get("conveyor_landing_guard"):
-            from conveyor_landing_guard import guard_lane
-            unguarded = lane
-            lane = guard_lane(view, kind, scheduled_lane, lane, selection, model["conveyor_landing_guard"])
-            selection.update(unguarded_lane_m=unguarded, guard_used=lane != unguarded, used=lane != scheduled_lane)
+        if model.get("conveyor_landing_2d"):
+            from conveyor_landing_2d import measure_landing_2d
+            from conveyor_sorting_scene import TOP
+            lane, release_y, throw_height, selection = measure_landing_2d(
+                rig, kind, BINS[kind], mode, throw_height, release_y,
+                scheduled_lane, model["conveyor_landing_2d"],
+                thickness_m=max(0., view["z"] - TOP))
+        else:
+            from conveyor_landing_choice import measure_landing
+            lane, selection = measure_landing(rig, kind, BINS[kind], mode, throw_height,
+                                              scheduled_lane, model.get("conveyor_landing_choice"))
+            if model.get("conveyor_landing_guard"):
+                from conveyor_landing_guard import guard_lane
+                unguarded = lane
+                lane = guard_lane(view, kind, scheduled_lane, lane, selection, model["conveyor_landing_guard"])
+                selection.update(unguarded_lane_m=unguarded, guard_used=lane != unguarded, used=lane != scheduled_lane)
     yaw=0.
     if model.get("grasp")=="clear_jaws_v1":
         from clutter_incremental_policy import pick_angle
@@ -215,7 +226,7 @@ def run(rig, args, root, model):
         if model["conveyor_early_scan"] != PROFILE:
             raise ValueError("Unrecognized early station observation profile")
         rig.early_scan = EarlyScan(at_station, model["conveyor_pick"])
-    if model.get("conveyor_landing_choice") is not None:
+    if model.get("conveyor_landing_choice") is not None or model.get("conveyor_landing_2d") is not None:
         from conveyor_landing_choice import attach_bin_camera
         attach_bin_camera(rig)
     if getattr(args, "recipes_fn", None) is not None:
