@@ -129,3 +129,5 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 12 月 5 日的二维深度落点与曲面穹顶复核按同一范围归档。自写模块、训练与离线审计入口由 `tools/tabletop_sorting_bundle.py` 的 `CONVEYOR_FILES` 显式同步；`tools/conveyor_dec05_results.py` 校验四轮完整独立审计与默认入口 16 件复测后输出[汇总指标](../results/conveyor_landing_2d_20261205.json)。含相机训练观测的模型及逐件日志继续保存在本机。
 
 12 月 5–7 日的抓后快速移位、薄件最小抓高与安全通道收紧实验按同一范围归档。新增的动作配置、训练与离线复核脚本由 `CONVEYOR_FILES` 显式同步；`tools/conveyor_fast_soft_results.py` 校验四轮配对训练、冻结模型 3 单独立复验与默认入口 16 件复测后输出[汇总指标](../results/conveyor_fast_soft_20261207.json)。含相机训练观测的模型与逐件日志继续留在本地。
+
+12 月 7 日后续的自适应接近高度与低位待机高速空程迭代按同一范围归档；`tools/conveyor_hyper_results.py` 校验三轮 10 单配对迭代、冻结模型 3 单独立复验与默认入口 16 件复测后输出[高速迭代汇总](../results/conveyor_hyper_transit_20261207.json)，仅同步允许的自写源码与审计汇总。

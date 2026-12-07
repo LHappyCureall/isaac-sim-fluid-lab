@@ -102,12 +102,12 @@ class ConveyorRig(DenseRig):
         self.wait_for_playback()
         self.reset({})
 
-    def approach_pick(self, xy):
+    def approach_pick(self, xy, z=.265):
         profile = self.return_profile
         if profile and np.allclose(self.target, profile["standby_xyz_m"]):
-            self.move(profile["approach_s"], [*xy,.265], .04)
+            self.move(profile["approach_s"], [*xy,z], .04)
         else:
-            super().approach_pick(xy)
+            super().approach_pick(xy, z)
 
     def return_after_throw(self, x, y):
         profile = self.return_profile
@@ -116,8 +116,9 @@ class ConveyorRig(DenseRig):
             return
         # Open gripper first backs up over the bin rim, then returns beside
         # the station. Keep the centre of the overhead RGB-D view clear.
-        self.move(.18, [x, y-.025, .330], .04)
-        self.move(profile["cross_s"], profile["standby_xyz_m"], .04)
+        self.move(profile.get("backup_s", .18), [x, y-.025, .330], .04)
+        cross_s = profile.get("round_cross_s", profile["cross_s"]) if x < .45 else profile["cross_s"]
+        self.move(cross_s, profile["standby_xyz_m"], .04)
         self._observe_next_hold = getattr(self, "early_scan", None) is not None
 
     def move(self, seconds, target, jaw):

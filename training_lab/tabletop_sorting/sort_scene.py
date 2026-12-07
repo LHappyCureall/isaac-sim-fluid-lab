@@ -177,8 +177,8 @@ class Rig:
             self.step(self.target+(end-self.target)*u,self.jaw+(jaw-self.jaw)*u)
         self.target=end; self.jaw=jaw
 
-    def approach_pick(self, xy):
-        self.move(.72,[*xy,.265],.04)
+    def approach_pick(self, xy, z=.265):
+        self.move(.72,[*xy,z],.04)
 
     def return_after_throw(self, x, y):
         self.move(.32,[x,y,.345],.04)
@@ -186,18 +186,19 @@ class Rig:
 
     def toss(self,name,xy,kind,release_y,lane,delay,preview_path, *, pick_z=None,pick_yaw=0.,
              park_observation_s=.55, close_s=.34, throw_height_m=.295,
-             descend_s=.55, lift_s=.47, prethrow_s=.72, throw_speed_m_s=.66):
+             descend_s=.55, lift_s=.47, prethrow_s=.72, throw_speed_m_s=.66,
+             approach_z_m=.265, lift_z_m=.257, post_open_ticks=None):
         # Only the referee uses 'name' to read body/contact evidence.
         cx,cy=BINS[kind]; x=cx+lane
         self.watch=name; self.trace=[]
         z=BENCH+.019 if pick_z is None else pick_z
         self.wrist_yaw=pick_yaw
         approach_start = self.tick
-        self.approach_pick(xy)
+        self.approach_pick(xy, approach_z_m)
         self.approach_ticks = self.tick-approach_start
         self.move(descend_s,[*xy,z],.04)
         self.move(close_s,[*xy,z],.007)
-        self.move(lift_s,[*xy,.257],.007)
+        self.move(lift_s,[*xy,lift_z_m],.007)
         self.wrist_yaw=0.
         self.move(prethrow_s,[x,-.063,throw_height_m],.007)
         start=len(self.trace)
@@ -211,6 +212,8 @@ class Rig:
             self.step([x,y,h],jaw)
             if preview_path is not None and opened and i==open_i+delay+15:
                 self.save_preview(preview_path)
+            if preview_path is None and post_open_ticks is not None and opened and i>=open_i+delay+post_open_ticks:
+                break
         if not opened: raise RuntimeError("Scheduled release outside swing")
         self.target=np.array([x,y,h]); self.jaw=jaw
         return_start = self.tick

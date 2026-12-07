@@ -5,6 +5,7 @@ import json
 import conveyor_dec04_results
 import conveyor_dec05_results
 import conveyor_fast_soft_results
+import conveyor_hyper_results
 import conveyor_refined_result
 
 LAB = "training_lab/tabletop_sorting/"
@@ -111,6 +112,7 @@ def prepare(workspace):
     files.append(conveyor_dec04_results.prepare(workspace))
     files.append(conveyor_dec05_results.prepare(workspace))
     files.append(conveyor_fast_soft_results.prepare(workspace))
+    files.append(conveyor_hyper_results.prepare(workspace))
     return files
 
 
@@ -119,6 +121,7 @@ def check(repo):
     conveyor_dec04_results.check(repo)
     conveyor_dec05_results.check(repo)
     conveyor_fast_soft_results.check(repo)
+    conveyor_hyper_results.check(repo)
     for relative, source_hash in BRISK_FILES:
         p = repo / BRISK_ARCHIVE / relative.rsplit("/", 1)[-1]
         expected = "22a366e13ce9dc3e4670901cbe89c8742a3ac35e4aaf63845f2631d0252fac24" if p.name == "trial.py" else source_hash

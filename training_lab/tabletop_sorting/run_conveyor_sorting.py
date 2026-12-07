@@ -157,9 +157,14 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
     toss_motion = dict(park_observation_s=.34 if profile else .55)
     if model.get("conveyor_motion"):
         from conveyor_soft_motion import motion_kwargs
-        toss_motion = motion_kwargs(model, profile)
-        if "min_grasp_z_m" in model["conveyor_motion"]:
-            z = max(z, float(model["conveyor_motion"]["min_grasp_z_m"]))
+        motion = model["conveyor_motion"]
+        toss_motion = motion_kwargs(model, profile, view_top_m=view["z"])
+        if "min_grasp_z_m" in motion:
+            z = max(z, float(motion["min_grasp_z_m"]))
+        if mode == "thin_round" and "thin_round_close_s" in motion:
+            close_s = float(motion["thin_round_close_s"])
+        elif mode != "thin_round" and "close_s" in motion:
+            close_s = float(motion["close_s"])
     tr,start,opened,applied=rig.toss(None,view["xy"],kind,release_y,lane,0,None,
                                     pick_z=z,pick_yaw=yaw,
                                     close_s=close_s, throw_height_m=throw_height, **toss_motion)
