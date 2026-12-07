@@ -4,6 +4,7 @@ import json
 
 import conveyor_dec04_results
 import conveyor_dec05_results
+import conveyor_fast_soft_results
 import conveyor_refined_result
 
 LAB = "training_lab/tabletop_sorting/"
@@ -38,6 +39,8 @@ CONVEYOR_FILES = (
     "conveyor_landing_guard.py", "train_conveyor_recovery.py", "review_conveyor_recovery.py",
     "train_conveyor_recovery.bat", "conveyor_dome_refinement.py", "conveyor_landing_2d.py",
     "train_conveyor_landing_2d.py", "review_conveyor_landing_2d.py", "train_conveyor_landing_2d.bat",
+    "conveyor_soft_motion.py", "train_conveyor_fast_soft.py", "review_conveyor_fast_soft.py",
+    "train_conveyor_fast_soft.bat",
 )
 ROUNDS = (
     ("fixed_16_36", "clutter_increment_20261202_170541_470507", "b7f4d934989414ffdaec388c091a6b2899fb3c2ba6a2964adaca5800151b13b8"),
@@ -107,6 +110,7 @@ def prepare(workspace):
     files.append(conveyor_refined_result.prepare(workspace))
     files.append(conveyor_dec04_results.prepare(workspace))
     files.append(conveyor_dec05_results.prepare(workspace))
+    files.append(conveyor_fast_soft_results.prepare(workspace))
     return files
 
 
@@ -114,6 +118,7 @@ def check(repo):
     conveyor_refined_result.check(repo)
     conveyor_dec04_results.check(repo)
     conveyor_dec05_results.check(repo)
+    conveyor_fast_soft_results.check(repo)
     for relative, source_hash in BRISK_FILES:
         p = repo / BRISK_ARCHIVE / relative.rsplit("/", 1)[-1]
         expected = "22a366e13ce9dc3e4670901cbe89c8742a3ac35e4aaf63845f2631d0252fac24" if p.name == "trial.py" else source_hash

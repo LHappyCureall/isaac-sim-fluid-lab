@@ -127,3 +127,5 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 12 月 4 日的短回程、落点选择和提前观察对照按同一范围归档。`tools/conveyor_dec04_results.py` 读取指定轮次的已审计记录，输出[分组指标](../results/conveyor_landing_recovery_20261204.json)。独立测试与开发故障复查分别计数。研究入口依赖本机历史检查点和训练观测，公开操作说明列有从空白环境启动的基础训练入口。
 
 12 月 5 日的二维深度落点与曲面穹顶复核按同一范围归档。自写模块、训练与离线审计入口由 `tools/tabletop_sorting_bundle.py` 的 `CONVEYOR_FILES` 显式同步；`tools/conveyor_dec05_results.py` 校验四轮完整独立审计与默认入口 16 件复测后输出[汇总指标](../results/conveyor_landing_2d_20261205.json)。含相机训练观测的模型及逐件日志继续保存在本机。
+
+12 月 5–7 日的抓后快速移位、薄件最小抓高与安全通道收紧实验按同一范围归档。新增的动作配置、训练与离线复核脚本由 `CONVEYOR_FILES` 显式同步；`tools/conveyor_fast_soft_results.py` 校验四轮配对训练、冻结模型 3 单独立复验与默认入口 16 件复测后输出[汇总指标](../results/conveyor_fast_soft_20261207.json)。含相机训练观测的模型与逐件日志继续留在本地。

@@ -95,6 +95,7 @@ ROUND_ROWS_V2 = {
 }
 
 BOX_LANES = (-.052, -.026, 0., .026, .052)
+THICK_BOX_LANES = (-.044, -.022, 0., .022, .044)
 ROUND_LANES = (-.046, -.023, 0., .023, .046)
 ROUND_LANES_V3 = (-.036, -.018, 0., .018, .036)
 THIN_ROUND_LANES = (-.036, -.018, 0., .018, .036)
@@ -109,11 +110,15 @@ ROUND_CENTER_LIMIT_R_V3 = .046
 
 
 def rows_for(kind, mode, default_release_y, default_throw_height, version="bin_depth_2d_v4"):
+    if version.startswith("soft_2d"):
+        from conveyor_soft_motion import soft_rows_for
+        return soft_rows_for(kind, mode, default_release_y, default_throw_height, version)
     box_table = BOX_ROWS_V1 if version == "bin_depth_2d_v1" else BOX_ROWS_V2
     round_table = ROUND_ROWS_V1 if version == "bin_depth_2d_v1" else ROUND_ROWS_V2
-    round_lanes = ROUND_LANES_V3 if version in ("bin_depth_2d_v3", "bin_depth_2d_v4") else ROUND_LANES
+    round_lanes = ROUND_LANES_V3 if version in ("bin_depth_2d_v3", "bin_depth_2d_v4", "bin_depth_2d_v5", "bin_depth_2d_v5_nocorr") else ROUND_LANES
     if kind == "box":
-        return box_table["thick_box" if mode == "thick_box" else "normal"], BOX_LANES
+        lanes = THICK_BOX_LANES if (mode == "thick_box" and version in ("bin_depth_2d_v5", "bin_depth_2d_v5_nocorr")) else BOX_LANES
+        return box_table["thick_box" if mode == "thick_box" else "normal"], lanes
     if mode == "thin_round":
         return round_table["thin_round"], THIN_ROUND_LANES
     if mode == "tall_round":
@@ -149,7 +154,7 @@ def choose_target_2d(depth, kind, bin_xy, mode, scheduled_height, scheduled_rele
     px_per_m = width / (cz - BIN_FLOOR_M)
     min_pixels = int(.45 * np.pi * (rx * px_per_m) * (ry * px_per_m))
 
-    use_corridor = version == "bin_depth_2d_v4"
+    use_corridor = version in ("bin_depth_2d_v4", "bin_depth_2d_v5") or version.startswith("soft_2d")
     corridor_rx = profile.get("corridor_rx_m", .030)
     corridor_back = profile.get("corridor_back_m", .055)
     corridor_fwd = profile.get("corridor_fwd_m", .025)
@@ -182,7 +187,7 @@ def choose_target_2d(depth, kind, bin_xy, mode, scheduled_height, scheduled_rele
         excess = max(0., est_centre_z - clearance_limit)
         return corridor_w * excess, peak
 
-    round_limit = ROUND_CENTER_LIMIT_R_V3 if version in ("bin_depth_2d_v3", "bin_depth_2d_v4") else ROUND_CENTER_LIMIT_R
+    round_limit = ROUND_CENTER_LIMIT_R_V3 if (version in ("bin_depth_2d_v3", "bin_depth_2d_v4", "bin_depth_2d_v5", "bin_depth_2d_v5_nocorr") or version.startswith("soft_2d")) else ROUND_CENTER_LIMIT_R
     candidates = []
     for row_idx, rel_y, thr_z, aim_y in rows:
         for lane in lanes:

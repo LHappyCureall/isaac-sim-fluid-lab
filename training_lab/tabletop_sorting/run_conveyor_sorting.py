@@ -154,9 +154,15 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
         yaw=pick_angle([view],0)
     rig.status(f"Tracking -> {kind.upper()} bin   |   picking")
     # Pose and destination are chosen from the camera. Identify physical contacts only afterwards.
+    toss_motion = dict(park_observation_s=.34 if profile else .55)
+    if model.get("conveyor_motion"):
+        from conveyor_soft_motion import motion_kwargs
+        toss_motion = motion_kwargs(model, profile)
+        if "min_grasp_z_m" in model["conveyor_motion"]:
+            z = max(z, float(model["conveyor_motion"]["min_grasp_z_m"]))
     tr,start,opened,applied=rig.toss(None,view["xy"],kind,release_y,lane,0,None,
-                                    pick_z=z,pick_yaw=yaw,park_observation_s=.34 if profile else .55,
-                                    close_s=close_s, throw_height_m=throw_height)
+                                    pick_z=z,pick_yaw=yaw,
+                                    close_s=close_s, throw_height_m=throw_height, **toss_motion)
     j=rig.names.index(name)
     lifted=((tr[:opened,:,7:9].min(axis=2)>.025)&(tr[:opened,:,3]>.21)).sum(axis=0)>=6
     ev=evidence(name,kind,tr[:,j],start,applied,size_mm=spec(name)[1:])

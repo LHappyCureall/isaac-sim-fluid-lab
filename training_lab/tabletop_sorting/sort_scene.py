@@ -185,7 +185,8 @@ class Rig:
         self.move(.65,self.park,.04)
 
     def toss(self,name,xy,kind,release_y,lane,delay,preview_path, *, pick_z=None,pick_yaw=0.,
-             park_observation_s=.55, close_s=.34, throw_height_m=.295):
+             park_observation_s=.55, close_s=.34, throw_height_m=.295,
+             descend_s=.55, lift_s=.47, prethrow_s=.72, throw_speed_m_s=.66):
         # Only the referee uses 'name' to read body/contact evidence.
         cx,cy=BINS[kind]; x=cx+lane
         self.watch=name; self.trace=[]
@@ -194,13 +195,13 @@ class Rig:
         approach_start = self.tick
         self.approach_pick(xy)
         self.approach_ticks = self.tick-approach_start
-        self.move(.55,[*xy,z],.04)
+        self.move(descend_s,[*xy,z],.04)
         self.move(close_s,[*xy,z],.007)
-        self.move(.47,[*xy,.257],.007)
+        self.move(lift_s,[*xy,.257],.007)
         self.wrist_yaw=0.
-        self.move(.72,[x,-.063,throw_height_m],.007)
+        self.move(prethrow_s,[x,-.063,throw_height_m],.007)
         start=len(self.trace)
-        speed=.66; y=-.063; h=throw_height_m; opened=False
+        speed=throw_speed_m_s; y=-.063; h=throw_height_m; opened=False
         for i in range(48):
             v=speed*min(1.,(i+1)/10)
             y+=v*DT

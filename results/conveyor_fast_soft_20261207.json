@@ -1,0 +1,610 @@
+{
+  "frozen_confirmation_3_orders": {
+    "audit_sha256": "bee05ce0e228246f6939d50b7b063cda7bcc70858b93be3b4587c999935b8384",
+    "by_order": {
+      "confirm_a": {
+        "active": {
+          "box_z_max_mm": 148.09,
+          "classified": 44,
+          "correct": 41,
+          "physics_s": 173.267,
+          "pieces": 44,
+          "round_z_max_mm": 187.09,
+          "single_lifts": 44,
+          "strict": 41,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 146.16,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 164.325,
+          "pieces": 44,
+          "round_z_max_mm": 155.29,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        }
+      },
+      "confirm_b": {
+        "active": {
+          "box_z_max_mm": 146.5,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 173.417,
+          "pieces": 44,
+          "round_z_max_mm": 149.7,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 148.12,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 164.325,
+          "pieces": 44,
+          "round_z_max_mm": 144.63,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        }
+      },
+      "confirm_c": {
+        "active": {
+          "box_z_max_mm": 154.06,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 173.267,
+          "pieces": 44,
+          "round_z_max_mm": 141.63,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 151.55,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 164.1,
+          "pieces": 44,
+          "round_z_max_mm": 154.13,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        }
+      }
+    },
+    "candidate_sha256": "4f5c2213d57620672bfa8165e6973bf7d43190273cf9f6763cbeafdbce2a7df8",
+    "physical_attempts": 264,
+    "physical_orders": 6,
+    "prior_default_sha256": "278d030152bed294ed189da924e7e2e53755d4f9c9d11fc82f1e3ff0693a22ae",
+    "promoted_to_local_default": true,
+    "selected": "fast_settle_v4_nocorr",
+    "totals": {
+      "active": {
+        "box_z_max_mm": 154.06,
+        "classified": 132,
+        "correct": 128,
+        "correct_per_sim_min": 14.771,
+        "multi_lifts": 0,
+        "physics_s": 519.951,
+        "pieces": 132,
+        "round_z_max_mm": 187.09,
+        "single_lifts": 132,
+        "strict": 128,
+        "strict_per_sim_min": 14.771,
+        "wall_s": 277.53,
+        "wrong": 0
+      },
+      "candidate": {
+        "box_z_max_mm": 151.55,
+        "classified": 132,
+        "correct": 132,
+        "correct_per_sim_min": 16.073,
+        "multi_lifts": 0,
+        "physics_s": 492.75,
+        "pieces": 132,
+        "round_z_max_mm": 155.29,
+        "single_lifts": 132,
+        "strict": 131,
+        "strict_per_sim_min": 15.951,
+        "wall_s": 264.86,
+        "wrong": 0
+      }
+    },
+    "verified_on": "2026-12-07"
+  },
+  "local_default_promotion": {
+    "criterion": "Frozen 3-order paired confirmation + pooled 6-order paired evaluation: all orders clear, pooled strict >= prior default, >=5% throughput gain.",
+    "default_entry_smoke_test": {
+      "classified": 16,
+      "correct": 16,
+      "early_confirmed": 15,
+      "max_idle_error_m": 1.3e-05,
+      "multi_lifts": 0,
+      "physics_s": 64.192,
+      "pieces": 16,
+      "strict": 16,
+      "summary_sha256": "be94b4ad33bb61b710b65b332603a18536e1ad7d151da9ad7000cfc342821e0c",
+      "wrong": 0
+    },
+    "prior_default_sha256": "278d030152bed294ed189da924e7e2e53755d4f9c9d11fc82f1e3ff0693a22ae",
+    "promoted_default_sha256": "4f5c2213d57620672bfa8165e6973bf7d43190273cf9f6763cbeafdbce2a7df8",
+    "selected_profile": "fast_settle_v4_nocorr",
+    "selected_round": "r4_fast_settle_v4_nocorr"
+  },
+  "pooled_6_paired_eval_orders": {
+    "active": {
+      "box_z_max_mm": 167.45,
+      "classified": 264,
+      "correct": 257,
+      "correct_per_sim_min": 14.83,
+      "physics_s": 1039.752,
+      "pieces": 264,
+      "round_z_max_mm": 187.09,
+      "single_lifts": 264,
+      "strict": 257,
+      "strict_per_sim_min": 14.83,
+      "wrong": 0
+    },
+    "candidate": {
+      "box_z_max_mm": 164.62,
+      "classified": 264,
+      "correct": 262,
+      "correct_per_sim_min": 15.959,
+      "physics_s": 985.05,
+      "pieces": 264,
+      "round_z_max_mm": 155.29,
+      "single_lifts": 264,
+      "strict": 261,
+      "strict_per_sim_min": 15.898,
+      "wrong": 0
+    }
+  },
+  "rounds": {
+    "r1_fast_gentle_v1": {
+      "audit_sha256": "db2d54f886d7799cbfa96bdf80d9eaac9f32d08d347b2d5c7db3f8bad6193763",
+      "candidate_sha256": "c34f19cc2555d12b1a2e1f243dd9d461a9406125e63d3e47e9218b30254d5aba",
+      "eval_totals": {
+        "active": {
+          "box_z_max_mm": 150.88,
+          "classified": 132,
+          "correct": 132,
+          "correct_per_sim_min": 15.237,
+          "multi_lifts": 0,
+          "physics_s": 519.801,
+          "pieces": 132,
+          "round_z_max_mm": 149.28,
+          "single_lifts": 132,
+          "strict": 132,
+          "strict_per_sim_min": 15.237,
+          "wall_s": 260.9,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 170.99,
+          "classified": 132,
+          "correct": 129,
+          "correct_per_sim_min": 16.388,
+          "multi_lifts": 0,
+          "physics_s": 472.299,
+          "pieces": 132,
+          "round_z_max_mm": 155.11,
+          "single_lifts": 131,
+          "strict": 129,
+          "strict_per_sim_min": 16.388,
+          "wall_s": 245.82,
+          "wrong": 0
+        }
+      },
+      "held_out_totals": {
+        "active": {
+          "box_z_max_mm": 150.88,
+          "classified": 88,
+          "correct": 88,
+          "correct_per_sim_min": 15.237,
+          "multi_lifts": 0,
+          "physics_s": 346.534,
+          "pieces": 88,
+          "round_z_max_mm": 149.28,
+          "single_lifts": 88,
+          "strict": 88,
+          "strict_per_sim_min": 15.237,
+          "wall_s": 175.17,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 170.99,
+          "classified": 88,
+          "correct": 85,
+          "correct_per_sim_min": 16.182,
+          "multi_lifts": 0,
+          "physics_s": 315.166,
+          "pieces": 88,
+          "round_z_max_mm": 155.11,
+          "single_lifts": 87,
+          "strict": 85,
+          "strict_per_sim_min": 16.182,
+          "wall_s": 163.74,
+          "wrong": 0
+        }
+      },
+      "physical_attempts": 440,
+      "physical_orders": 10,
+      "pieces_per_order": 44,
+      "promoted_to_local_default": false,
+      "selected": "fast_gentle_v1",
+      "selected_by_order": {
+        "test_a": {
+          "box_z_max_mm": 170.99,
+          "classified": 44,
+          "correct": 42,
+          "physics_s": 157.133,
+          "pieces": 44,
+          "round_z_max_mm": 151.54,
+          "single_lifts": 44,
+          "strict": 42,
+          "wrong": 0
+        },
+        "test_b": {
+          "box_z_max_mm": 145.53,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 158.033,
+          "pieces": 44,
+          "round_z_max_mm": 155.11,
+          "single_lifts": 43,
+          "strict": 43,
+          "wrong": 0
+        },
+        "val": {
+          "box_z_max_mm": 150.65,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 157.133,
+          "pieces": 44,
+          "round_z_max_mm": 147.91,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        }
+      },
+      "single_round_gate_passed": false,
+      "verified_on": "2026-12-05"
+    },
+    "r2_post_grasp_tuned_v1": {
+      "audit_sha256": "3052cdb5681218c16846d53cb2bf3567d39ae7e7d0d60524bc5cf05f996177be",
+      "candidate_sha256": "778df0fd399104129fc15def52c3eadca93fb6e64fa46727db4530e21647a709",
+      "eval_totals": {
+        "active": {
+          "box_z_max_mm": 168.7,
+          "classified": 132,
+          "correct": 131,
+          "correct_per_sim_min": 15.112,
+          "multi_lifts": 0,
+          "physics_s": 520.101,
+          "pieces": 132,
+          "round_z_max_mm": 157.13,
+          "single_lifts": 132,
+          "strict": 131,
+          "strict_per_sim_min": 15.112,
+          "wall_s": 238.92,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 165.23,
+          "classified": 132,
+          "correct": 129,
+          "correct_per_sim_min": 16.147,
+          "multi_lifts": 0,
+          "physics_s": 479.349,
+          "pieces": 132,
+          "round_z_max_mm": 150.0,
+          "single_lifts": 131,
+          "strict": 129,
+          "strict_per_sim_min": 16.147,
+          "wall_s": 220.92,
+          "wrong": 0
+        }
+      },
+      "held_out_totals": {
+        "active": {
+          "box_z_max_mm": 168.7,
+          "classified": 88,
+          "correct": 87,
+          "correct_per_sim_min": 15.054,
+          "multi_lifts": 0,
+          "physics_s": 346.759,
+          "pieces": 88,
+          "round_z_max_mm": 157.13,
+          "single_lifts": 88,
+          "strict": 87,
+          "strict_per_sim_min": 15.054,
+          "wall_s": 159.33,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 165.23,
+          "classified": 88,
+          "correct": 86,
+          "correct_per_sim_min": 16.139,
+          "multi_lifts": 0,
+          "physics_s": 319.716,
+          "pieces": 88,
+          "round_z_max_mm": 145.29,
+          "single_lifts": 87,
+          "strict": 86,
+          "strict_per_sim_min": 16.139,
+          "wall_s": 145.8,
+          "wrong": 0
+        }
+      },
+      "physical_attempts": 440,
+      "physical_orders": 10,
+      "pieces_per_order": 44,
+      "promoted_to_local_default": false,
+      "selected": "post_grasp_tuned_v1",
+      "selected_by_order": {
+        "test_a": {
+          "box_z_max_mm": 147.98,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 160.308,
+          "pieces": 44,
+          "round_z_max_mm": 144.52,
+          "single_lifts": 43,
+          "strict": 43,
+          "wrong": 0
+        },
+        "test_b": {
+          "box_z_max_mm": 165.23,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 159.408,
+          "pieces": 44,
+          "round_z_max_mm": 145.29,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        },
+        "val": {
+          "box_z_max_mm": 152.47,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 159.633,
+          "pieces": 44,
+          "round_z_max_mm": 150.0,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        }
+      },
+      "single_round_gate_passed": false,
+      "verified_on": "2026-12-07"
+    },
+    "r3_fast_corridor_v3": {
+      "audit_sha256": "a1b499055caf5d91702cd80e2959739ed1b32f9f48593a53024c708c6728295e",
+      "candidate_sha256": "d6d615b7319c2f2d48d327cc62ad6dfb362dbe1961155f1089af844be368ada3",
+      "eval_totals": {
+        "active": {
+          "box_z_max_mm": 150.4,
+          "classified": 132,
+          "correct": 130,
+          "correct_per_sim_min": 15.006,
+          "multi_lifts": 0,
+          "physics_s": 519.801,
+          "pieces": 132,
+          "round_z_max_mm": 152.44,
+          "single_lifts": 132,
+          "strict": 130,
+          "strict_per_sim_min": 15.006,
+          "wall_s": 254.88,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 154.75,
+          "classified": 132,
+          "correct": 130,
+          "correct_per_sim_min": 16.236,
+          "multi_lifts": 0,
+          "physics_s": 480.426,
+          "pieces": 132,
+          "round_z_max_mm": 147.13,
+          "single_lifts": 132,
+          "strict": 130,
+          "strict_per_sim_min": 16.236,
+          "wall_s": 230.72,
+          "wrong": 0
+        }
+      },
+      "held_out_totals": {
+        "active": {
+          "box_z_max_mm": 150.4,
+          "classified": 88,
+          "correct": 86,
+          "correct_per_sim_min": 14.89,
+          "multi_lifts": 0,
+          "physics_s": 346.534,
+          "pieces": 88,
+          "round_z_max_mm": 152.44,
+          "single_lifts": 88,
+          "strict": 86,
+          "strict_per_sim_min": 14.89,
+          "wall_s": 178.24,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 154.75,
+          "classified": 88,
+          "correct": 87,
+          "correct_per_sim_min": 16.298,
+          "multi_lifts": 0,
+          "physics_s": 320.284,
+          "pieces": 88,
+          "round_z_max_mm": 147.13,
+          "single_lifts": 88,
+          "strict": 87,
+          "strict_per_sim_min": 16.298,
+          "wall_s": 156.91,
+          "wrong": 0
+        }
+      },
+      "physical_attempts": 440,
+      "physical_orders": 10,
+      "pieces_per_order": 44,
+      "promoted_to_local_default": false,
+      "selected": "fast_corridor_v3",
+      "selected_by_order": {
+        "test_a": {
+          "box_z_max_mm": 154.75,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 160.067,
+          "pieces": 44,
+          "round_z_max_mm": 147.03,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        },
+        "test_b": {
+          "box_z_max_mm": 147.04,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 160.217,
+          "pieces": 44,
+          "round_z_max_mm": 147.13,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        },
+        "val": {
+          "box_z_max_mm": 150.54,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 160.142,
+          "pieces": 44,
+          "round_z_max_mm": 143.31,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        }
+      },
+      "single_round_gate_passed": false,
+      "verified_on": "2026-12-07"
+    },
+    "r4_fast_settle_v4_nocorr": {
+      "audit_sha256": "3bb13e3a7c9dad8785aa33504a98c785fc77760e8733dd6a397bf14acfb1969d",
+      "candidate_sha256": "4f5c2213d57620672bfa8165e6973bf7d43190273cf9f6763cbeafdbce2a7df8",
+      "eval_totals": {
+        "active": {
+          "box_z_max_mm": 167.45,
+          "classified": 132,
+          "correct": 129,
+          "correct_per_sim_min": 14.89,
+          "multi_lifts": 0,
+          "physics_s": 519.801,
+          "pieces": 132,
+          "round_z_max_mm": 150.81,
+          "single_lifts": 132,
+          "strict": 129,
+          "strict_per_sim_min": 14.89,
+          "wall_s": 273.23,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 164.62,
+          "classified": 132,
+          "correct": 130,
+          "correct_per_sim_min": 15.844,
+          "multi_lifts": 0,
+          "physics_s": 492.3,
+          "pieces": 132,
+          "round_z_max_mm": 147.37,
+          "single_lifts": 132,
+          "strict": 130,
+          "strict_per_sim_min": 15.844,
+          "wall_s": 265.36,
+          "wrong": 0
+        }
+      },
+      "held_out_totals": {
+        "active": {
+          "box_z_max_mm": 152.0,
+          "classified": 88,
+          "correct": 86,
+          "correct_per_sim_min": 14.89,
+          "multi_lifts": 0,
+          "physics_s": 346.534,
+          "pieces": 88,
+          "round_z_max_mm": 150.81,
+          "single_lifts": 88,
+          "strict": 86,
+          "strict_per_sim_min": 14.89,
+          "wall_s": 179.5,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 164.62,
+          "classified": 88,
+          "correct": 86,
+          "correct_per_sim_min": 15.722,
+          "multi_lifts": 0,
+          "physics_s": 328.2,
+          "pieces": 88,
+          "round_z_max_mm": 147.37,
+          "single_lifts": 88,
+          "strict": 86,
+          "strict_per_sim_min": 15.722,
+          "wall_s": 175.95,
+          "wrong": 0
+        }
+      },
+      "physical_attempts": 440,
+      "physical_orders": 10,
+      "pieces_per_order": 44,
+      "promoted_to_local_default": false,
+      "selected": "fast_settle_v4_nocorr",
+      "selected_by_order": {
+        "test_a": {
+          "box_z_max_mm": 164.62,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 164.1,
+          "pieces": 44,
+          "round_z_max_mm": 147.37,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        },
+        "test_b": {
+          "box_z_max_mm": 148.84,
+          "classified": 44,
+          "correct": 42,
+          "physics_s": 164.1,
+          "pieces": 44,
+          "round_z_max_mm": 146.56,
+          "single_lifts": 44,
+          "strict": 42,
+          "wrong": 0
+        },
+        "val": {
+          "box_z_max_mm": 152.06,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 164.1,
+          "pieces": 44,
+          "round_z_max_mm": 145.27,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        }
+      },
+      "single_round_gate_passed": false,
+      "verified_on": "2026-12-07"
+    }
+  },
+  "task": "simulated_rolling_conveyor_round_vs_box",
+  "total_formal_physical_attempts": 2024,
+  "verified_on": "2026-12-07"
+}
