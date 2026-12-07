@@ -165,9 +165,23 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
             close_s = float(motion["thin_round_close_s"])
         elif mode != "thin_round" and "close_s" in motion:
             close_s = float(motion["close_s"])
-    tr,start,opened,applied=rig.toss(None,view["xy"],kind,release_y,lane,0,None,
-                                    pick_z=z,pick_yaw=yaw,
-                                    close_s=close_s, throw_height_m=throw_height, **toss_motion)
+    if model.get("conveyor_spline"):
+        from conveyor_spline_motion import spline_toss
+        scfg = model["conveyor_spline"]
+        if "min_grasp_z_m" in scfg:
+            z = max(z, float(scfg["min_grasp_z_m"]))
+        if mode == "thin_round" and "thin_round_close_s" in scfg:
+            close_s = float(scfg["thin_round_close_s"])
+        elif mode != "thin_round" and "close_s" in scfg:
+            close_s = float(scfg["close_s"])
+        tr,start,opened,applied=spline_toss(rig,None,view["xy"],kind,release_y,lane,0,None,
+                                            pick_z=z,pick_yaw=yaw,close_s=close_s,
+                                            throw_height_m=throw_height,view_top_m=view["z"],
+                                            spline_cfg=scfg)
+    else:
+        tr,start,opened,applied=rig.toss(None,view["xy"],kind,release_y,lane,0,None,
+                                        pick_z=z,pick_yaw=yaw,
+                                        close_s=close_s, throw_height_m=throw_height, **toss_motion)
     j=rig.names.index(name)
     lifted=((tr[:opened,:,7:9].min(axis=2)>.025)&(tr[:opened,:,3]>.21)).sum(axis=0)>=6
     ev=evidence(name,kind,tr[:,j],start,applied,size_mm=spec(name)[1:])
