@@ -1,0 +1,120 @@
+{
+  "scope": "One fixed eight-piece demonstration order in Isaac Sim (same seed 87216402 as 2026-12-04). Sample counts describe this recording.",
+  "recorded_local_date": "2026-12-08",
+  "policy": "spline_rocket_v8a",
+  "model_sha256": "9f6e3d89ca364b9eece396ea2734dcaeb6a3a7736d930825e1127ef5823daf92",
+  "seed": 87216402,
+  "feed_sha256": "afe84a5888046d53a627353070e81dbe0db6b3c58f097ed5d55e73371152e1dc",
+  "physics_s": 25.883,
+  "prior_20261204_physics_s": 38.375,
+  "requested": 8,
+  "detected": 8,
+  "classified": 8,
+  "single_lifts": 8,
+  "correct": 8,
+  "strict": 8,
+  "wrong_bin": 0,
+  "multi_lifts": 0,
+  "camera_fallbacks": 0,
+  "return_finger_contact_picks": 0,
+  "final_bins": {
+    "round": 4,
+    "box": 4
+  },
+  "items": [
+    {
+      "piece": 1,
+      "name": "smooth_cam_large",
+      "target_bin": "round",
+      "final_bin": "round",
+      "strict": true,
+      "air_frames": 17,
+      "flight_mm": 82.11
+    },
+    {
+      "piece": 2,
+      "name": "pentagon_small",
+      "target_bin": "box",
+      "final_bin": "box",
+      "strict": true,
+      "air_frames": 16,
+      "flight_mm": 84.68
+    },
+    {
+      "piece": 3,
+      "name": "oval_puck_small",
+      "target_bin": "round",
+      "final_bin": "round",
+      "strict": true,
+      "air_frames": 18,
+      "flight_mm": 81.22
+    },
+    {
+      "piece": 4,
+      "name": "tee_large",
+      "target_bin": "box",
+      "final_bin": "box",
+      "strict": true,
+      "air_frames": 17,
+      "flight_mm": 91.08
+    },
+    {
+      "piece": 5,
+      "name": "rounded_triangle_large",
+      "target_bin": "round",
+      "final_bin": "round",
+      "strict": true,
+      "air_frames": 18,
+      "flight_mm": 84.49
+    },
+    {
+      "piece": 6,
+      "name": "clipped_plate_large",
+      "target_bin": "box",
+      "final_bin": "box",
+      "strict": true,
+      "air_frames": 17,
+      "flight_mm": 84.23
+    },
+    {
+      "piece": 7,
+      "name": "barrel_large",
+      "target_bin": "round",
+      "final_bin": "round",
+      "strict": true,
+      "air_frames": 17,
+      "flight_mm": 79.1
+    },
+    {
+      "piece": 8,
+      "name": "slant_block_small",
+      "target_bin": "box",
+      "final_bin": "box",
+      "strict": true,
+      "air_frames": 18,
+      "flight_mm": 94.26
+    }
+  ],
+  "media": {
+    "mp4": {
+      "path": "docs/demos/franka_conveyor_shapes.mp4",
+      "sha256": "82d2acf605878e25ba9e5fd5d1675afa21588c8a57b2b6089456060a00f441c1",
+      "duration_s": 14.958,
+      "frames": 359
+    },
+    "preview": {
+      "path": "docs/demos/franka_conveyor_shapes_preview.gif",
+      "sha256": "2e27d42a7544fbef78de94a5c40a83ce01a04273237f94a287e51941b24c7c0a"
+    },
+    "poster": {
+      "path": "docs/images/franka_conveyor_shapes_view.jpg",
+      "sha256": "b005942789b9fd4d35fb25cfaa37be498d4f3fd41f4bac9a807aee2ff7932266"
+    }
+  },
+  "local_evidence_sha256": {
+    "summary.json": "bc433023656bd30919edbdcd7f481ca7aa9beb7e8ed3db2d01a49e6b32ca10f1",
+    "results.jsonl": "1dc8b0e204eaa53fbc7eb6a255045d3ddb3354ab854047f74116273620efcc9e",
+    "film.json": "c1552f44c544dbb09c58810f8b9be64b5080ac2f178d3458c4bdf0ae709c5d3e",
+    "edit.json": "6bf000480202f9544f2fca16eb2e52a81bab17fdc8a060fd8b70c7909fbbb450"
+  }
+}

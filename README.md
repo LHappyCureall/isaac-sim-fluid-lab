@@ -8,6 +8,8 @@
 
 Franka 从桌上抓起六件物体，按形状投进圆筐和方筐。[观看桌面分拣演示](#franka-桌面分拣演示)
 
+Franka 从持续运转的传送带上连续识别、抓取并动态抛投 44 种圆件与棱角件，最新 `spline_rocket_v8a` 在六张 44 件独立配对评测单达到 **260/264（98.48%）严格通过、23.62 严格件/仿真分钟**，全程 100% 单件抓起、0 接触。[观看连续来料分拣演示](#franka-连续来料分拣) · [实测与进化记录](training_lab/tabletop_sorting/CONVEYOR_SORTING.md#2026-12-08-hermite-连续过点与分品类分排落稳进化迭代)
+
 五只彩色空杯如何按单抓取、逐杯落稳，可以跟着[五杯订单实录和复现命令](#franka-五杯订单演示)在本机重播。
 
 Franka 在匀速传送带上连续分装 10 mL。三个独立初态的 12 杯全部进入 ±0.5 mL，最大绝对误差 0.178 mL。另有 8 杯和 12 杯的补水工位测试。[流水线实验与逐杯结果](docs/DISPENSING_20261130.md)
@@ -231,8 +233,8 @@ V5评分已用于2026-11-23的剂量窗口，没有用来重选V4。规则仍是
 | :---: | :---: |
 | <img src="docs/images/franka_conveyor_shapes_view.jpg" width="310" alt="Franka 面前的来料输送带、圆筐和方筐"> | <a href="docs/demos/franka_conveyor_shapes.mp4"><img src="docs/demos/franka_conveyor_shapes_preview.gif" width="540" alt="Franka 完成八件连续抓投，圆筐和方筐各收四件"></a> |
 
-Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱角的工件，松爪后直接返回抓取区。**这张八件订单全部通过严格抓投，圆筐 4 件、方筐 4 件，收单时全部留在正确筐内。**
+Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱角的工件，配合筐顶深度相机二维选点、Hermite 连续过点转运、先抬后回贝塞尔回程与分品类×分排落稳控制。**这张八件订单全部通过严格抓投，圆筐 4 件、方筐 4 件，收单时全部留在正确筐内，0 次回程接触。**
 
-第六件大切角板以原速展示。它在方筐前沿外脱离夹爪，腾空后落稳。整单耗时 **38.38 仿真秒**，成片约 21 秒。全景以 2 倍速播放。演示使用固定种子 `87216402` 和 `brisk` 短回程候选策略。
+第六件大切角板以原速展示。它在方筐前沿外脱离夹爪，腾空 17 帧（84.23 mm）后落稳。同一固定种子 `87216402` 的整单耗时由 12 月 4 日 `brisk` 版的 `38.38` 仿真秒缩至 **25.88 仿真秒**（提速 48.3%），成片约 15 秒，全景以 2 倍速播放。演示采用最新升级的默认策略 `spline_rocket_v8a`（六张 44 件独立配对评测单合计 **260/264 严格通过、23.62 严格件/仿真分钟**，全程 100% 单件抓起、0 接触）。
 
-[下载 MP4（720p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_conveyor_shapes.mp4) · [查看八件的验收记录](results/conveyor_demo_20261204.json) · [随机来料对照](docs/learning_log.md#2026-12-04-传送带八件抓投演示)
+[下载 MP4（720p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_conveyor_shapes.mp4) · [查看八件的验收记录](results/conveyor_demo_20261208.json) · [23.6+ 件/仿真分钟配对评测](training_lab/tabletop_sorting/CONVEYOR_SORTING.md#2026-12-08-hermite-连续过点与分品类分排落稳进化迭代) · [最新学习记录](docs/learning_log.md#2026-12-08-连续来料-hermite-连续过点与分品类分排落稳提速236-件仿真分钟)

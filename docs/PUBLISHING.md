@@ -120,7 +120,7 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 
 五杯订单首页展示收录 `docs/demos/franka_cup_orders.mp4`、同名的 `_preview.gif` 和 `docs/images/franka_cup_orders_view.jpg`。展示使用种子 9823 与公开的 `edge_recovery_champion.json`，原始相机帧和逐杯记录保存在本机。
 
-连续来料分拣展示收录 `docs/demos/franka_conveyor_shapes.mp4`、同目录的 `franka_conveyor_shapes_preview.gif` 和 `docs/images/franka_conveyor_shapes_view.jpg`。原始相机帧、逐件日志和候选模型保存在本机。
+连续来料分拣展示收录 `docs/demos/franka_conveyor_shapes.mp4`、同目录的 `franka_conveyor_shapes_preview.gif` 和 `docs/images/franka_conveyor_shapes_view.jpg`，已于 2026-12-08 更新为最新默认策略 `spline_rocket_v8a` 同种子 `87216402` 实录并附 [验收记录](../results/conveyor_demo_20261208.json)（原 12 月 4 日记录保留）。原始相机帧、逐件日志和候选模型保存在本机。
 
 传送带分拣的自写控制器、训练入口和 BAT 由 `tools/tabletop_sorting_bundle.py` 的 `CONVEYOR_FILES` 显式同步。12 月 3 日轮廓及落点实验只从已审计记录提取整单统计。包含相机观测的近邻模型、逐件标注和训练目录保存在本机。[实测和复现入口](../training_lab/tabletop_sorting/CONVEYOR_SORTING.md)
 
