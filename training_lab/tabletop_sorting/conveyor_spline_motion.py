@@ -157,6 +157,9 @@ def spline_toss(
     throw_height_m=0.295,
     view_top_m=0.14,
     spline_cfg,
+    throw_speed_override=None,
+    visual_settle_cfg=None,
+    skip_row2_boost=False,
 ):
     """Execute a hybrid vertical-approach, corner-blended, arrival-guarded dynamic pick-and-toss cycle."""
     from cup_scene import DT
@@ -182,7 +185,19 @@ def spline_toss(
     approach_start = rig.tick
     standby = rig.return_profile["standby_xyz_m"] if rig.return_profile else rig.park
     app_mode = spline_cfg.get("approach_mode")
-    if app_mode == "cubic_yaw_adaptive" and rig.return_profile and np.allclose(rig.target, standby):
+    if app_mode == "hermite_descend" and rig.return_profile and np.allclose(rig.target, standby):
+        # C1 Hermite continuous approach -> vertical descend with zero horizontal velocity at approach_z.
+        app_s = float(spline_cfg.get("approach_base_s", 0.19)) + float(
+            spline_cfg.get("approach_yaw_slope_s_per_rad", 0.075)
+        ) * abs(float(pick_yaw))
+        dz = max(0.0, float(approach_z - pick_z))
+        desc_s = float(spline_cfg.get("descend_base_s", 0.21)) + float(
+            spline_cfg.get("descend_z_slope_s_per_m", 0.45)
+        ) * max(0.0, dz - 0.050)
+        vz_down = float(spline_cfg.get("descend_handoff_vz_scale", 0.85)) * max(0.03, dz) / max(0.08, desc_s)
+        _move_hermite(rig, app_s, ctrl_approach, [0.0, 0.0, 0.0], [0.0, 0.0, -vz_down], 0.04)
+        _move_hermite(rig, desc_s, pick_pt, [0.0, 0.0, -vz_down], [0.0, 0.0, 0.0], 0.04)
+    elif app_mode == "cubic_yaw_adaptive" and rig.return_profile and np.allclose(rig.target, standby):
         # Scale horizontal approach duration with wrist yaw so joint7 always finishes rotating before vertical descent.
         app_s = float(spline_cfg.get("approach_base_s", 0.21)) + float(
             spline_cfg.get("approach_yaw_slope_s_per_rad", 0.08)
@@ -222,7 +237,7 @@ def spline_toss(
     rig.approach_ticks = rig.tick - approach_start
 
     # 2. Gripper close.
-    if app_mode in ("cubic_exact", "cubic_yaw_adaptive"):
+    if app_mode in ("cubic_exact", "cubic_yaw_adaptive", "hermite_descend"):
         rig.move(close_s, pick_pt, 0.007)
     else:
         _move_trap(rig, close_s, pick_pt, 0.007, accel_frac)
@@ -271,15 +286,15 @@ def spline_toss(
         vel_tol_m_s=spline_cfg.get("prethrow_vel_tol_m_s"),
     )
 
-    # 4. Forward dynamic throw with per-kind speed calibration, Row-2 reach boost, and zero-contact cutoff.
-    if throw_height_m >= 0.300:
+    # 4. Forward dynamic throw with per-kind / residual speed calibration, Row-2 reach boost, and zero-contact cutoff.
+    if not skip_row2_boost and throw_height_m >= 0.300:
         boost_key = "row2_round_release_y_boost_m" if kind == "round" else "row2_box_release_y_boost_m"
         boost = float(spline_cfg.get(boost_key, 0.0))
         if boost:
             release_y = min(0.046 if kind == "round" else 0.052, release_y + boost)
     start = len(rig.trace)
     speed_key = "throw_speed_round_m_s" if kind == "round" else "throw_speed_box_m_s"
-    speed = float(spline_cfg.get(speed_key, spline_cfg["throw_speed_m_s"]))
+    speed = float(throw_speed_override) if throw_speed_override is not None else float(spline_cfg.get(speed_key, spline_cfg["throw_speed_m_s"]))
     y = y_start
     h = throw_height_m
     opened = False
@@ -324,14 +339,22 @@ def spline_toss(
     )
     rig.return_ticks = rig.tick - return_start
 
-    # 6. Per-(kind, row) adaptive stationary observation hold (always >= min_park_s for early_scan).
+    # 6. Per-(kind, row) adaptive stationary observation hold, or closed-loop visual bin-depth settling.
     elapsed_since_open_s = (len(rig.trace) - (open_index + delay)) * DT
     row_tag = "row0" if throw_height_m <= 0.283 else ("row1" if throw_height_m <= 0.296 else "row2")
     kind_key = f"settle_{kind}_{row_tag}_s"
     target_settle_s = float(spline_cfg.get(kind_key, spline_cfg[f"settle_{row_tag}_s"]))
-    park_obs_s = max(float(spline_cfg.get("min_park_s", 0.16)), target_settle_s - elapsed_since_open_s)
-    rig._observe_next_hold = getattr(rig, "early_scan", None) is not None
-    rig.move(park_obs_s, rig.target, 0.04)
+    min_park_s = float(spline_cfg.get("min_park_s", 0.16))
+    if visual_settle_cfg:
+        from conveyor_visual_settle import visual_settle_hold
+        rig.visual_settle_info = visual_settle_hold(
+            rig, kind, open_index + delay, visual_settle_cfg, target_settle_s, min_park_s=min_park_s
+        )
+    else:
+        rig.visual_settle_info = None
+        park_obs_s = max(min_park_s, target_settle_s - elapsed_since_open_s)
+        rig._observe_next_hold = getattr(rig, "early_scan", None) is not None
+        rig.move(park_obs_s, rig.target, 0.04)
 
     trace = np.asarray(rig.trace)
     rig.trace = None

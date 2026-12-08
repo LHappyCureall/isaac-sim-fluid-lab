@@ -165,6 +165,15 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
             close_s = float(motion["thin_round_close_s"])
         elif mode != "thin_round" and "close_s" in motion:
             close_s = float(motion["close_s"])
+    residual_info = None
+    throw_speed_override = None
+    skip_row2_boost = False
+    if model.get("conveyor_residual_toss"):
+        from conveyor_residual_toss import compute_residual_throw
+        lane, release_y, throw_speed_override, residual_info = compute_residual_throw(
+            view, kind, mode, lane, release_y, throw_height, selection, model["conveyor_residual_toss"]
+        )
+        skip_row2_boost = True
     if model.get("conveyor_spline"):
         from conveyor_spline_motion import spline_toss
         scfg = model["conveyor_spline"]
@@ -177,7 +186,10 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
         tr,start,opened,applied=spline_toss(rig,None,view["xy"],kind,release_y,lane,0,None,
                                             pick_z=z,pick_yaw=yaw,close_s=close_s,
                                             throw_height_m=throw_height,view_top_m=view["z"],
-                                            spline_cfg=scfg)
+                                            spline_cfg=scfg,
+                                            throw_speed_override=throw_speed_override,
+                                            visual_settle_cfg=model.get("conveyor_visual_settle"),
+                                            skip_row2_boost=skip_row2_boost)
     else:
         tr,start,opened,applied=rig.toss(None,view["xy"],kind,release_y,lane,0,None,
                                         pick_z=z,pick_yaw=yaw,
@@ -197,6 +209,8 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
                 lane_m=lane, scheduled_lane_m=scheduled_lane, landing_selection=selection,
                 landing_aim_x_m=BINS[kind][0]+lane,
                 landing_abs_x_error_mm=1000*abs(ev["final_xyz"][0]-(BINS[kind][0]+lane)),
+                residual_toss=residual_info,
+                visual_settle=getattr(rig, "visual_settle_info", None),
                 after_pick_xyz_m=ev["final_xyz"], after_pick_speed_m_s=ev["last_sample_speed_m_s"],
                 bilateral_peak_n=float(tr[:opened,j,7:9].min(axis=1).max()),
                 highest_preopen_m=float(tr[:opened,j,3].max()),

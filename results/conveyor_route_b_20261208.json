@@ -1,0 +1,550 @@
+{
+  "frozen_confirmation_3_orders": {
+    "all_clear": true,
+    "audit_sha256": "d33a44d9a9fc893653b5848b51b2b5bd664e229573d5ec68f5ae1c40508a377d",
+    "by_order": {
+      "confirm_a": {
+        "active": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 110.425,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 23.908,
+          "wrong": 0
+        },
+        "candidate": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 98.5,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 26.802,
+          "wrong": 0
+        }
+      },
+      "confirm_b": {
+        "active": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 43,
+          "physics_s": 109.758,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 43,
+          "strict_per_sim_min": 23.506,
+          "wrong": 0
+        },
+        "candidate": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 43,
+          "physics_s": 99.533,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 43,
+          "strict_per_sim_min": 25.921,
+          "wrong": 0
+        }
+      },
+      "confirm_c": {
+        "active": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 109.992,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 24.002,
+          "wrong": 0
+        },
+        "candidate": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 98.708,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 26.746,
+          "wrong": 0
+        }
+      }
+    },
+    "physical_attempts": 264,
+    "physical_orders": 6,
+    "totals": {
+      "active": {
+        "classified": 132,
+        "correct": 131,
+        "correct_per_sim_min": 23.806,
+        "multi_lifts": 0,
+        "physics_s": 330.175,
+        "pieces": 132,
+        "single_lifts": 132,
+        "strict": 131,
+        "strict_per_sim_min": 23.806,
+        "wrong": 0
+      },
+      "candidate": {
+        "classified": 132,
+        "correct": 131,
+        "correct_per_sim_min": 26.488,
+        "multi_lifts": 0,
+        "physics_s": 296.741,
+        "pieces": 132,
+        "single_lifts": 132,
+        "strict": 131,
+        "strict_per_sim_min": 26.488,
+        "wrong": 0
+      }
+    },
+    "verified_on": "2026-12-08"
+  },
+  "local_default_promotion": {
+    "default_entry_smoke_tests": {
+      "smoke_1": {
+        "classified": 16,
+        "contacts": 0,
+        "correct": 16,
+        "early_confirmed": 15,
+        "max_idle_error_m": 0.000252,
+        "multi_lifts": 0,
+        "physics_s": 39.975,
+        "pieces": 16,
+        "single_lifts": 16,
+        "strict": 16,
+        "strict_per_sim_min": 24.015,
+        "summary_sha256": "caadd0c2d1c27043225811d393c3a28751b8910d46041f6355a36cf58012454c",
+        "wrong": 0
+      },
+      "smoke_2": {
+        "classified": 16,
+        "contacts": 0,
+        "correct": 16,
+        "early_confirmed": 15,
+        "max_idle_error_m": 0.000256,
+        "multi_lifts": 0,
+        "physics_s": 39.55,
+        "pieces": 16,
+        "single_lifts": 16,
+        "strict": 16,
+        "strict_per_sim_min": 24.273,
+        "summary_sha256": "8985c5c19cf57d18ef2b806bc11cc462e6c92f0d7498ec111470aab0c17ab47b",
+        "wrong": 0
+      }
+    },
+    "prior_default_sha256": "9f6e3d89ca364b9eece396ea2734dcaeb6a3a7736d930825e1127ef5823daf92",
+    "promoted_default_sha256": "7febb8f991e416ae4e8cea76b332e30c2c78c1f55f56136f730ab57d360a4faf",
+    "selected_profile": "rb_hermite_vis_resid_v3b"
+  },
+  "pooled_6_paired_eval_orders": {
+    "active": {
+      "classified": 264,
+      "correct": 262,
+      "correct_per_sim_min": 23.783,
+      "multi_lifts": 0,
+      "physics_s": 660.976,
+      "pieces": 264,
+      "single_lifts": 264,
+      "strict": 262,
+      "strict_per_sim_min": 23.783,
+      "wrong": 0
+    },
+    "candidate": {
+      "classified": 264,
+      "correct": 261,
+      "correct_per_sim_min": 26.319,
+      "multi_lifts": 0,
+      "physics_s": 595.017,
+      "pieces": 264,
+      "single_lifts": 264,
+      "strict": 261,
+      "strict_per_sim_min": 26.319,
+      "wrong": 0
+    }
+  },
+  "prior_default_sha256": "9f6e3d89ca364b9eece396ea2734dcaeb6a3a7736d930825e1127ef5823daf92",
+  "promoted_default_sha256": "7febb8f991e416ae4e8cea76b332e30c2c78c1f55f56136f730ab57d360a4faf",
+  "selected_profile": "rb_hermite_vis_resid_v3b",
+  "training_run": {
+    "audit_sha256": "d5a184fab9bcc38a150a5d8fe4e5ad75c899b27365d0ae89a95b078ca8d4d9af",
+    "dev_by_order": {
+      "dev_a": {
+        "rb_cubic_vis_resid_v3a": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 101.242,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 26.076,
+          "wrong": 0
+        },
+        "rb_hermite_brisk_resid_v3c": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 42,
+          "physics_s": 96.317,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 42,
+          "strict_per_sim_min": 26.164,
+          "wrong": 1
+        },
+        "rb_hermite_vis_resid_v3b": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 99.258,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 26.597,
+          "wrong": 0
+        }
+      },
+      "dev_b": {
+        "rb_cubic_vis_resid_v3a": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 101.392,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 26.038,
+          "wrong": 0
+        },
+        "rb_hermite_brisk_resid_v3c": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 97.033,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 27.207,
+          "wrong": 0
+        },
+        "rb_hermite_vis_resid_v3b": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 99.45,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 26.546,
+          "wrong": 0
+        }
+      }
+    },
+    "eval_by_order": {
+      "test_a": {
+        "active": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 110.842,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 23.818,
+          "wrong": 0
+        },
+        "candidate": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 43,
+          "physics_s": 101.117,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 43,
+          "strict_per_sim_min": 25.515,
+          "wrong": 0
+        }
+      },
+      "test_b": {
+        "active": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 109.867,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 24.029,
+          "wrong": 0
+        },
+        "candidate": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 43,
+          "physics_s": 98.992,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 43,
+          "strict_per_sim_min": 26.063,
+          "wrong": 0
+        }
+      },
+      "val": {
+        "active": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 43,
+          "physics_s": 110.092,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 43,
+          "strict_per_sim_min": 23.435,
+          "wrong": 0
+        },
+        "candidate": {
+          "classified": 44,
+          "contacts": 0,
+          "correct": 44,
+          "physics_s": 98.167,
+          "pieces": 44,
+          "single_lifts": 44,
+          "strict": 44,
+          "strict_per_sim_min": 26.893,
+          "wrong": 0
+        }
+      }
+    },
+    "eval_totals": {
+      "active": {
+        "classified": 132,
+        "correct": 131,
+        "correct_per_sim_min": 23.761,
+        "multi_lifts": 0,
+        "physics_s": 330.801,
+        "pieces": 132,
+        "single_lifts": 132,
+        "strict": 131,
+        "strict_per_sim_min": 23.761,
+        "wrong": 0
+      },
+      "candidate": {
+        "classified": 132,
+        "correct": 130,
+        "correct_per_sim_min": 26.15,
+        "multi_lifts": 0,
+        "physics_s": 298.276,
+        "pieces": 132,
+        "single_lifts": 132,
+        "strict": 130,
+        "strict_per_sim_min": 26.15,
+        "wrong": 0
+      }
+    },
+    "physical_attempts": 528,
+    "physical_orders": 12,
+    "pieces_per_order": 44,
+    "residual_cv_summary": {
+      "box": {
+        "base_rmse_mm": 26.59,
+        "cv_rmse_mm": 25.72,
+        "n_train": 1027,
+        "ridge_lambda": 50.0,
+        "train_rmse_mm": 25.5
+      },
+      "round": {
+        "base_rmse_mm": 30.33,
+        "cv_rmse_mm": 29.3,
+        "n_train": 1025,
+        "ridge_lambda": 50.0,
+        "train_rmse_mm": 29.0
+      }
+    },
+    "residual_dev_sources": 48
+  },
+  "verified_on": "2026-12-08",
+  "zeroshot_unseen_8_shapes_6_orders": {
+    "all_clear": true,
+    "by_order": {
+      "xfer_1": {
+        "active": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 25.825,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 18.587,
+          "wrong": 0
+        },
+        "zeroshot": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 23.167,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 20.719,
+          "wrong": 0
+        }
+      },
+      "xfer_2": {
+        "active": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 25.867,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 18.556,
+          "wrong": 0
+        },
+        "zeroshot": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 23.217,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 20.675,
+          "wrong": 0
+        }
+      },
+      "xfer_3": {
+        "active": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 7,
+          "physics_s": 25.8,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 7,
+          "strict_per_sim_min": 16.279,
+          "wrong": 0
+        },
+        "zeroshot": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 23.033,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 20.84,
+          "wrong": 0
+        }
+      },
+      "xfer_4": {
+        "active": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 25.867,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 18.556,
+          "wrong": 0
+        },
+        "zeroshot": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 23.083,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 20.795,
+          "wrong": 0
+        }
+      },
+      "xfer_5": {
+        "active": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 25.825,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 18.587,
+          "wrong": 0
+        },
+        "zeroshot": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 23.308,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 20.594,
+          "wrong": 0
+        }
+      },
+      "xfer_6": {
+        "active": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 25.85,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 18.569,
+          "wrong": 0
+        },
+        "zeroshot": {
+          "classified": 8,
+          "contacts": 0,
+          "correct": 8,
+          "physics_s": 22.942,
+          "pieces": 8,
+          "single_lifts": 8,
+          "strict": 8,
+          "strict_per_sim_min": 20.922,
+          "wrong": 0
+        }
+      }
+    },
+    "description": "Residual velocity model fitted strictly on the 36 base SKUs (excluding all 8 EXTRA_STOCK transfer shapes) and paired against spline_rocket_v8a across 6 independent seeds (48 unseen picks per role).",
+    "physical_attempts": 96,
+    "physical_orders": 12,
+    "totals": {
+      "active": {
+        "classified": 48,
+        "correct": 47,
+        "correct_per_sim_min": 18.19,
+        "multi_lifts": 0,
+        "physics_s": 155.034,
+        "pieces": 48,
+        "single_lifts": 48,
+        "strict": 47,
+        "strict_per_sim_min": 18.19,
+        "wrong": 0
+      },
+      "zeroshot": {
+        "classified": 48,
+        "correct": 48,
+        "correct_per_sim_min": 20.757,
+        "multi_lifts": 0,
+        "physics_s": 138.75,
+        "pieces": 48,
+        "single_lifts": 48,
+        "strict": 48,
+        "strict_per_sim_min": 20.757,
+        "wrong": 0
+      }
+    },
+    "zeroshot_base36_sha256": "45b0a48d6baf22965373ad9ac955b36b2a65b0c0bd930cbeb3901ea148d5165c"
+  }
+}
