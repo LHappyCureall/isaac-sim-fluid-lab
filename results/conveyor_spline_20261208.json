@@ -1,0 +1,404 @@
+{
+  "frozen_confirmation_3_orders": {
+    "all_clear": true,
+    "audit_sha256": "cc51a13cecb2c1f06562678cd5ea40c1b9645ef96512c83073ed8d0d21bc1ef6",
+    "by_order": {
+      "confirm_a": {
+        "active": {
+          "box_z_max_mm": 145.47,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 119.958,
+          "pieces": 44,
+          "round_z_max_mm": 153.35,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 150.28,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 109.758,
+          "pieces": 44,
+          "round_z_max_mm": 159.33,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        }
+      },
+      "confirm_b": {
+        "active": {
+          "box_z_max_mm": 154.89,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 121.567,
+          "pieces": 44,
+          "round_z_max_mm": 147.18,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 148.25,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 110.6,
+          "pieces": 44,
+          "round_z_max_mm": 160.68,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        }
+      },
+      "confirm_c": {
+        "active": {
+          "box_z_max_mm": 153.97,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 120.908,
+          "pieces": 44,
+          "round_z_max_mm": 144.33,
+          "single_lifts": 43,
+          "strict": 42,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 151.18,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 110.275,
+          "pieces": 44,
+          "round_z_max_mm": 152.25,
+          "single_lifts": 44,
+          "strict": 42,
+          "wrong": 0
+        }
+      }
+    },
+    "candidate_sha256": "9f6e3d89ca364b9eece396ea2734dcaeb6a3a7736d930825e1127ef5823daf92",
+    "physical_attempts": 264,
+    "physical_orders": 6,
+    "prior_default_sha256": "1894038eb34810d97cdea24fb5d4d2e4735b86fce6b42a13c1557b555080562f",
+    "selected": "spline_rocket_v8a",
+    "totals": {
+      "active": {
+        "box_z_max_mm": 154.89,
+        "classified": 132,
+        "correct": 130,
+        "correct_per_sim_min": 21.521,
+        "multi_lifts": 0,
+        "physics_s": 362.433,
+        "pieces": 132,
+        "round_z_max_mm": 153.35,
+        "single_lifts": 131,
+        "strict": 129,
+        "strict_per_sim_min": 21.356,
+        "wall_s": 206.46,
+        "wrong": 0
+      },
+      "candidate": {
+        "box_z_max_mm": 151.18,
+        "classified": 132,
+        "correct": 131,
+        "correct_per_sim_min": 23.773,
+        "multi_lifts": 0,
+        "physics_s": 330.633,
+        "pieces": 132,
+        "round_z_max_mm": 160.68,
+        "single_lifts": 132,
+        "strict": 130,
+        "strict_per_sim_min": 23.591,
+        "wall_s": 194.28,
+        "wrong": 0
+      }
+    },
+    "verified_on": "2026-12-08"
+  },
+  "local_default_promotion": {
+    "criterion": "Automatic single-round formal evolutionary gate vs spline_reach_v6c followed by frozen 3-order independent paired confirmation.",
+    "default_entry_smoke_tests": {
+      "smoke_1": {
+        "classified": 16,
+        "correct": 15,
+        "early_confirmed": 15,
+        "max_idle_error_m": 7.6e-05,
+        "multi_lifts": 0,
+        "physics_s": 44.125,
+        "pieces": 16,
+        "strict": 15,
+        "summary_sha256": "108137c6dabc9f37414a118a1e393fd92cdde8b02ea684f3ac30425d34d4a7c9",
+        "wrong": 0
+      },
+      "smoke_2": {
+        "classified": 16,
+        "correct": 16,
+        "early_confirmed": 13,
+        "max_idle_error_m": 5.3e-05,
+        "multi_lifts": 0,
+        "physics_s": 44.65,
+        "pieces": 16,
+        "strict": 16,
+        "summary_sha256": "05b4bc4cfab816bc52c6261c4e7cf8d8100de774439d0071332c0f13e70c5ef8",
+        "wrong": 0
+      }
+    },
+    "prior_default_sha256": "1894038eb34810d97cdea24fb5d4d2e4735b86fce6b42a13c1557b555080562f",
+    "promoted_default_sha256": "9f6e3d89ca364b9eece396ea2734dcaeb6a3a7736d930825e1127ef5823daf92",
+    "selected_profile": "spline_rocket_v8a",
+    "selected_round": "s8_spline_rocket_v8a"
+  },
+  "pooled_6_paired_eval_orders": {
+    "active": {
+      "box_z_max_mm": 157.39,
+      "classified": 264,
+      "correct": 258,
+      "correct_per_sim_min": 21.329,
+      "physics_s": 725.783,
+      "pieces": 264,
+      "round_z_max_mm": 169.38,
+      "single_lifts": 263,
+      "strict": 255,
+      "strict_per_sim_min": 21.081,
+      "wrong": 0
+    },
+    "candidate": {
+      "box_z_max_mm": 159.96,
+      "classified": 264,
+      "correct": 261,
+      "correct_per_sim_min": 23.713,
+      "physics_s": 660.392,
+      "pieces": 264,
+      "round_z_max_mm": 160.68,
+      "single_lifts": 264,
+      "strict": 260,
+      "strict_per_sim_min": 23.622,
+      "wrong": 0
+    }
+  },
+  "rounds": {
+    "s7_spline_hermite_v7a": {
+      "audit_sha256": "adc62e73681fca6c0f20a2ad30a571d7f36ad21227235c2c34e976182bff5ff3",
+      "candidate_sha256": "a4a77883cfbf07cfc2de01d2693b05f950335c94cfe5de33b7105191dc3886e3",
+      "eval_totals": {
+        "active": {
+          "box_z_max_mm": 148.22,
+          "classified": 132,
+          "correct": 130,
+          "correct_per_sim_min": 21.484,
+          "multi_lifts": 0,
+          "physics_s": 363.058,
+          "pieces": 132,
+          "round_z_max_mm": 163.79,
+          "single_lifts": 132,
+          "strict": 130,
+          "strict_per_sim_min": 21.484,
+          "wall_s": 218.45,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 153.89,
+          "classified": 132,
+          "correct": 126,
+          "correct_per_sim_min": 23.232,
+          "multi_lifts": 0,
+          "physics_s": 325.416,
+          "pieces": 132,
+          "round_z_max_mm": 154.56,
+          "single_lifts": 132,
+          "strict": 126,
+          "strict_per_sim_min": 23.232,
+          "wall_s": 203.77,
+          "wrong": 0
+        }
+      },
+      "held_out_totals": {
+        "active": {
+          "box_z_max_mm": 148.22,
+          "classified": 88,
+          "correct": 87,
+          "correct_per_sim_min": 21.568,
+          "multi_lifts": 0,
+          "physics_s": 242.025,
+          "pieces": 88,
+          "round_z_max_mm": 162.33,
+          "single_lifts": 88,
+          "strict": 87,
+          "strict_per_sim_min": 21.568,
+          "wall_s": 137.31,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 145.06,
+          "classified": 88,
+          "correct": 85,
+          "correct_per_sim_min": 23.496,
+          "multi_lifts": 0,
+          "physics_s": 217.058,
+          "pieces": 88,
+          "round_z_max_mm": 154.48,
+          "single_lifts": 88,
+          "strict": 85,
+          "strict_per_sim_min": 23.496,
+          "wall_s": 129.93,
+          "wrong": 0
+        }
+      },
+      "physical_attempts": 528,
+      "physical_orders": 12,
+      "pieces_per_order": 44,
+      "promoted_to_local_default": false,
+      "selected": "spline_hermite_v7a",
+      "selected_by_order": {
+        "test_a": {
+          "box_z_max_mm": 144.41,
+          "classified": 44,
+          "correct": 42,
+          "physics_s": 108.383,
+          "pieces": 44,
+          "round_z_max_mm": 154.48,
+          "single_lifts": 44,
+          "strict": 42,
+          "wrong": 0
+        },
+        "test_b": {
+          "box_z_max_mm": 145.06,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 108.675,
+          "pieces": 44,
+          "round_z_max_mm": 148.58,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        },
+        "val": {
+          "box_z_max_mm": 153.89,
+          "classified": 44,
+          "correct": 41,
+          "physics_s": 108.358,
+          "pieces": 44,
+          "round_z_max_mm": 154.56,
+          "single_lifts": 44,
+          "strict": 41,
+          "wrong": 0
+        }
+      },
+      "single_round_gate_passed": false,
+      "verified_on": "2026-12-08"
+    },
+    "s8_spline_rocket_v8a": {
+      "audit_sha256": "56ade5a90a14d89cd209afcf9ec2426884f8cb291288dd4b2effb9eeed5b2892",
+      "candidate_sha256": "9f6e3d89ca364b9eece396ea2734dcaeb6a3a7736d930825e1127ef5823daf92",
+      "eval_totals": {
+        "active": {
+          "box_z_max_mm": 157.39,
+          "classified": 132,
+          "correct": 128,
+          "correct_per_sim_min": 21.137,
+          "multi_lifts": 0,
+          "physics_s": 363.35,
+          "pieces": 132,
+          "round_z_max_mm": 169.38,
+          "single_lifts": 132,
+          "strict": 126,
+          "strict_per_sim_min": 20.806,
+          "wall_s": 234.35,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 159.96,
+          "classified": 132,
+          "correct": 130,
+          "correct_per_sim_min": 23.654,
+          "multi_lifts": 0,
+          "physics_s": 329.759,
+          "pieces": 132,
+          "round_z_max_mm": 153.01,
+          "single_lifts": 132,
+          "strict": 130,
+          "strict_per_sim_min": 23.654,
+          "wall_s": 230.58,
+          "wrong": 0
+        }
+      },
+      "held_out_totals": {
+        "active": {
+          "box_z_max_mm": 147.27,
+          "classified": 88,
+          "correct": 86,
+          "correct_per_sim_min": 21.251,
+          "multi_lifts": 0,
+          "physics_s": 242.808,
+          "pieces": 88,
+          "round_z_max_mm": 145.15,
+          "single_lifts": 88,
+          "strict": 85,
+          "strict_per_sim_min": 21.004,
+          "wall_s": 152.77,
+          "wrong": 0
+        },
+        "candidate": {
+          "box_z_max_mm": 150.59,
+          "classified": 88,
+          "correct": 86,
+          "correct_per_sim_min": 23.49,
+          "multi_lifts": 0,
+          "physics_s": 219.667,
+          "pieces": 88,
+          "round_z_max_mm": 153.01,
+          "single_lifts": 88,
+          "strict": 86,
+          "strict_per_sim_min": 23.49,
+          "wall_s": 149.61,
+          "wrong": 0
+        }
+      },
+      "physical_attempts": 528,
+      "physical_orders": 12,
+      "pieces_per_order": 44,
+      "promoted_to_local_default": true,
+      "selected": "spline_rocket_v8a",
+      "selected_by_order": {
+        "test_a": {
+          "box_z_max_mm": 149.43,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 109.85,
+          "pieces": 44,
+          "round_z_max_mm": 153.01,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        },
+        "test_b": {
+          "box_z_max_mm": 150.59,
+          "classified": 44,
+          "correct": 43,
+          "physics_s": 109.817,
+          "pieces": 44,
+          "round_z_max_mm": 149.4,
+          "single_lifts": 44,
+          "strict": 43,
+          "wrong": 0
+        },
+        "val": {
+          "box_z_max_mm": 159.96,
+          "classified": 44,
+          "correct": 44,
+          "physics_s": 110.092,
+          "pieces": 44,
+          "round_z_max_mm": 149.48,
+          "single_lifts": 44,
+          "strict": 44,
+          "wrong": 0
+        }
+      },
+      "single_round_gate_passed": true,
+      "verified_on": "2026-12-08"
+    }
+  },
+  "task": "simulated_rolling_conveyor_round_vs_box",
+  "total_audited_formal_physical_attempts": 1320,
+  "verified_on": "2026-12-08"
+}

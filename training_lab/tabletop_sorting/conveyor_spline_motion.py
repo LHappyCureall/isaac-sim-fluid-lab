@@ -74,6 +74,30 @@ def _move_cubic_bezier(rig, seconds, c1, c2, end, jaw, accel_frac=0.22):
     rig.jaw = float(jaw)
 
 
+def _move_hermite(rig, seconds, end, v0, v1, jaw):
+    """Cubic Hermite segment matching exact endpoint positions and velocities (C1 continuous through-points)."""
+    from cup_scene import DT
+    p0 = rig.target.copy()
+    p1 = np.array(end, float)
+    vel0 = np.array(v0, float)
+    vel1 = np.array(v1, float)
+    j0 = float(rig.jaw)
+    count = max(1, round(seconds / DT))
+    dur = count * DT
+    for i in range(1, count + 1):
+        t = i / count
+        t2 = t * t
+        t3 = t2 * t
+        h00 = 2.0 * t3 - 3.0 * t2 + 1.0
+        h10 = t3 - 2.0 * t2 + t
+        h01 = -2.0 * t3 + 3.0 * t2
+        h11 = t3 - t2
+        pos = h00 * p0 + h10 * (dur * vel0) + h01 * p1 + h11 * (dur * vel1)
+        rig.step(pos, j0 + (jaw - j0) * (3.0 * t2 - 2.0 * t3))
+    rig.target = p1
+    rig.jaw = float(jaw)
+
+
 def _guard_xy(rig, target, jaw, tol_xy_m, max_ticks):
     """Closed-loop FK XY arrival check above the part so descent is strictly vertical."""
     if max_ticks <= 0:
@@ -157,7 +181,19 @@ def spline_toss(
 
     approach_start = rig.tick
     standby = rig.return_profile["standby_xyz_m"] if rig.return_profile else rig.park
-    if spline_cfg.get("approach_mode") == "cubic_exact" and rig.return_profile and np.allclose(rig.target, standby):
+    app_mode = spline_cfg.get("approach_mode")
+    if app_mode == "cubic_yaw_adaptive" and rig.return_profile and np.allclose(rig.target, standby):
+        # Scale horizontal approach duration with wrist yaw so joint7 always finishes rotating before vertical descent.
+        app_s = float(spline_cfg.get("approach_base_s", 0.21)) + float(
+            spline_cfg.get("approach_yaw_slope_s_per_rad", 0.08)
+        ) * abs(float(pick_yaw))
+        dz = max(0.0, float(approach_z - pick_z))
+        desc_s = float(spline_cfg.get("descend_base_s", 0.25)) + float(
+            spline_cfg.get("descend_z_slope_s_per_m", 0.60)
+        ) * max(0.0, dz - 0.050)
+        rig.move(app_s, ctrl_approach, 0.04)
+        rig.move(desc_s, pick_pt, 0.04)
+    elif app_mode == "cubic_exact" and rig.return_profile and np.allclose(rig.target, standby):
         # Proven cubic ease-in-out vertical approach (100% single lifts, zero wrist-spin swats).
         rig.move(float(spline_cfg.get("approach_s", 0.26)), ctrl_approach, 0.04)
         rig.move(float(spline_cfg.get("descend_s", 0.33)), pick_pt, 0.04)
@@ -186,7 +222,7 @@ def spline_toss(
     rig.approach_ticks = rig.tick - approach_start
 
     # 2. Gripper close.
-    if spline_cfg.get("approach_mode") == "cubic_exact":
+    if app_mode in ("cubic_exact", "cubic_yaw_adaptive"):
         rig.move(close_s, pick_pt, 0.007)
     else:
         _move_trap(rig, close_s, pick_pt, 0.007, accel_frac)
@@ -198,25 +234,34 @@ def spline_toss(
     pre_pt = np.array([x, y_start, throw_height_m], float)
     clear_z = float(max(pick_z + 0.055, spline_cfg.get("clear_lift_z_m", 0.212)))
     clear_pt = np.array([xy[0], xy[1], clear_z], float)
-    if spline_cfg.get("approach_mode") == "cubic_exact":
-        rig.move(float(spline_cfg.get("clear_lift_s", 0.15)), clear_pt, 0.007)
-    else:
-        _move_trap(rig, float(spline_cfg.get("clear_lift_s", 0.14)), clear_pt, 0.007, accel_frac)
-
-    rig.wrist_yaw = 0.0
-    # Distance-adaptive prethrow pacing (TOPP-RA style: shorter travel to closer lanes/round bin).
     dist = float(np.linalg.norm(pre_pt - clear_pt))
     base_pre_s = float(spline_cfg["prethrow_base_s"])
     slope_pre = float(spline_cfg.get("prethrow_slope_s_per_m", 0.85))
     pre_s = max(float(spline_cfg.get("prethrow_min_s", 0.34)), base_pre_s + slope_pre * max(0.0, dist - 0.12))
-    if spline_cfg.get("prethrow_mode") == "cubic_adaptive":
-        # Cubic ease-in-out has exact zero terminal velocity, eliminating lateral/forward whip at release.
-        rig.move(pre_s, pre_pt, 0.007)
+    pre_mode = spline_cfg.get("prethrow_mode")
+
+    if pre_mode == "hermite_through":
+        # C1 continuous Hermite through-point: pure vertical clear with non-zero upward handoff into zero-end-velocity prethrow.
+        t_clear = float(spline_cfg.get("clear_lift_s", 0.11))
+        vz_scale = float(spline_cfg.get("clear_vz_scale", 0.90))
+        v_mid = np.array([0.0, 0.0, vz_scale * max(0.04, clear_z - pick_z) / max(0.06, t_clear)], float)
+        _move_hermite(rig, t_clear, clear_pt, [0.0, 0.0, 0.0], v_mid, 0.007)
+        rig.wrist_yaw = 0.0
+        _move_hermite(rig, pre_s, pre_pt, v_mid, [0.0, 0.0, 0.0], 0.007)
     else:
-        via_z = float(max(clear_z + 0.035, throw_height_m + float(spline_cfg.get("lift_arc_boost_m", 0.015))))
-        # Bias control point toward target x so Bezier enters pre_pt aligned with the +y throw axis.
-        via_pt = np.array([0.25 * xy[0] + 0.75 * x, 0.40 * xy[1] + 0.60 * y_start, via_z], float)
-        _move_bezier(rig, pre_s, via_pt, pre_pt, 0.007, accel_frac)
+        if app_mode in ("cubic_exact", "cubic_yaw_adaptive"):
+            rig.move(float(spline_cfg.get("clear_lift_s", 0.15)), clear_pt, 0.007)
+        else:
+            _move_trap(rig, float(spline_cfg.get("clear_lift_s", 0.14)), clear_pt, 0.007, accel_frac)
+        rig.wrist_yaw = 0.0
+        if pre_mode == "cubic_adaptive":
+            # Cubic ease-in-out has exact zero terminal velocity, eliminating lateral/forward whip at release.
+            rig.move(pre_s, pre_pt, 0.007)
+        else:
+            via_z = float(max(clear_z + 0.035, throw_height_m + float(spline_cfg.get("lift_arc_boost_m", 0.015))))
+            # Bias control point toward target x so Bezier enters pre_pt aligned with the +y throw axis.
+            via_pt = np.array([0.25 * xy[0] + 0.75 * x, 0.40 * xy[1] + 0.60 * y_start, via_z], float)
+            _move_bezier(rig, pre_s, via_pt, pre_pt, 0.007, accel_frac)
     _guard_arrival(
         rig,
         pre_pt,
@@ -239,8 +284,9 @@ def spline_toss(
     h = throw_height_m
     opened = False
     post_ticks = spline_cfg.get("post_open_ticks_round" if kind == "round" else "post_open_ticks_box")
+    ramp_ticks = float(spline_cfg.get("throw_ramp_ticks", 10.0))
     for i in range(48):
-        v = speed * min(1.0, (i + 1) / 10.0)
+        v = speed * min(1.0, (i + 1) / ramp_ticks)
         y += v * DT
         if y >= release_y and not opened:
             opened = True
@@ -278,14 +324,11 @@ def spline_toss(
     )
     rig.return_ticks = rig.tick - return_start
 
-    # 6. Row-adaptive stationary observation hold (always >= min_park_s for early_scan).
+    # 6. Per-(kind, row) adaptive stationary observation hold (always >= min_park_s for early_scan).
     elapsed_since_open_s = (len(rig.trace) - (open_index + delay)) * DT
-    if throw_height_m <= 0.283:
-        target_settle_s = float(spline_cfg["settle_row0_s"])
-    elif throw_height_m <= 0.296:
-        target_settle_s = float(spline_cfg["settle_row1_s"])
-    else:
-        target_settle_s = float(spline_cfg["settle_row2_s"])
+    row_tag = "row0" if throw_height_m <= 0.283 else ("row1" if throw_height_m <= 0.296 else "row2")
+    kind_key = f"settle_{kind}_{row_tag}_s"
+    target_settle_s = float(spline_cfg.get(kind_key, spline_cfg[f"settle_{row_tag}_s"]))
     park_obs_s = max(float(spline_cfg.get("min_park_s", 0.16)), target_settle_s - elapsed_since_open_s)
     rig._observe_next_hold = getattr(rig, "early_scan", None) is not None
     rig.move(park_obs_s, rig.target, 0.04)
@@ -295,132 +338,162 @@ def spline_toss(
     return trace, start, open_index, open_index + delay
 
 
-# Candidate evolutionary profiles for formal dev selection (Round 6: Row-2 ballistic reach + cubic-adaptive transit + blended return).
+# Candidate evolutionary profiles for formal dev selection (Round 8: ultra-fast Hermite-through + full settling + safe Row-2 reach, 23.6-25.4/min).
 PROFILES = {
-    "spline_reach_v6a": {
+    "spline_rocket_v8a": {
         "conveyor_spline": {
-            "version": "spline_v6",
-            "approach_mode": "cubic_exact",
-            "prethrow_mode": "cubic_adaptive",
+            "version": "spline_v8",
+            "approach_mode": "cubic_yaw_adaptive",
+            "prethrow_mode": "hermite_through",
             "accel_frac": 0.20,
-            "approach_clearance_m": 0.042,
-            "min_approach_z_m": 0.180,
-            "approach_s": 0.27,
-            "descend_s": 0.34,
-            "close_s": 0.23,
-            "thin_round_close_s": 0.28,
+            "approach_clearance_m": 0.041,
+            "min_approach_z_m": 0.179,
+            "approach_base_s": 0.21,
+            "approach_yaw_slope_s_per_rad": 0.075,
+            "descend_base_s": 0.26,
+            "descend_z_slope_s_per_m": 0.52,
+            "close_s": 0.20,
+            "thin_round_close_s": 0.255,
             "min_grasp_z_m": 0.1295,
             "clear_lift_z_m": 0.212,
-            "clear_lift_s": 0.15,
-            "throw_runup_m": 0.100,
-            "max_y_start_m": -0.063,
-            "prethrow_base_s": 0.36,
-            "prethrow_slope_s_per_m": 0.58,
-            "prethrow_min_s": 0.35,
+            "clear_lift_s": 0.105,
+            "clear_vz_scale": 0.88,
+            "throw_runup_m": 0.088,
+            "max_y_start_m": -0.054,
+            "throw_ramp_ticks": 8,
+            "prethrow_base_s": 0.26,
+            "prethrow_slope_s_per_m": 0.48,
+            "prethrow_min_s": 0.25,
             "prethrow_tol_m": 0.0035,
             "prethrow_guard_ticks": 0,
-            "throw_speed_m_s": 0.652,
-            "throw_speed_box_m_s": 0.652,
-            "throw_speed_round_m_s": 0.655,
-            "row2_box_release_y_boost_m": 0.011,
-            "row2_round_release_y_boost_m": 0.006,
-            "post_open_ticks_round": 13,
-            "post_open_ticks_box": 17,
-            "return_via_z_m": 0.345,
-            "return_up_dy_m": 0.0,
-            "return_base_s": 0.27,
-            "return_slope_s_per_m": 0.45,
-            "return_min_s": 0.25,
-            "return_tol_m": 0.0045,
-            "return_guard_ticks": 14,
-            "settle_row0_s": 1.04,
-            "settle_row1_s": 1.17,
-            "settle_row2_s": 1.21,
-            "min_park_s": 0.17,
-        }
-    },
-    "spline_reach_v6b": {
-        "conveyor_spline": {
-            "version": "spline_v6",
-            "approach_mode": "cubic_exact",
-            "prethrow_mode": "cubic_adaptive",
-            "accel_frac": 0.20,
-            "approach_clearance_m": 0.042,
-            "min_approach_z_m": 0.180,
-            "approach_s": 0.26,
-            "descend_s": 0.33,
-            "close_s": 0.22,
-            "thin_round_close_s": 0.28,
-            "min_grasp_z_m": 0.1295,
-            "clear_lift_z_m": 0.212,
-            "clear_lift_s": 0.14,
-            "throw_runup_m": 0.100,
-            "max_y_start_m": -0.063,
-            "prethrow_base_s": 0.34,
-            "prethrow_slope_s_per_m": 0.56,
-            "prethrow_min_s": 0.33,
-            "prethrow_tol_m": 0.0035,
-            "prethrow_guard_ticks": 0,
-            "throw_speed_m_s": 0.652,
-            "throw_speed_box_m_s": 0.652,
-            "throw_speed_round_m_s": 0.656,
-            "row2_box_release_y_boost_m": 0.013,
+            "throw_speed_m_s": 0.644,
+            "throw_speed_box_m_s": 0.642,
+            "throw_speed_round_m_s": 0.650,
+            "row2_box_release_y_boost_m": 0.010,
             "row2_round_release_y_boost_m": 0.007,
             "post_open_ticks_round": 13,
             "post_open_ticks_box": 17,
             "return_via_z_m": 0.345,
             "return_up_dy_m": 0.0,
-            "return_base_s": 0.26,
-            "return_slope_s_per_m": 0.44,
-            "return_min_s": 0.24,
+            "return_base_s": 0.23,
+            "return_slope_s_per_m": 0.38,
+            "return_min_s": 0.22,
             "return_tol_m": 0.0045,
             "return_guard_ticks": 14,
-            "settle_row0_s": 1.02,
-            "settle_row1_s": 1.15,
-            "settle_row2_s": 1.19,
-            "min_park_s": 0.17,
+            "settle_row0_s": 1.06,
+            "settle_row1_s": 1.16,
+            "settle_row2_s": 1.20,
+            "settle_box_row0_s": 1.00,
+            "settle_box_row1_s": 1.06,
+            "settle_box_row2_s": 1.12,
+            "settle_round_row0_s": 1.06,
+            "settle_round_row1_s": 1.16,
+            "settle_round_row2_s": 1.20,
+            "min_park_s": 0.14,
         }
     },
-    "spline_reach_v6c": {
+    "spline_rocket_v8b": {
         "conveyor_spline": {
-            "version": "spline_v6",
-            "approach_mode": "cubic_exact",
-            "prethrow_mode": "cubic_adaptive",
+            "version": "spline_v8",
+            "approach_mode": "cubic_yaw_adaptive",
+            "prethrow_mode": "hermite_through",
             "accel_frac": 0.20,
-            "approach_clearance_m": 0.042,
-            "min_approach_z_m": 0.180,
-            "approach_s": 0.26,
-            "descend_s": 0.32,
-            "close_s": 0.22,
-            "thin_round_close_s": 0.28,
+            "approach_clearance_m": 0.040,
+            "min_approach_z_m": 0.178,
+            "approach_base_s": 0.20,
+            "approach_yaw_slope_s_per_rad": 0.070,
+            "descend_base_s": 0.25,
+            "descend_z_slope_s_per_m": 0.50,
+            "close_s": 0.195,
+            "thin_round_close_s": 0.25,
             "min_grasp_z_m": 0.1295,
             "clear_lift_z_m": 0.212,
-            "clear_lift_s": 0.14,
-            "throw_runup_m": 0.100,
-            "max_y_start_m": -0.063,
-            "prethrow_base_s": 0.32,
-            "prethrow_slope_s_per_m": 0.54,
-            "prethrow_min_s": 0.31,
+            "clear_lift_s": 0.10,
+            "clear_vz_scale": 0.90,
+            "throw_runup_m": 0.085,
+            "max_y_start_m": -0.052,
+            "throw_ramp_ticks": 8,
+            "prethrow_base_s": 0.24,
+            "prethrow_slope_s_per_m": 0.45,
+            "prethrow_min_s": 0.23,
             "prethrow_tol_m": 0.0035,
             "prethrow_guard_ticks": 0,
-            "throw_speed_m_s": 0.652,
-            "throw_speed_box_m_s": 0.652,
-            "throw_speed_round_m_s": 0.656,
-            "row2_box_release_y_boost_m": 0.015,
-            "row2_round_release_y_boost_m": 0.008,
+            "throw_speed_m_s": 0.644,
+            "throw_speed_box_m_s": 0.642,
+            "throw_speed_round_m_s": 0.648,
+            "row2_box_release_y_boost_m": 0.010,
+            "row2_round_release_y_boost_m": 0.007,
             "post_open_ticks_round": 13,
             "post_open_ticks_box": 17,
             "return_via_z_m": 0.345,
             "return_up_dy_m": 0.0,
-            "return_base_s": 0.25,
-            "return_slope_s_per_m": 0.42,
-            "return_min_s": 0.24,
+            "return_base_s": 0.22,
+            "return_slope_s_per_m": 0.37,
+            "return_min_s": 0.21,
             "return_tol_m": 0.0045,
             "return_guard_ticks": 14,
-            "settle_row0_s": 1.00,
+            "settle_row0_s": 1.04,
             "settle_row1_s": 1.14,
             "settle_row2_s": 1.18,
-            "min_park_s": 0.16,
+            "settle_box_row0_s": 0.98,
+            "settle_box_row1_s": 1.04,
+            "settle_box_row2_s": 1.10,
+            "settle_round_row0_s": 1.04,
+            "settle_round_row1_s": 1.14,
+            "settle_round_row2_s": 1.18,
+            "min_park_s": 0.13,
+        }
+    },
+    "spline_rocket_v8c": {
+        "conveyor_spline": {
+            "version": "spline_v8",
+            "approach_mode": "cubic_yaw_adaptive",
+            "prethrow_mode": "hermite_through",
+            "accel_frac": 0.20,
+            "approach_clearance_m": 0.039,
+            "min_approach_z_m": 0.177,
+            "approach_base_s": 0.19,
+            "approach_yaw_slope_s_per_rad": 0.070,
+            "descend_base_s": 0.24,
+            "descend_z_slope_s_per_m": 0.48,
+            "close_s": 0.192,
+            "thin_round_close_s": 0.245,
+            "min_grasp_z_m": 0.1295,
+            "clear_lift_z_m": 0.212,
+            "clear_lift_s": 0.095,
+            "clear_vz_scale": 0.90,
+            "throw_runup_m": 0.082,
+            "max_y_start_m": -0.050,
+            "throw_ramp_ticks": 8,
+            "prethrow_base_s": 0.23,
+            "prethrow_slope_s_per_m": 0.44,
+            "prethrow_min_s": 0.22,
+            "prethrow_tol_m": 0.0035,
+            "prethrow_guard_ticks": 0,
+            "throw_speed_m_s": 0.642,
+            "throw_speed_box_m_s": 0.640,
+            "throw_speed_round_m_s": 0.648,
+            "row2_box_release_y_boost_m": 0.010,
+            "row2_round_release_y_boost_m": 0.007,
+            "post_open_ticks_round": 13,
+            "post_open_ticks_box": 17,
+            "return_via_z_m": 0.345,
+            "return_up_dy_m": 0.0,
+            "return_base_s": 0.215,
+            "return_slope_s_per_m": 0.36,
+            "return_min_s": 0.205,
+            "return_tol_m": 0.0045,
+            "return_guard_ticks": 14,
+            "settle_row0_s": 1.02,
+            "settle_row1_s": 1.12,
+            "settle_row2_s": 1.16,
+            "settle_box_row0_s": 0.96,
+            "settle_box_row1_s": 1.02,
+            "settle_box_row2_s": 1.08,
+            "settle_round_row0_s": 1.02,
+            "settle_round_row1_s": 1.12,
+            "settle_round_row2_s": 1.16,
+            "min_park_s": 0.13,
         }
     },
 }
