@@ -39,7 +39,7 @@ def _move_trap(rig, seconds, target, jaw, accel_frac=0.22):
     rig.jaw = float(jaw)
 
 
-def _move_bezier(rig, seconds, ctrl, end, jaw, accel_frac=0.22):
+def _move_bezier(rig, seconds, ctrl, end, jaw, accel_frac=0.22, *, capture_hook=None, capture_frac=None):
     """Single C1 quadratic Bezier arc from rig.target through ctrl to end with zero mid-air stop."""
     from cup_scene import DT
     p0 = rig.target.copy()
@@ -47,11 +47,14 @@ def _move_bezier(rig, seconds, ctrl, end, jaw, accel_frac=0.22):
     p2 = np.array(end, float)
     j0 = float(rig.jaw)
     count = max(1, round(seconds / DT))
+    hook_i = max(1, min(count - 1, round(count * float(capture_frac)))) if (capture_hook is not None and capture_frac is not None) else None
     for i in range(1, count + 1):
         u = _s_trap(i / count, accel_frac)
         om = 1.0 - u
         pos = (om * om) * p0 + (2.0 * om * u) * p1 + (u * u) * p2
         rig.step(pos, j0 + (jaw - j0) * u)
+        if hook_i is not None and i == hook_i:
+            capture_hook()
     rig.target = p2
     rig.jaw = float(jaw)
 
@@ -243,7 +246,15 @@ def spline_toss(
         _move_trap(rig, close_s, pick_pt, 0.007, accel_frac)
 
     # 3. Blended vertical-out lift -> pre-throw curve (no dead stop at lift_z).
-    # Keep full run-up from y_start=-0.063 (or configured max_y_start_m) so release speed is uniform across all rows.
+    # Precompute target throw speed so C1 hermite_launch can hand off directly into forward launch velocity.
+    if not skip_row2_boost and throw_height_m >= 0.300:
+        boost_key = "row2_round_release_y_boost_m" if kind == "round" else "row2_box_release_y_boost_m"
+        boost = float(spline_cfg.get(boost_key, 0.0))
+        if boost:
+            release_y = min(0.046 if kind == "round" else 0.052, release_y + boost)
+    speed_key = "throw_speed_round_m_s" if kind == "round" else "throw_speed_box_m_s"
+    speed = float(throw_speed_override) if throw_speed_override is not None else float(spline_cfg.get(speed_key, spline_cfg["throw_speed_m_s"]))
+
     runup_m = float(spline_cfg.get("throw_runup_m", 0.100))
     y_start = float(max(-0.063, min(float(spline_cfg.get("max_y_start_m", -0.063)), release_y - runup_m)))
     pre_pt = np.array([x, y_start, throw_height_m], float)
@@ -255,7 +266,17 @@ def spline_toss(
     pre_s = max(float(spline_cfg.get("prethrow_min_s", 0.34)), base_pre_s + slope_pre * max(0.0, dist - 0.12))
     pre_mode = spline_cfg.get("prethrow_mode")
 
-    if pre_mode == "hermite_through":
+    launch_v0 = 0.0
+    if pre_mode == "hermite_launch":
+        # C1 continuous Hermite through-point -> direct forward launch velocity [0, v_launch, 0] (zero dead stop at pre_pt!).
+        t_clear = float(spline_cfg.get("clear_lift_s", 0.095))
+        vz_scale = float(spline_cfg.get("clear_vz_scale", 0.88))
+        v_mid = np.array([0.0, 0.0, vz_scale * max(0.04, clear_z - pick_z) / max(0.06, t_clear)], float)
+        launch_v0 = float(spline_cfg.get("launch_vy_scale", 0.88)) * speed
+        _move_hermite(rig, t_clear, clear_pt, [0.0, 0.0, 0.0], v_mid, 0.007)
+        rig.wrist_yaw = 0.0
+        _move_hermite(rig, pre_s, pre_pt, v_mid, [0.0, launch_v0, 0.0], 0.007)
+    elif pre_mode == "hermite_through":
         # C1 continuous Hermite through-point: pure vertical clear with non-zero upward handoff into zero-end-velocity prethrow.
         t_clear = float(spline_cfg.get("clear_lift_s", 0.11))
         vz_scale = float(spline_cfg.get("clear_vz_scale", 0.90))
@@ -264,7 +285,7 @@ def spline_toss(
         rig.wrist_yaw = 0.0
         _move_hermite(rig, pre_s, pre_pt, v_mid, [0.0, 0.0, 0.0], 0.007)
     else:
-        if app_mode in ("cubic_exact", "cubic_yaw_adaptive"):
+        if app_mode in ("cubic_exact", "cubic_yaw_adaptive", "hermite_descend"):
             rig.move(float(spline_cfg.get("clear_lift_s", 0.15)), clear_pt, 0.007)
         else:
             _move_trap(rig, float(spline_cfg.get("clear_lift_s", 0.14)), clear_pt, 0.007, accel_frac)
@@ -286,22 +307,16 @@ def spline_toss(
         vel_tol_m_s=spline_cfg.get("prethrow_vel_tol_m_s"),
     )
 
-    # 4. Forward dynamic throw with per-kind / residual speed calibration, Row-2 reach boost, and zero-contact cutoff.
-    if not skip_row2_boost and throw_height_m >= 0.300:
-        boost_key = "row2_round_release_y_boost_m" if kind == "round" else "row2_box_release_y_boost_m"
-        boost = float(spline_cfg.get(boost_key, 0.0))
-        if boost:
-            release_y = min(0.046 if kind == "round" else 0.052, release_y + boost)
+    # 4. Forward dynamic throw with per-kind / residual speed calibration, smooth launch ramp, and zero-contact cutoff.
     start = len(rig.trace)
-    speed_key = "throw_speed_round_m_s" if kind == "round" else "throw_speed_box_m_s"
-    speed = float(throw_speed_override) if throw_speed_override is not None else float(spline_cfg.get(speed_key, spline_cfg["throw_speed_m_s"]))
     y = y_start
     h = throw_height_m
     opened = False
     post_ticks = spline_cfg.get("post_open_ticks_round" if kind == "round" else "post_open_ticks_box")
     ramp_ticks = float(spline_cfg.get("throw_ramp_ticks", 10.0))
     for i in range(48):
-        v = speed * min(1.0, (i + 1) / ramp_ticks)
+        frac = min(1.0, (i + 1) / max(1.0, ramp_ticks))
+        v = launch_v0 + (speed - launch_v0) * frac
         y += v * DT
         if y >= release_y and not opened:
             opened = True
@@ -322,14 +337,22 @@ def spline_toss(
     return_start = rig.tick
     rig.return_trace_start = len(rig.trace)
     standby_pt = np.array(standby, float)
-    # Control point is vertically above release point so fingers clear upward first before crossing.
     ctrl_ret = np.array([x, y + float(spline_cfg.get("return_up_dy_m", 0.0)), float(spline_cfg.get("return_via_z_m", 0.345))], float)
     ret_dist = float(np.linalg.norm(standby_pt - rig.target))
     ret_s = max(
         float(spline_cfg.get("return_min_s", 0.32)),
         float(spline_cfg.get("return_base_s", 0.30)) + float(spline_cfg.get("return_slope_s_per_m", 0.55)) * max(0.0, ret_dist - 0.22),
     )
-    _move_bezier(rig, ret_s, ctrl_ret, standby_pt, 0.04, accel_frac)
+    early_d0_box = [None, None]
+    early_frac = visual_settle_cfg.get("early_d0_return_frac") if visual_settle_cfg else None
+    if early_frac is not None and getattr(rig, "landing_sensor", None) is not None:
+        from conveyor_visual_settle import capture_bin_depth
+        def _grab_d0():
+            early_d0_box[0] = capture_bin_depth(rig)
+            early_d0_box[1] = len(rig.trace)
+        _move_bezier(rig, ret_s, ctrl_ret, standby_pt, 0.04, accel_frac, capture_hook=_grab_d0, capture_frac=early_frac)
+    else:
+        _move_bezier(rig, ret_s, ctrl_ret, standby_pt, 0.04, accel_frac)
     _guard_arrival(
         rig,
         standby_pt,
@@ -348,7 +371,14 @@ def spline_toss(
     if visual_settle_cfg:
         from conveyor_visual_settle import visual_settle_hold
         rig.visual_settle_info = visual_settle_hold(
-            rig, kind, open_index + delay, visual_settle_cfg, target_settle_s, min_park_s=min_park_s
+            rig,
+            kind,
+            open_index + delay,
+            visual_settle_cfg,
+            target_settle_s,
+            min_park_s=min_park_s,
+            early_d0=early_d0_box[0],
+            early_d0_index=early_d0_box[1],
         )
     else:
         rig.visual_settle_info = None
