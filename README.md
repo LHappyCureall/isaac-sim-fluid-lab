@@ -238,3 +238,15 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱
 第六件大切角板以原速展示。它在方筐前沿外脱离夹爪，腾空 17 帧（84.23 mm）后落稳。同一固定种子 `87216402` 的整单耗时由 12 月 4 日 `brisk` 版的 `38.38` 仿真秒缩至 **25.88 仿真秒**（提速 48.3%），成片约 15 秒，全景以 2 倍速播放（该成片录制自 `spline_rocket_v8a`，`23.62 严格件/仿真分钟`）。此后默认策略已进一步升级为 `rb_hermite_vis_resid_v3b`（视觉闭环判稳 + 零均值残差抛投 + C1 连续进近），六张 44 件独立配对评测单达到 **261/264（98.86%）严格通过、26.32 严格件/仿真分钟**，零样本未见 8 形状迁移 **48/48（100%）**，全程 100% 单件抓起、0 接触。
 
 [下载 MP4（720p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_conveyor_shapes.mp4) · [查看八件的验收记录](results/conveyor_demo_20261208.json) · [26.3+ 件/仿真分钟与零样本迁移评测](training_lab/tabletop_sorting/CONVEYOR_SORTING.md#2026-12-08-视觉闭环判稳残差抛投与-c1-连续进近迭代) · [最新学习记录](docs/learning_log.md#2026-12-08-连续来料视觉闭环判稳与零均值残差抛投提速263-件仿真分钟)
+
+## H1 把碗放进碗槽
+
+| 放下之后 | 碗留在绿色碗槽 · 点击动画观看 MP4 |
+| :---: | :---: |
+| <img src="docs/images/h1_bowl_slot_view.jpg" width="310" alt="Unitree H1 松开右手，灰色碗停在托盘中间的绿色碗槽里"> | <a href="docs/demos/h1_bowl_slot.mp4"><img src="docs/demos/h1_bowl_slot_preview.gif" width="540" alt="H1 把碗从桌面抬起，移到绿色碗槽上方，松手后碗留在槽里"></a> |
+
+Unitree H1 的右臂按专家轨迹把碗从桌面抬起，移到绿色碗槽上方再松开。这一段是 1 个机器人、80 个控制步，大约 2.7 秒。碗最后停在 (0.516 m, 0.170 m, 0.932 m)，槽心是 (0.520 m, 0.180 m, 0.930 m)，水平偏差 1.1 cm。
+
+同一条专家轨迹加上 0.12 的网络修正，在 20 个环境里训到第 799 轮时，放进槽里的比例是 **98.96%**。环境加到六排共 120 个、再训 800 轮之后，这个比例是 **48.2%**。首页这段用的是放进槽里的专家轨迹。腿保持站立，手靠近碗之后碗随掌心移动。这段演示留在仿真里。
+
+[下载 MP4](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_slot.mp4) · [这次放置的记录](docs/learning_log.md#2026-12-09-h1-把碗放进绿色碗槽)

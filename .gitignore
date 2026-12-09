@@ -12,6 +12,7 @@ __pycache__/
 !docs/demos/franka_cup_orders.mp4
 !docs/demos/franka_tabletop_sorting.mp4
 !docs/demos/franka_conveyor_shapes.mp4
+!docs/demos/h1_bowl_slot.mp4
 *.mov
 *.log
 *_frames/
