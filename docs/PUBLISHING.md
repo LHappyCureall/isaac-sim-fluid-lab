@@ -122,7 +122,7 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 
 连续来料分拣展示收录 `docs/demos/franka_conveyor_shapes.mp4`、同目录的 `franka_conveyor_shapes_preview.gif` 和 `docs/images/franka_conveyor_shapes_view.jpg`，已于 2026-12-08 更新为最新默认策略 `spline_rocket_v8a` 同种子 `87216402` 实录并附 [验收记录](../results/conveyor_demo_20261208.json)（原 12 月 4 日记录保留）。原始相机帧、逐件日志和候选模型保存在本机。
 
-H1 碗槽首页展示收录 `docs/demos/h1_bowl_slot.mp4`、同目录的 `h1_bowl_slot_preview.gif` 和 `docs/images/h1_bowl_slot_view.jpg`。录像是专家轨迹，1 个机器人，碗停在绿色槽心附近 1.1 cm。策略权重、场景和逐帧姿态留在本机。
+H1 碗槽首页展示收录 `docs/demos/h1_bowl_slot.mp4`、同目录的 `h1_bowl_slot_preview.gif` 和 `docs/images/h1_bowl_slot_view.jpg`。录像是专家轨迹，1 个机器人。碗贴在手指下面晃动，松手后停在绿色槽心。策略权重、场景和逐帧姿态留在本机。
 
 传送带分拣的自写控制器、训练入口和 BAT 由 `tools/tabletop_sorting_bundle.py` 的 `CONVEYOR_FILES` 显式同步（含视觉闭环判稳 `conveyor_visual_settle.py`、零均值残差抛投 `conveyor_residual_toss.py` 与 `train_conveyor_route_b.py` 及审计汇总 [conveyor_route_b_20261208.json](../results/conveyor_route_b_20261208.json)）。12 月 3 日轮廓及落点实验只从已审计记录提取整单统计。包含相机观测的近邻模型、逐件标注和训练目录保存在本机。[实测和复现入口](../training_lab/tabletop_sorting/CONVEYOR_SORTING.md)
 
