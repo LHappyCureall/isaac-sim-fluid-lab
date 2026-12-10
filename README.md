@@ -243,10 +243,10 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱
 
 | 放下之后 | 碗留在绿色碗槽 · 点击动画观看 MP4 |
 | :---: | :---: |
-| <img src="docs/images/h1_bowl_slot_view.jpg" width="310" alt="灰色碗贴在 H1 右手手指下面"> | <a href="docs/demos/h1_bowl_slot.mp4"><img src="docs/demos/h1_bowl_slot_preview.gif" width="540" alt="碗在手指下面晃动，然后被放进绿色碗槽"></a> |
+| <img src="docs/images/h1_bowl_slot_view.jpg" width="310" alt="H1 松开右手后，灰色碗停在托盘中间的绿色碗槽里"> | <a href="docs/demos/h1_bowl_slot.mp4"><img src="docs/demos/h1_bowl_slot_preview.gif" width="540" alt="碗先悬在右手下面，然后落到绿色碗槽中"></a> |
 
-Unitree H1 的右臂按专家轨迹把碗从桌面抬起。碗贴在手指下面，握住时上下左右晃动，然后再放进绿色碗槽。这一段是 1 个机器人、140 个控制步，大约 4.7 秒。松手后碗停在槽心 (0.520 m, 0.180 m, 0.930 m)。
+Unitree H1 的右臂按专家轨迹把碗从桌面抬到手指下面，再放进绿色碗槽。这一段是 1 个机器人、140 个控制步，大约 4.7 秒。松手后碗停在槽心 (0.520 m, 0.180 m, 0.930 m)。
 
-同一条专家轨迹加上 0.12 的网络修正，在 20 个环境里训到第 799 轮时，放进槽里的比例是 **98.96%**。环境加到六排共 120 个、再训 800 轮之后，这个比例是 **48.2%**。首页这段用的是放进槽里的专家轨迹。腿保持站立，手靠近碗之后碗随掌心移动。这段演示留在仿真里。
+同一条专家轨迹加上 0.12 的网络修正，在 20 个环境里训到第 799 轮时，放进槽里的比例是 **98.96%**。从这份权重再训 2000 轮后是 **81.0%**。六排 120 个环境再训 800 轮后是 **48.2%**。首页这段用的是把碗放进槽里的专家轨迹。腿保持站立。这段演示留在仿真里。
 
 [下载 MP4](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_slot.mp4) · [这次放置的记录](docs/learning_log.md#2026-12-09-h1-把碗放进绿色碗槽)
