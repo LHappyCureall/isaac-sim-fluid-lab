@@ -125,11 +125,20 @@ def compute_residual_throw(view, kind, mode, lane_m, release_y_m, throw_height_m
     max_thick_lane = float(cfg.get("max_thick_box_lane_m", 0.038))
     if kind == "box" and mode == "thick_box" and abs(adj_lane) > max_thick_lane:
         adj_lane = float(np.sign(adj_lane) * max_thick_lane)
+    max_normal_box_lane = cfg.get("max_normal_box_lane_m")
+    if kind == "box" and mode != "thick_box" and max_normal_box_lane is not None and abs(adj_lane) > float(max_normal_box_lane):
+        adj_lane = float(np.sign(adj_lane) * float(max_normal_box_lane))
 
     # Preserve proven Row-2 reach boost while guaranteeing release_outside_front_rim=True.
+    applied_row2_boost = 0.0
     if throw_height_m >= 0.300:
-        boost = float(cfg.get("row2_round_boost_m" if kind == "round" else "row2_box_boost_m", 0.0))
-        adj_rel_y += boost
+        if kind == "round":
+            applied_row2_boost = float(cfg.get("row2_round_boost_m", 0.0))
+        elif mode == "thick_box" and "row2_thick_box_boost_m" in cfg:
+            applied_row2_boost = float(cfg["row2_thick_box_boost_m"])
+        else:
+            applied_row2_boost = float(cfg.get("row2_box_boost_m", 0.0))
+        adj_rel_y += applied_row2_boost
     front_rim_y = BINS[kind][1] - (0.095 if kind == "round" else 0.092)
     rim_margin = float(cfg.get(f"rim_margin_{kind}_m", 0.024)) + float(cfg.get("rim_thk_slope", 0.25)) * max(0.0, thk - 0.022)
     adj_rel_y = float(min(adj_rel_y, front_rim_y - rim_margin))
@@ -157,8 +166,8 @@ def compute_residual_throw(view, kind, mode, lane_m, release_y_m, throw_height_m
     dv_hi = float(cfg.get(f"dv_max_row{row_id}_{kind}_m_s", cfg.get(f"dv_max_row{row_id}_m_s", dv_clip)))
     dv = float(np.clip(dv, max(-dv_clip, dv_lo), min(dv_clip, dv_hi)))
     # Compensate slightly when rim safety guard pulls back a Row-2 thick box release point.
-    if row_id == 2 and kind == "box" and adj_rel_y < release_y_m + float(cfg.get("row2_box_boost_m", 0.0)) - 1e-4:
-        pulled_m = (release_y_m + float(cfg.get("row2_box_boost_m", 0.0))) - adj_rel_y
+    if row_id == 2 and kind == "box" and adj_rel_y < release_y_m + applied_row2_boost - 1e-4:
+        pulled_m = (release_y_m + applied_row2_boost) - adj_rel_y
         dv += min(0.022, 0.85 * pulled_m / max(0.14, t_f))
     v_cmd = float(v_base + dv)
 

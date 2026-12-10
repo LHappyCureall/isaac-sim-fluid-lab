@@ -38,51 +38,59 @@ EXTRA_SOURCES = (
 def build_profiles(active_data, resid_models):
     base_spline = dict(active_data["conveyor_spline"])
 
-    # Visual bin-depth settling v8:
-    # - Safe box tail (0.282s + 0.05s = 0.332s > 0.300s -> fixes test_b #44 tee_large premature box cutoff!)
-    # - Generous max_settle_round = 1.85s (0s cost on 99.5% of pieces -> fixes val #24 long-rolling ball_small!)
-    # - Exact 2-frame quiet round check with early D0 at 82% return -> ~0.86s average round settle.
-    vis_settle_v8a = {
-        "version": "visual_depth_settle_v8_safe",
-        "early_d0_return_frac": 0.82,
+    # Visual bin-depth settling v11:
+    # - Guard-phase early D0 (tick 5 of return arrival guard): 100% unoccluded full-bin baseline on BOTH box and round.
+    # - Box keeps strict zero-cutoff pixel criteria (max_changed_px=0, max_diff=0.55mm) -> zero sliding-box cutoffs.
+    # - Round uses Pareto-calibrated zero-fail rolling criteria (q99.8, max_diff=1.1mm, c20<=3, poll=4, consec=2).
+    vis_settle_v11_safe = {
+        "version": "visual_depth_settle_v11_hybrid_safe",
+        "early_d0_guard_tick": 5,
+        "early_min_coverage": 0.92,
+        "poll_min_coverage": 0.94,
         "early_span_counts_double": False,
-        "poll_ticks": 6,
+        "poll_ticks_box": 5,
+        "poll_ticks_round": 4,
         "px_thresh_box_m": 0.0020,
         "px_thresh_round_m": 0.0020,
         "max_changed_px_box": 0,
-        "max_changed_px_round": 0,
+        "max_changed_px_round": 3,
         "stat_quantile_box": 0.998,
-        "stat_quantile_round": 0.995,
+        "stat_quantile_round": 0.998,
         "max_diff_box_m": 0.00055,
-        "max_diff_round_m": 0.00060,
+        "max_diff_round_m": 0.00110,
         "consec_quiet_box": 1,
         "consec_quiet_round": 2,
-        "min_settle_box_s": 0.66,
-        "min_settle_round_s": 0.65,
+        "min_settle_box_s": 0.61,
+        "min_settle_round_s": 0.60,
         "max_settle_box_s": 1.60,
         "max_settle_round_s": 1.85,
-        "tail_quiet_box_s": 0.282,
-        "tail_quiet_round_s": 0.222,
-        "tail_motion_box_s": 0.305,
-        "tail_motion_round_s": 0.236,
+        "quiet_window_box_s": 0.326,
+        "motion_window_box_s": 0.344,
+        "quiet_window_round_s": 0.316,
+        "motion_window_round_s": 0.330,
     }
 
-    vis_settle_v8b = dict(
-        vis_settle_v8a,
-        version="visual_depth_settle_v8_crisp",
-        tail_quiet_box_s=0.274,
-        tail_quiet_round_s=0.214,
-        tail_motion_box_s=0.300,
-        tail_motion_round_s=0.230,
+    vis_settle_v11_fast = dict(
+        vis_settle_v11_safe,
+        version="visual_depth_settle_v11_hybrid_fast",
+        max_changed_px_round=4,
+        max_diff_round_m=0.00120,
+        quiet_window_box_s=0.324,
+        motion_window_box_s=0.342,
+        quiet_window_round_s=0.312,
+        motion_window_round_s=0.326,
     )
 
-    # Guarded zero-mean residual tossing (proven 0 contacts & 100% single lifts on 528/528 v7 picks!).
-    resid_cfg_v8 = {
-        "version": "residual_toss_v8_guarded",
+    # Residual tossing v11:
+    # - Normal-box outer lanes tightened (±52mm -> ±42mm) to eliminate corner stack overflows.
+    # - Row-2 thick-box boost pulled back (9mm -> 0mm) so every thick box releases strictly outside front rim.
+    # - Box calibrated for hermite_launch (v_base=0.654); round calibrated for hermite_through (v_base=0.650).
+    resid_v11a = {
+        "version": "residual_toss_v11a_hybrid",
         "models": resid_models,
         "residual_gain_box": 0.45,
         "residual_gain_round": 0.25,
-        "v_base_box_m_s": 0.642,
+        "v_base_box_m_s": 0.654,
         "v_base_round_m_s": 0.650,
         "max_dv_box_m_s": 0.036,
         "max_dv_round_m_s": 0.024,
@@ -93,72 +101,111 @@ def build_profiles(active_data, resid_models):
         "dv_min_row2_m_s": -0.034,
         "dv_max_row2_m_s": 0.016,
         "max_thick_box_lane_m": 0.033,
+        "max_normal_box_lane_m": 0.042,
         "row2_box_boost_m": 0.009,
+        "row2_thick_box_boost_m": 0.000,
         "row2_round_boost_m": 0.005,
-        "rim_margin_box_m": 0.031,
+        "rim_margin_box_m": 0.032,
         "rim_margin_round_m": 0.021,
         "rim_thk_slope": 0.25,
     }
+    resid_v11b = dict(resid_v11a, version="residual_toss_v11b_hybrid", v_base_round_m_s=0.652)
+    resid_v11c = dict(resid_v11a, version="residual_toss_v11c_hybrid", v_base_round_m_s=0.654)
 
-    # Proven v7c zero-contact 100%-single-lift motion (220/220 lifts, 0/220 contacts, 28.79/min peak!).
-    spline_v8_base = dict(
+    # Hybrid per-kind prethrow:
+    # - Box: C1 hermite_launch (eliminates dead stop at pre_pt, proven mean_y_err=-2.9mm, 0 stack fails at ±42mm).
+    # - Round: C1 hermite_through (rock-solid 0.64 m/s release velocity, 132/132 = 100% accuracy, zero PD whip!).
+    spline_v11a = dict(
         base_spline,
-        version="route_b_safe_v8a",
+        version="route_b_v11a_hybrid_safe",
         approach_mode="hermite_descend",
         prethrow_mode="hermite_through",
-        approach_base_s=0.174,
-        approach_yaw_slope_s_per_rad=0.066,
-        descend_base_s=0.200,
-        descend_z_slope_s_per_m=0.40,
+        prethrow_mode_box="hermite_launch",
+        prethrow_mode_round="hermite_through",
+        approach_clearance_m=0.036,
+        min_approach_z_m=0.174,
+        approach_base_s=0.166,
+        approach_yaw_slope_s_per_rad=0.062,
+        descend_base_s=0.190,
+        descend_z_slope_s_per_m=0.38,
         descend_handoff_vz_scale=0.72,
-        close_s=0.172,
+        close_s=0.166,
         thin_round_close_s=0.258,
         clear_lift_z_m=0.272,
-        clear_lift_s=0.102,
+        clear_lift_s=0.096,
         clear_vz_scale=0.88,
-        throw_runup_m=0.086,
-        max_y_start_m=-0.052,
-        throw_ramp_ticks=8,
-        prethrow_base_s=0.232,
-        prethrow_slope_s_per_m=0.40,
-        prethrow_min_s=0.222,
-        post_open_ticks_round=15,
+        launch_vy_scale_box=0.78,
+        throw_runup_box_m=0.052,
+        throw_runup_round_m=0.082,
+        max_y_start_box_m=-0.024,
+        max_y_start_round_m=-0.048,
+        throw_ramp_ticks_box=5,
+        throw_ramp_ticks_round=8,
+        prethrow_base_s=0.224,
+        prethrow_slope_s_per_m=0.37,
+        prethrow_min_s=0.218,
+        post_open_ticks_round=16,
         post_open_ticks_box=17,
-        return_base_s=0.172,
-        return_slope_s_per_m=0.29,
-        return_min_s=0.162,
-        min_park_s=0.105,
+        return_base_s=0.160,
+        return_slope_s_per_m=0.27,
+        return_min_s=0.150,
+        min_park_s=0.086,
     )
 
-    spline_v8_turbo = dict(
-        spline_v8_base,
-        version="route_b_turbo_v8c",
-        approach_base_s=0.168,
-        approach_yaw_slope_s_per_rad=0.064,
-        descend_base_s=0.194,
-        descend_z_slope_s_per_m=0.39,
-        close_s=0.166,
-        clear_lift_s=0.098,
-        return_base_s=0.166,
-        return_slope_s_per_m=0.28,
-        return_min_s=0.156,
+    spline_v11b = dict(
+        spline_v11a,
+        version="route_b_v11b_hybrid_fast",
+        approach_clearance_m=0.034,
+        min_approach_z_m=0.172,
+        approach_base_s=0.162,
+        approach_yaw_slope_s_per_rad=0.060,
+        descend_base_s=0.186,
+        clear_lift_s=0.094,
+        throw_runup_box_m=0.050,
+        throw_runup_round_m=0.078,
+        max_y_start_box_m=-0.022,
+        max_y_start_round_m=-0.045,
+        prethrow_base_s=0.218,
+        prethrow_slope_s_per_m=0.35,
+        prethrow_min_s=0.212,
+        return_base_s=0.156,
+        return_min_s=0.146,
+        min_park_s=0.084,
+    )
+
+    spline_v11c = dict(
+        spline_v11b,
+        version="route_b_v11c_hybrid_turbo",
+        approach_base_s=0.158,
+        descend_base_s=0.182,
+        clear_lift_s=0.092,
+        throw_runup_box_m=0.048,
+        throw_runup_round_m=0.074,
+        max_y_start_box_m=-0.020,
+        max_y_start_round_m=-0.042,
+        throw_ramp_ticks_round=7,
+        prethrow_base_s=0.212,
+        prethrow_min_s=0.208,
+        return_base_s=0.152,
+        return_min_s=0.142,
+        min_park_s=0.082,
     )
 
     return {
-        "rb_safe_v8a": {
-            "conveyor_spline": spline_v8_base,
-            "conveyor_visual_settle": vis_settle_v8a,
-            "conveyor_residual_toss": resid_cfg_v8,
+        "rb_v11a_hybrid_safe": {
+            "conveyor_spline": spline_v11a,
+            "conveyor_visual_settle": vis_settle_v11_safe,
+            "conveyor_residual_toss": resid_v11a,
         },
-        "rb_crisp_v8b": {
-            "conveyor_spline": dict(spline_v8_base, version="route_b_crisp_v8b"),
-            "conveyor_visual_settle": vis_settle_v8b,
-            "conveyor_residual_toss": resid_cfg_v8,
+        "rb_v11b_hybrid_fast": {
+            "conveyor_spline": spline_v11b,
+            "conveyor_visual_settle": vis_settle_v11_fast,
+            "conveyor_residual_toss": resid_v11b,
         },
-        "rb_turbo_v8c": {
-            "conveyor_spline": spline_v8_turbo,
-            "conveyor_visual_settle": vis_settle_v8b,
-            "conveyor_residual_toss": resid_cfg_v8,
+        "rb_v11c_hybrid_turbo": {
+            "conveyor_spline": spline_v11c,
+            "conveyor_visual_settle": vis_settle_v11_fast,
+            "conveyor_residual_toss": resid_v11c,
         },
     }
 

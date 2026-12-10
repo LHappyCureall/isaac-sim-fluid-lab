@@ -11,6 +11,7 @@ import conveyor_spline_results
 import conveyor_spline_v8_results
 import conveyor_route_b_results
 import conveyor_route_b_v8_results
+import conveyor_cnn_residual_results
 
 LAB = "training_lab/tabletop_sorting/"
 FILES = ("README.md", "sort_vision.py", "sort_scene.py", "run_sorting.py", "review_sorting.py",
@@ -48,6 +49,7 @@ CONVEYOR_FILES = (
     "train_conveyor_fast_soft.bat", "conveyor_spline_motion.py", "train_conveyor_spline.py",
     "review_conveyor_spline.py", "train_conveyor_spline.bat", "conveyor_visual_settle.py",
     "conveyor_residual_toss.py", "train_conveyor_route_b.py",
+    "conveyor_cnn_residual.py", "train_conveyor_cnn_residual.py",
 )
 ROUNDS = (
     ("fixed_16_36", "clutter_increment_20261202_170541_470507", "b7f4d934989414ffdaec388c091a6b2899fb3c2ba6a2964adaca5800151b13b8"),
@@ -123,6 +125,7 @@ def prepare(workspace):
     files.append(conveyor_spline_v8_results.prepare(workspace))
     files.append(conveyor_route_b_results.prepare(workspace))
     files.append(conveyor_route_b_v8_results.prepare(workspace))
+    files.append(conveyor_cnn_residual_results.prepare(workspace))
     return files
 
 
@@ -136,6 +139,7 @@ def check(repo):
     conveyor_spline_v8_results.check(repo)
     conveyor_route_b_results.check(repo)
     conveyor_route_b_v8_results.check(repo)
+    conveyor_cnn_residual_results.check(repo)
     for relative, source_hash in BRISK_FILES:
         p = repo / BRISK_ARCHIVE / relative.rsplit("/", 1)[-1]
         expected = "22a366e13ce9dc3e4670901cbe89c8742a3ac35e4aaf63845f2631d0252fac24" if p.name == "trial.py" else source_hash

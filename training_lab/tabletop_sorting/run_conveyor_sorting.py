@@ -23,6 +23,7 @@ def at_station(rig, profile, timings):
     from conveyor_sorting_scene import END_X, Y
     start = time.perf_counter()
     rgb,depth=rig.image()
+    rig._last_station_depth = depth
     acquired = time.perf_counter()
     # Include the largest silhouette plus margin around the centroid gate.
     roi = (END_X-.032, END_X+.09, Y-.10, Y+.10) if profile else None
@@ -168,7 +169,20 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
     residual_info = None
     throw_speed_override = None
     skip_row2_boost = False
-    if model.get("conveyor_residual_toss"):
+    if model.get("conveyor_cnn_residual"):
+        from conveyor_cnn_residual import compute_cnn_residual_throw
+        st_depth = getattr(rig, "_last_station_depth", None)
+        if st_depth is None:
+            _, st_depth = rig.image()
+        raw_bin, _ = rig.landing_sensor.get_data("distance_to_image_plane")
+        if raw_bin is None:
+            raise RuntimeError("Destination camera has no depth frame for CNN residual policy")
+        bin_depth = np.asarray(raw_bin.numpy(), dtype=np.float32).squeeze()
+        lane, release_y, throw_speed_override, residual_info = compute_cnn_residual_throw(
+            st_depth, bin_depth, view, kind, mode, lane, release_y, throw_height, selection, model["conveyor_cnn_residual"]
+        )
+        skip_row2_boost = True
+    elif model.get("conveyor_residual_toss"):
         from conveyor_residual_toss import compute_residual_throw
         lane, release_y, throw_speed_override, residual_info = compute_residual_throw(
             view, kind, mode, lane, release_y, throw_height, selection, model["conveyor_residual_toss"]
@@ -183,13 +197,15 @@ def classify_and_pick(rig, view, model, lanes, name, matrix):
             close_s = float(scfg["thin_round_close_s"])
         elif mode != "thin_round" and "close_s" in scfg:
             close_s = float(scfg["close_s"])
+        aim_y = float(selection.get("expected_y_m", BINS[kind][1])) if selection else BINS[kind][1]
         tr,start,opened,applied=spline_toss(rig,None,view["xy"],kind,release_y,lane,0,None,
                                             pick_z=z,pick_yaw=yaw,close_s=close_s,
                                             throw_height_m=throw_height,view_top_m=view["z"],
                                             spline_cfg=scfg,
                                             throw_speed_override=throw_speed_override,
                                             visual_settle_cfg=model.get("conveyor_visual_settle"),
-                                            skip_row2_boost=skip_row2_boost)
+                                            skip_row2_boost=skip_row2_boost,
+                                            aim_xy=(BINS[kind][0]+lane, aim_y))
     else:
         tr,start,opened,applied=rig.toss(None,view["xy"],kind,release_y,lane,0,None,
                                         pick_z=z,pick_yaw=yaw,
