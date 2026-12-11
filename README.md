@@ -239,14 +239,23 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱
 
 [下载 MP4（720p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/franka_conveyor_shapes.mp4) · [查看八件的验收记录](results/conveyor_demo_20261209.json) · [28.6+ 件/仿真分钟与零样本迁移评测](training_lab/tabletop_sorting/CONVEYOR_SORTING.md#2026-12-09-高抬升回程提前视觉判稳与高速零滞后迭代) · [最新学习记录](docs/learning_log.md#2026-12-09-连续来料高抬升回程提前视觉判稳与高速零滞后升级286-件仿真分钟复核-132132)
 
-## H1 把碗放进碗槽
+<a id="h1-把碗放进碗槽"></a>
 
-| 放下之后 | 碗留在绿色碗槽 · 点击动画观看 MP4 |
+## H1 厨房抓碗
+
+H1 在 24 个并行工位练习用右手夹起空心碗。实验分别检查手指是否穿过台板、碗能否在双侧接触下抬起，以及松手后能否在绿色槽内停稳。当前仍在训练从夹持到提碗的动作。[接触抓取实测](docs/learning_log.md#h1-contact-dec11)
+
+<details>
+<summary>查看早期单机专家轨迹（4.7 秒）</summary>
+
+| 专家轨迹的末帧 | 单机专家回放 · 点击动画观看 MP4 |
 | :---: | :---: |
 | <img src="docs/images/h1_bowl_slot_view.jpg" width="310" alt="H1 松开右手后，灰色碗停在托盘中间的绿色碗槽里"> | <a href="docs/demos/h1_bowl_slot.mp4"><img src="docs/demos/h1_bowl_slot_preview.gif" width="540" alt="碗先悬在右手下面，然后落到绿色碗槽中"></a> |
 
-Unitree H1 的右臂按专家轨迹把碗从桌面抬到手指下面，再放进绿色碗槽。这一段是 1 个机器人、140 个控制步，大约 4.7 秒。松手后碗停在槽心 (0.520 m, 0.180 m, 0.930 m)。
+这段 4.7 秒的录像用 1 个 Unitree H1 展示取碗和放碗的动作顺序。旧控制器在物理步内直接设置手臂、手指和碗的位置。录像中的碗到达绿色槽心，不能据此判断手指能靠接触把碗抓起和放稳。
 
-同一条专家轨迹加上 0.12 的网络修正，在 20 个环境里训到第 799 轮时，放进槽里的比例是 **98.96%**。从这份权重再训 2000 轮后是 **81.0%**。六排 120 个环境再训 800 轮后是 **48.2%**。首页这段用的是把碗放进槽里的专家轨迹。腿保持站立。这段演示留在仿真里。
+旧任务用专家轨迹加 0.12 的网络修正，按碗是否到达槽附近评分。20 个环境训练至第 799 轮的记录为 98.96%，继续 2,000 轮为 81.0%。另一轮用六排 120 个环境继续 800 轮为 48.2%。
 
-[下载 MP4](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_slot.mp4) · [这次放置的记录](docs/learning_log.md#2026-12-09-h1-把碗放进绿色碗槽)
+[下载专家回放 MP4](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_slot.mp4) · [旧训练记录](docs/learning_log.md#2026-12-09-h1-把碗放进绿色碗槽)
+
+</details>
