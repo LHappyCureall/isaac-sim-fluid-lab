@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "kind": "h1_kitchen_multi_row_pure_contact_ppo_audit",
+  "date": "2026-12-11",
+  "robot": "Unitree H1 (H1_Hands, 5-finger right Inspire hand)",
+  "simulator": "Isaac Lab 3.0 + Newton/MuJoCo-Warp (use_mujoco_contacts=true, elliptic cone, impratio=20.0, 240 Hz physics, 30 Hz control)",
+  "physics_honesty": {
+    "kinematic_pose_overwrites": false,
+    "bowl_teleportation": false,
+    "pd_actuator_drive_only": true,
+    "bowl_asset": "bowl_v4.usda (hollow 64-hull ceramic bowl, 66.4 mm grip belly, 50.0 mm height, 3.0 mm rim lip, 65 g, mu_s=1.50, mu_d=1.35)"
+  },
+  "training": {
+    "algorithm": "RSL-RL PPO residual neural policy ([256, 256, 128] ELU actor-critic + empirical obs normalization)",
+    "observation_dim": 56,
+    "action_dim": 6,
+    "action_smoothing_ema_alpha": 0.22,
+    "parallel_layout": "6 rows x 16 stations = 96 parallel H1 robots",
+    "episode_length_steps": 240,
+    "episode_duration_s": 8.0,
+    "total_iterations": 400,
+    "total_env_steps": 9216000,
+    "train_seed": 42,
+    "bowl_xy_jitter_m": 0.012,
+    "best_train_eval": {
+      "iteration": 320,
+      "acquired": 96,
+      "lifted_80mm": 96,
+      "carried_to_slot": 96,
+      "strict_upright_seated": 72,
+      "num_envs": 96,
+      "strict_success_rate": 0.75,
+      "mean_return": 95.33,
+      "tilt_seated_mean_deg": 0.38,
+      "min_hand_counter_clearance_mm": 43.76,
+      "pelvis_counter_clearance_mm": 310.0
+    },
+    "milestones": [
+      {"iter": 0, "role": "zero_action_baseline", "strict_upright_seated": 11, "num_envs": 96, "carried_to_slot": 77, "lifted_80mm": 96, "mean_return": 50.61},
+      {"iter": 100, "role": "ppo_phase1", "strict_upright_seated": 24, "num_envs": 96, "carried_to_slot": 94, "lifted_80mm": 96, "mean_return": 73.01},
+      {"iter": 150, "role": "ppo_phase2", "strict_upright_seated": 54, "num_envs": 96, "carried_to_slot": 96, "lifted_80mm": 96, "mean_return": 86.97},
+      {"iter": 250, "role": "ppo_phase2_best", "strict_upright_seated": 64, "num_envs": 96, "carried_to_slot": 96, "lifted_80mm": 96, "mean_return": 92.64},
+      {"iter": 320, "role": "ppo_phase3_best", "strict_upright_seated": 72, "num_envs": 96, "carried_to_slot": 96, "lifted_80mm": 96, "mean_return": 95.33}
+    ]
+  },
+  "frozen_unseen_seed_evaluation": {
+    "seeds": [101, 202, 303],
+    "envs_per_seed": 96,
+    "rows_per_seed": 6,
+    "total_paired_trials_per_role": 288,
+    "bowl_xy_jitter_m": 0.012,
+    "strict_success_criteria": "max_lift > 80 mm, ever_carried over slot, final xy_err < 45 mm, 0.925 m < z < 0.950 m, upright tilt < 15 deg, speed < 0.10 m/s, hand clear (> 95 mm or knuckle z > 1.03 m), fell == 0",
+    "zero_action_baseline": {
+      "per_seed": [
+        {"seed": 101, "acquired": 95, "lifted_80mm": 95, "carried_to_slot": 73, "strict_upright_seated": 8, "fell_count": 0, "mean_return": 45.54, "xy_err_all_mean_mm": 109.1, "min_hand_counter_clearance_mm": 40.4},
+        {"seed": 202, "acquired": 96, "lifted_80mm": 96, "carried_to_slot": 71, "strict_upright_seated": 12, "fell_count": 0, "mean_return": 50.14, "xy_err_all_mean_mm": 108.9, "min_hand_counter_clearance_mm": 40.5},
+        {"seed": 303, "acquired": 96, "lifted_80mm": 96, "carried_to_slot": 72, "strict_upright_seated": 11, "fell_count": 0, "mean_return": 50.39, "xy_err_all_mean_mm": 93.8, "min_hand_counter_clearance_mm": 40.5}
+      ],
+      "total": {
+        "trials": 288,
+        "acquired": 287,
+        "acquired_rate": 0.9965,
+        "lifted_80mm": 287,
+        "lifted_rate": 0.9965,
+        "carried_to_slot": 216,
+        "carried_rate": 0.75,
+        "strict_upright_seated": 31,
+        "strict_success_rate": 0.1076,
+        "fell_count": 0,
+        "mean_return": 48.69,
+        "xy_err_all_mean_mm": 103.9,
+        "tilt_seated_mean_deg": 0.94,
+        "min_hand_counter_clearance_mm": 40.4,
+        "pelvis_counter_clearance_mm": 310.0
+      }
+    },
+    "multi_row_ppo": {
+      "per_seed": [
+        {"seed": 101, "acquired": 96, "lifted_80mm": 96, "carried_to_slot": 94, "strict_upright_seated": 65, "fell_count": 0, "mean_return": 91.33, "xy_err_all_mean_mm": 51.0, "xy_err_seated_mean_mm": 39.1, "tilt_seated_mean_deg": 0.45, "min_hand_counter_clearance_mm": 43.6},
+        {"seed": 202, "acquired": 96, "lifted_80mm": 96, "carried_to_slot": 95, "strict_upright_seated": 61, "fell_count": 0, "mean_return": 89.75, "xy_err_all_mean_mm": 53.5, "xy_err_seated_mean_mm": 38.8, "tilt_seated_mean_deg": 0.25, "min_hand_counter_clearance_mm": 43.5},
+        {"seed": 303, "acquired": 96, "lifted_80mm": 96, "carried_to_slot": 95, "strict_upright_seated": 70, "fell_count": 0, "mean_return": 95.21, "xy_err_all_mean_mm": 48.9, "xy_err_seated_mean_mm": 38.6, "tilt_seated_mean_deg": 0.39, "min_hand_counter_clearance_mm": 43.7}
+      ],
+      "total": {
+        "trials": 288,
+        "acquired": 288,
+        "acquired_rate": 1.0,
+        "lifted_80mm": 288,
+        "lifted_rate": 1.0,
+        "carried_to_slot": 284,
+        "carried_rate": 0.9861,
+        "strict_upright_seated": 196,
+        "strict_success_rate": 0.6806,
+        "fell_count": 0,
+        "mean_return": 92.1,
+        "xy_err_all_mean_mm": 51.1,
+        "xy_err_seated_mean_mm": 38.8,
+        "tilt_seated_mean_deg": 0.36,
+        "min_hand_counter_clearance_mm": 43.5,
+        "pelvis_counter_clearance_mm": 310.0
+      }
+    }
+  },
+  "hand_mesh_penetration_audit_59753_vertices": {
+    "seed": 101,
+    "environments_audited": 24,
+    "frames_per_env": 240,
+    "hand_collision_meshes": 13,
+    "hand_vertices": 59753,
+    "initial_frame_peak_mm": 0.0,
+    "clean_zero_mm_envs": 23,
+    "fixture_peak_mm": {
+      "Counter": 0.0,
+      "Tray": 0.0,
+      "SlotPad": 0.0,
+      "DividerNear": 0.0,
+      "DividerFar": 0.1695
+    },
+    "legacy_comparison_peak_mm": {
+      "Counter": 20.0,
+      "Tray": 10.0,
+      "SlotPad": 4.0,
+      "DividerFar": 6.0,
+      "note": "Legacy controller also placed counter front edge through H1 pelvis/thighs and teleported joint/bowl poses."
+    },
+    "prior_dec11_cem_contact_comparison": {
+      "strict_upright_seated": "0/24",
+      "max_lifted_mm": 5.32,
+      "hand_counter_peak_mm": 1.18
+    }
+  },
+  "demo_media": {
+    "mp4": "docs/demos/h1_bowl_slot.mp4",
+    "preview_gif": "docs/demos/h1_bowl_slot_preview.gif",
+    "still_image": "docs/images/h1_bowl_slot_view.jpg",
+    "composition": "Part 1 (0-8 s): 4 rows x 6 (24 parallel H1s) executing frozen multi-row PPO policy (seed 303, xy_jitter=12 mm, 24/24 lifted, 22/24 carried, 16/24 strict upright seated, 0 fell, +44.0 mm hand clearance). Part 2 (8-16 s): single-station studio close-up (seed 303, 1/1 strict upright seated, 0.10 deg tilt, +44.5 mm hand clearance, +310.0 mm pelvis clearance)."
+  }
+}
