@@ -243,10 +243,24 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱
 
 ## H1 多排并行纯物理接触抓碗（PPO 神经残差策略）
 
-六排十台的新实验逐个测量碗受到的手部接触力，并逐帧检查碗壁和手指是否重叠。复查早期策略时，有些碗虽然升高并落到槽里，碗壁却进入了掌面。早期影片已从首页展示中撤下。[60 台抓碗复核](docs/learning_log.md#h1-grasp60)
+六排十台的新实验逐个测量碗受到的手部接触力，并逐帧检查碗壁和手指是否重叠。复查早期策略时，有些碗虽然升高并落到槽里，碗壁却进入了掌面。早期抓碗影片已从首页展示中撤下。[60 台抓碗复核](docs/learning_log.md#h1-grasp60)
+
+<a id="h1-双手托箱"></a>
+
+### 新例子：双手托箱
+
+| 托起纸箱 | 多台并行 · 点击动画观看 MP4 |
+| :---: | :---: |
+| <img src="docs/images/h1_box_carry_view.jpg" width="310" alt="多台 Unitree H1 双手从下方托住纸箱"> | <a href="docs/demos/h1_box_carry.mp4"><img src="docs/demos/h1_box_carry_preview.gif" width="540" alt="六台 H1 双手托起纸箱，箱子离开窄支撑"></a> |
+
+Unitree H1 用双手从下方托住自由刚体纸箱。箱子先压在中间一条窄支撑上，双手从两侧悬空处伸入箱底，再竖直上托；托住后中间支撑降下，箱子只压在手上。箱子约 0.03 kg，接触摩擦提高，食指和中指弯起挡在箱沿。腿保持站立。
+
+60 台并行录制时，**59/60（98.3%）** 在片段内完成托住（双手在箱底下方，箱子抬离支撑并保持）。训练中 `Episode_Termination/lifted` 多次达到 **99%–100%**。本段首页影片是 6 台同场回放，约 3.7 秒。箱子位姿不写死，靠接触承重。[验收摘要](results/h1_box_carry_20261211.json) · [学习记录](docs/learning_log.md#h1-box-carry-dec11)
+
+[下载 MP4（1080p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_box_carry.mp4)
 
 <details>
-<summary>查看此前 96 台训练的结果及验收口径</summary>
+<summary>查看此前 96 台抓碗训练的结果及验收口径</summary>
 
 针对旧版单机演示存在的**台板穿骨盆/大腿、手部穿台板 `20 mm`、物理步内直接覆写关节/碗姿态**以及前期 24 机 CEM 接触搜索 `0/24` 提碗入槽问题，重构为 **Isaac Lab 3.0 + MuJoCo-Warp 真实接触物理（240 Hz 物理 / 30 Hz 控制，椭圆摩擦锥 `impratio=20`，0 运动学瞬移，纯 PD 关节驱动）**，并在 **6 排 × 16 台 = 96 台 Unitree H1 并行矩阵**上完成 400 轮（922 万物理步）RSL-RL PPO 神经残差训练（56 维观测 → `[256, 256, 128]` ELU 网络 → 6 维平滑动作残差，配合垂直悬停下压包夹与重力水平躯干偏航搬运）。
 

@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-11",
+  "robot": "Unitree H1 (H1_Hands)",
+  "task": "two-hand underside box carry",
+  "simulation": {
+    "backend": "Isaac Lab 3 + Newton",
+    "box_free_rigid_body": true,
+    "box_pose_written": false,
+    "box_size_m": [0.18, 0.24, 0.14],
+    "box_mass_kg": 0.03,
+    "static_friction": 2.0,
+    "dynamic_friction": 1.6,
+    "support": "narrow kinematic spine, dropped after a short seated hold",
+    "contact": "both thumbs under the overhang; index and middle fingers curl as a lip"
+  },
+  "success_definition": {
+    "metric": "Episode_Termination/lifted",
+    "rule": "both thumbs under the carton, box center > REST_Z + 0.06 m, horizontal slip < 0.05 m, held for 16 control steps"
+  },
+  "training": {
+    "num_envs": 60,
+    "peak_lifted_rate": 1.0,
+    "notes": "Multiple iterations reached 0.99–1.00 lifted with box_fell near 0 after the delayed spine-drop method."
+  },
+  "rollout_recording": {
+    "num_envs": 60,
+    "frames": 140,
+    "fps": 30,
+    "seed": 20,
+    "lifted_any": 0.983,
+    "lifted_count": "59/60"
+  },
+  "homepage_clip": {
+    "file": "docs/demos/h1_box_carry.mp4",
+    "preview": "docs/demos/h1_box_carry_preview.gif",
+    "still": "docs/images/h1_box_carry_view.jpg",
+    "num_envs_shown": 6,
+    "duration_s": 3.67,
+    "resolution": "1920x1080"
+  },
+  "not_published": [
+    "policy checkpoints",
+    "training source under projects/h1_kitchen",
+    "npz rollouts",
+    "USDC playback scenes",
+    "paper PDFs"
+  ]
+}

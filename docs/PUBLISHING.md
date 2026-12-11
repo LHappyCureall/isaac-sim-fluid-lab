@@ -124,6 +124,8 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 
 H1 碗槽首页展示收录 `docs/demos/h1_bowl_slot.mp4`、同目录的 `h1_bowl_slot_preview.gif` 和 `docs/images/h1_bowl_slot_view.jpg`。录像是专家轨迹，1 个机器人。碗先悬在右手下面，松手后停在绿色槽心。策略权重、场景和逐帧姿态留在本机。
 
+H1 双手托箱新例子收录 `docs/demos/h1_box_carry.mp4`、同目录的 `h1_box_carry_preview.gif`、`docs/images/h1_box_carry_view.jpg` 和 [验收摘要](../results/h1_box_carry_20261211.json)。录像是双手托底接触抬箱，6 台同场；60 台录制通过 59/60。训练权重、厨房源码、NPZ、USDC 与论文 PDF 留在本机。
+
 传送带分拣的自写控制器、训练入口和 BAT 由 `tools/tabletop_sorting_bundle.py` 的 `CONVEYOR_FILES` 显式同步（含视觉闭环判稳 `conveyor_visual_settle.py`、零均值残差抛投 `conveyor_residual_toss.py` 与 `train_conveyor_route_b.py` 及审计汇总 [conveyor_route_b_20261208.json](../results/conveyor_route_b_20261208.json) 与 [conveyor_route_b_v8_20261209.json](../results/conveyor_route_b_v8_20261209.json)）。12 月 3 日轮廓及落点实验只从已审计记录提取整单统计。包含相机观测的近邻模型、逐件标注和训练目录保存在本机。[实测和复现入口](../training_lab/tabletop_sorting/CONVEYOR_SORTING.md)
 
 12 月 4 日的短回程、落点选择和提前观察对照按同一范围归档。`tools/conveyor_dec04_results.py` 读取指定轮次的已审计记录，输出[分组指标](../results/conveyor_landing_recovery_20261204.json)。独立测试与开发故障复查分别计数。研究入口依赖本机历史检查点和训练观测，公开操作说明列有从空白环境启动的基础训练入口。
