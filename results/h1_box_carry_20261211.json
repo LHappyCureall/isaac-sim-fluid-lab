@@ -19,8 +19,10 @@
   },
   "training": {
     "num_envs": 60,
+    "best_checkpoint": "model_300.pt",
+    "best_local_mean_lifted_rate": 0.987,
     "peak_lifted_rate": 1.0,
-    "notes": "Multiple iterations reached 0.99–1.00 lifted with box_fell near 0 after the delayed spine-drop method."
+    "notes": "model_300 is the peak TensorBoard checkpoint (~98.7% local mean). Later iterations drifted lower. Multiple iterations reached 0.99–1.00 lifted with box_fell near 0 after the delayed spine-drop method."
   },
   "rollout_recording": {
     "num_envs": 60,
@@ -34,9 +36,15 @@
     "file": "docs/demos/h1_box_carry.mp4",
     "preview": "docs/demos/h1_box_carry_preview.gif",
     "still": "docs/images/h1_box_carry_view.jpg",
+    "checkpoint": "model_300.pt",
     "num_envs_shown": 6,
-    "duration_s": 3.67,
-    "resolution": "1920x1080"
+    "frames": 120,
+    "fps": 30,
+    "seed": 22,
+    "duration_s": 4.0,
+    "resolution": "1920x1080",
+    "final_hold_rate": 1.0,
+    "terminations_disabled_for_recording": true
   },
   "not_published": [
     "policy checkpoints",

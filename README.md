@@ -255,7 +255,7 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱
 
 Unitree H1 用双手从下方托住自由刚体纸箱。箱子先压在中间一条窄支撑上，双手从两侧悬空处伸入箱底，再竖直上托；托住后中间支撑降下，箱子只压在手上。箱子约 0.03 kg，接触摩擦提高，食指和中指弯起挡在箱沿。腿保持站立。
 
-60 台并行录制时，**59/60（98.3%）** 在片段内完成托住（双手在箱底下方，箱子抬离支撑并保持）。训练中 `Episode_Termination/lifted` 多次达到 **99%–100%**。本段首页影片是 6 台同场回放，约 3.7 秒。箱子位姿不写死，靠接触承重。[验收摘要](results/h1_box_carry_20261211.json) · [学习记录](docs/learning_log.md#h1-box-carry-dec11)
+60 台并行录制时，**59/60（98.3%）** 在片段内完成托住（双手在箱底下方，箱子抬离支撑并保持）。训练中 `Episode_Termination/lifted` 多次达到 **99%–100%**，最优检查点为 `model_300`（本地均值约 **98.7%**）。本段首页影片用该检查点做 6 台同场回放，约 4 秒，片段末尾 6/6 托住。箱子位姿不写死，靠接触承重。[验收摘要](results/h1_box_carry_20261211.json) · [学习记录](docs/learning_log.md#h1-box-carry-dec11)
 
 [下载 MP4（1080p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_box_carry.mp4)
 
