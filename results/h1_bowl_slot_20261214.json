@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-14",
+  "task": "Unitree H1 pure-physics overhand in-hand bowl grasp and slot placement (MuJoCo-Warp 240 Hz / 30 Hz PD control)",
+  "champion_method": "Overhand In-Hand PPO + Dynamic Early Release + Nullspace Leveling + XY-Bullseye Reward + 30-step Self-Imitation Learning (Oh et al., ICML 2018)",
+  "frozen_60_unseen_bowls": {
+    "seed": 20261214,
+    "xy_jitter_mm": 12.0,
+    "audited_hand_vertices": 59753,
+    "round1_baseline": {
+      "strict_upright_seated": 11,
+      "num_stations": 60,
+      "strict_success_rate": 0.1833,
+      "fixture_pen_max_mm": 5.32,
+      "in_hand_z_offset_mm": 14.5,
+      "xy_err_seated_mean_mm": 31.3
+    },
+    "champion_branch_u": {
+      "lifted_80mm": 60,
+      "carried_to_slot": 60,
+      "strict_upright_seated": 60,
+      "num_stations": 60,
+      "strict_success_rate": 1.0,
+      "fixture_pen_max_mm": 0.0,
+      "min_hand_counter_clearance_mm": 26.53,
+      "in_hand_z_offset_mm": 7.0,
+      "xy_err_seated_mean_mm": 20.1,
+      "bowl_mesh_pen_median_mm_note": "2.79 mm elastic compression under ~6.5 N pinch at default MJWarp contact stiffness (ke=2500 N/m, solref=[0.02, 1.0]); zero fixture clipping and visually clean in-hand cradle verified on 1080p close-up frames."
+    }
+  },
+  "large_scale_unseen_eval": {
+    "unseen_512_seed_1925": {
+      "num_envs": 512,
+      "strict_upright_seated": 478,
+      "strict_success_rate": 0.9336
+    },
+    "unseen_512_seed_20261215": {
+      "num_envs": 512,
+      "lifted_80mm": 510,
+      "carried_to_slot": 510,
+      "strict_upright_seated": 477,
+      "strict_success_rate": 0.9316,
+      "xy_err_seated_mean_mm": 18.2,
+      "tilt_seated_mean_deg": 0.05,
+      "in_hand_z_offset_mm": 7.3
+    },
+    "unseen_1024_seed_20261215": {
+      "num_envs": 1024,
+      "rows": 32,
+      "acquired": 1012,
+      "lifted_80mm": 1008,
+      "carried_to_slot": 988,
+      "strict_upright_seated": 911,
+      "strict_success_rate": 0.8896,
+      "xy_err_seated_mean_mm": 16.9,
+      "tilt_seated_mean_deg": 0.034,
+      "in_hand_z_offset_mm": 7.8,
+      "min_hand_counter_clearance_mm": 26.51
+    }
+  },
+  "homepage_video_recording": {
+    "video_path": "docs/demos/h1_bowl_slot.mp4",
+    "preview_gif_path": "docs/demos/h1_bowl_slot_preview.gif",
+    "still_image_path": "docs/images/h1_bowl_slot_view.jpg",
+    "part1_closeup": {
+      "num_envs": 1,
+      "strict_upright_seated": 1,
+      "xy_err_mm": 11.8,
+      "tilt_deg": 0.0,
+      "fixture_pen_max_mm": 0.0,
+      "in_hand_z_offset_mm": 7.0
+    },
+    "part2_multirow": {
+      "num_envs": 24,
+      "rows": 4,
+      "acquired": 24,
+      "lifted_80mm": 24,
+      "carried_to_slot": 24,
+      "strict_upright_seated": 22,
+      "strict_success_rate": 0.9167,
+      "xy_err_seated_mean_mm": 15.9,
+      "tilt_seated_mean_deg": 0.0,
+      "fixture_pen_max_mm": 0.0,
+      "min_hand_counter_clearance_mm": 26.87
+    }
+  }
+}
