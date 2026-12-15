@@ -24,7 +24,11 @@
       "min_hand_counter_clearance_mm": 26.53,
       "in_hand_z_offset_mm": 7.0,
       "xy_err_seated_mean_mm": 20.1,
-      "bowl_mesh_pen_median_mm_note": "2.79 mm elastic compression under ~6.5 N pinch at default MJWarp contact stiffness (ke=2500 N/m, solref=[0.02, 1.0]); zero fixture clipping and visually clean in-hand cradle verified on 1080p close-up frames."
+      "bowl_mesh_pen_median_mm": 2.79,
+      "bowl_mesh_pen_max_mm": 2.83,
+      "clean_seated_le_1mm": 0,
+      "clean_seated_le_2mm": 0,
+      "review_20261215": "The 60 offsets were reused for model selection. The upright seating count excludes the hand-bowl depth gate. Depth was sampled at 30 Hz."
     }
   },
   "large_scale_unseen_eval": {
@@ -58,6 +62,7 @@
     }
   },
   "homepage_video_recording": {
+    "display_status": "withdrawn_20261215",
     "video_path": "docs/demos/h1_bowl_slot.mp4",
     "preview_gif_path": "docs/demos/h1_bowl_slot_preview.gif",
     "still_image_path": "docs/images/h1_bowl_slot_view.jpg",
