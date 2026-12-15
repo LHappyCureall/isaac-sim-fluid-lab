@@ -122,7 +122,7 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 
 连续来料分拣展示收录 `docs/demos/franka_conveyor_shapes.mp4`、同目录的 `franka_conveyor_shapes_preview.gif` 和 `docs/images/franka_conveyor_shapes_view.jpg`，已于 2026-12-09 更新为最新默认策略 `rb_turbo_v8c` 同种子 `87216402` 实录（`21.58 s`）并附 [验收记录](../results/conveyor_demo_20261209.json)（原 12 月 4 日与 12 月 8 日记录保留）。原始相机帧、逐件日志和候选模型保存在本机。
 
-H1 碗槽首页展示收录 `docs/demos/h1_bowl_slot.mp4`、同目录的 `h1_bowl_slot_preview.gif` 和 `docs/images/h1_bowl_slot_view.jpg`。录像是专家轨迹，1 个机器人。碗先悬在右手下面，松手后停在绿色槽心。策略权重、场景和逐帧姿态留在本机。
+H1 碗槽首页展示收录 `docs/demos/h1_bowl_slot.mp4`、同目录的 `h1_bowl_slot_preview.gif` 和 `docs/images/h1_bowl_slot_view.jpg`。2026-12-15 更新为从桌面夹碗到松手的实测轨迹，选自种子 `151211102` 的 9 号工位。复核记录在 `results/h1_exterior_grip_20261215.json`。策略权重、模型资产、场景、训练明细和逐帧姿态留在本机。
 
 H1 双手托箱新例子收录 `docs/demos/h1_box_carry.mp4`、同目录的 `h1_box_carry_preview.gif`、`docs/images/h1_box_carry_view.jpg` 和 [验收摘要](../results/h1_box_carry_20261211.json)。录像用最优检查点 `model_300` 双手托底接触抬箱，6 台同场；60 台录制通过 59/60。训练权重、厨房源码、NPZ、USDC 与论文 PDF 留在本机。
 

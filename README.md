@@ -243,11 +243,15 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱
 
 ## H1 抓碗与放槽
 
-H1 用拇指和食指夹住碗，抬升后转身，朝绿色碗槽放下。12 月 14 日的 PPO 策略在固定的 60 个碗位上全部完成直立入槽。复查右手的 59,753 个网格顶点后，手指与碗壁的最大重叠为 **2.83 mm**，同时满足入槽和 1 mm 重叠限制的有 **0/60**。
+| 夹住碗壁，离开桌面 | 从抓取到松手 · 点击动画观看 MP4 |
+| :---: | :---: |
+| <img src="docs/images/h1_bowl_slot_view.jpg" width="310" alt="H1 的右手从外侧夹住橙色碗，碗底离开桌面"> | <a href="docs/demos/h1_bowl_slot.mp4"><img src="docs/demos/h1_bowl_slot_preview.gif" width="540" alt="H1 夹起碗，越过隔板，等绿色槽垫承重后松手撤回"></a> |
 
-12 月 15 日换了 60 个随机碗位，沿用这份权重，60 个抬升超过 80 mm，58 个运到槽附近，54 个直立入槽。手指与碗壁的最大重叠仍为 2.83 mm。后续复核会追踪手指承重、碗底接触槽垫和松手后的稳定性。
+看右下角的碗底高度。H1 用右手从两侧夹起碗，碗底最高离桌约 **113 mm**。绿色槽垫接住碗后，手指张开，碗底停在离桌 **32 mm** 的位置。视频来自第二批的 9 号工位，按仿真记录渲染，四个镜头展示同一次动作，0.8 倍速播放。
 
-[逐轮记录与复核方法](docs/learning_log.md#h1-bowl-slot-dec15) · [12 月 14 日测试摘要](results/h1_bowl_slot_20261214.json) · [早期抓碗实验](docs/learning_log.md#h1-grasp60)
+**两批新碗位共 119/120 次通过（99.17%）**。120 次都完成承重抬升、搬运、落槽和松手。额外检查可见网格时，有一次撤手的重叠估计超过 1 mm，保守计为未通过。视频所在的第二批为 **60/60**。测试使用同一款碗，起点在两个水平方向各随机偏移 ±12 mm，H1 双腿固定。
+
+[下载 MP4（约 10 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_slot.mp4) · [训练方法与配对结果](docs/learning_log.md#h1-exterior-grip-dec15) · [验收摘要](results/h1_exterior_grip_20261215.json) · [旧版穿模复核](docs/learning_log.md#h1-bowl-slot-dec15)
 
 <a id="h1-双手托箱"></a>
 

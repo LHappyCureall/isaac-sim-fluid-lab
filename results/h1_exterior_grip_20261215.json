@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-15",
+  "task": "H1 fixed stance, V5 bowl from counter to slot",
+  "method": "Exterior pinch, IK, gravity compensation, slip-sensitive finger commands and population search",
+  "protocol": {
+    "training": "12 parameter variants x 5 paired positions per generation",
+    "evaluation": "Fixed controller on two fresh sets of 60 uniform offsets",
+    "xy_jitter_mm": 12,
+    "physics_hz": 480,
+    "setpoint_interpolation_hz": 120,
+    "trajectory_hz": 30,
+    "solver_steps": 3824,
+    "frames": 239,
+    "hand_vertices": 59753,
+    "minimum_lift_mm": 80,
+    "settled_seconds": 0.4,
+    "overlap_limit_mm": 1,
+    "criterion": "Opposed support, lift and transport, controlled load transfer, release, sustained settling, contact and visible surface checks"
+  },
+  "frozen_controller_sha256": "2c9da22e676a4e03205c85f2b7fbae8a53ff6d27ae20775ac0b73ca6897ee594",
+  "batches": [
+    {
+      "seed": 151211082,
+      "n": 60,
+      "stock_ppo_240hz": {
+        "lifted_80mm": 60,
+        "carried_to_slot": 59,
+        "strict_upright_seated": 53,
+        "clean_seated_le_1mm": 0,
+        "bowl_mesh_pen_max_mm": 2.83
+      },
+      "matched_ppo_480hz": {
+        "lift": 1,
+        "reached": 0,
+        "returned_after_lift": 0,
+        "landed_before_slot": 1,
+        "fell": 12,
+        "seated": 3,
+        "handover": 0,
+        "settled": 0,
+        "passed": 0,
+        "peak_solver_mm": 14.814618110656738,
+        "peak_mesh_mm": 2.801891326904297,
+        "peak_fixture_mm": 19.689340591430664,
+        "warnings": 0
+      },
+      "exterior_480hz": {
+        "lift": 60,
+        "reached": 60,
+        "returned_after_lift": 0,
+        "landed_before_slot": 0,
+        "fell": 0,
+        "seated": 60,
+        "handover": 60,
+        "settled": 60,
+        "passed": 60,
+        "peak_solver_mm": 0.5784081220626831,
+        "peak_mesh_mm": 0.48031285405158997,
+        "peak_fixture_mm": 0.0,
+        "warnings": 0
+      },
+      "visible_peak_mm": 1.0588,
+      "combined_pass": 59
+    },
+    {
+      "seed": 151211102,
+      "n": 60,
+      "stock_ppo_240hz": {
+        "lifted_80mm": 60,
+        "carried_to_slot": 60,
+        "strict_upright_seated": 53,
+        "clean_seated_le_1mm": 0,
+        "bowl_mesh_pen_max_mm": 2.82
+      },
+      "matched_ppo_480hz": {
+        "lift": 1,
+        "reached": 0,
+        "returned_after_lift": 0,
+        "landed_before_slot": 1,
+        "fell": 11,
+        "seated": 3,
+        "handover": 0,
+        "settled": 0,
+        "passed": 0,
+        "peak_solver_mm": 14.477588653564453,
+        "peak_mesh_mm": 2.8134100437164307,
+        "peak_fixture_mm": 19.99964141845703,
+        "warnings": 0
+      },
+      "exterior_480hz": {
+        "lift": 60,
+        "reached": 60,
+        "returned_after_lift": 0,
+        "landed_before_slot": 0,
+        "fell": 0,
+        "seated": 60,
+        "handover": 60,
+        "settled": 60,
+        "passed": 60,
+        "peak_solver_mm": 0.6454861760139465,
+        "peak_mesh_mm": 0.4666373133659363,
+        "peak_fixture_mm": 0.0,
+        "warnings": 0
+      },
+      "visible_peak_mm": 0.9987,
+      "combined_pass": 60
+    }
+  ],
+  "total": {
+    "unique_starts": 120,
+    "controlled_placements": 120,
+    "passed_with_surface_screen": 119,
+    "passed_percent": 99.17
+  },
+  "surface_exception": {
+    "seed": 151211082,
+    "station_zero_based": 32,
+    "frame_zero_based": 206,
+    "link": "R_thumb_distal",
+    "grid_mm": 1.0588,
+    "triangle_check_mm": 0.9987,
+    "accepted": false
+  },
+  "regressions_excluded_from_total": [
+    {
+      "station_zero_based": 47,
+      "case": "Original slip starting coordinates on the V5 station",
+      "height_gain_mm": 109.45,
+      "solver_peak_mm": 0.4166,
+      "visible_peak_mm": 0.7399,
+      "stable_slot": true
+    },
+    {
+      "station_zero_based": 55,
+      "case": "Excess overlap on the turn",
+      "prior_solver_peak_mm": 3.3958,
+      "solver_peak_mm": 0.4168,
+      "visible_peak_mm": 0.8307,
+      "stable_slot": true
+    }
+  ],
+  "demo": {
+    "seed": 151211102,
+    "station_zero_based": 9,
+    "playback_speed": 0.8,
+    "source_frames": 239,
+    "source_fps": 30,
+    "video_fps": 24,
+    "visible_peak_mm": 0.6287,
+    "sha256": {
+      "h1_bowl_slot.mp4": "3550da3ad080b4e653f8982cdca4c078bd634b5ba7d001573247e7c2c60be09f",
+      "h1_bowl_slot_preview.gif": "a91384414fdf1f677a2214f55bd1fbda9af30a5378dd548ecda04168de741cba",
+      "h1_bowl_slot_view.jpg": "5ef38289dfa8f33d3bbfff10ee2e323fe5cf2acaa1917760e7b80a8b18780c67"
+    }
+  }
+}
