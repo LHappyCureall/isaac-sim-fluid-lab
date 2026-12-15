@@ -253,6 +253,18 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱
 
 [下载 MP4（约 10 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_slot.mp4) · [训练方法与配对结果](docs/learning_log.md#h1-exterior-grip-dec15) · [验收摘要](results/h1_exterior_grip_20261215.json) · [旧版穿模复核](docs/learning_log.md#h1-bowl-slot-dec15)
 
+<a id="h1-多排并行抓碗"></a>
+
+### 多台并行抓碗（24 机多排 PPO 展示）
+
+| 24 台并行入槽终帧 | 4 排 × 6 列同步抓碗入槽 · 点击动画观看 1080p MP4 |
+| :---: | :---: |
+| <img src="docs/images/h1_bowl_multirow_view.jpg" width="310" alt="4 排 6 列共 24 台 Unitree H1 完成纯物理抓碗并直立放进绿色碗槽"> | <a href="docs/demos/h1_bowl_multirow.mp4"><img src="docs/demos/h1_bowl_multirow_preview.gif" width="540" alt="24 台并行 Unitree H1 同步俯抓白碗、越过隔板并直立放入绿色碗槽"></a> |
+
+本段为大规模多排并行 PPO（512–1,024 环境，俯抓掌内包夹 + 动态提前松手 + 入槽靶心奖励 + 自模仿蒸馏 SIL）的代表性多机同场实录：**4 排 × 6 列共 24 台 H1** 在 `±12 mm` 随机碗位下同步完成抓取与放槽，片中 **24/24 举升并运抵槽口、22/24（91.7%）严格直立入槽**（入槽均值 XY 误差 `15.9 mm`、落地倾角 `0.0°`、固定设施最大穿模 `0.00 mm`）。同策略在冻结 60 个随机碗位达 **60/60（100.0%）** 严格直立入槽，512 碗大规模未见评测达 **478/512（93.4%）**（续训 200 轮进一步升至 **480/512 = 93.8%**）。*注：该组采用 MuJoCo-Warp 默认接触刚度（`ke=2,500 N/m`），指尖捏合阶段存在约 `2.79 mm` 弹性压缩，固定设施穿模为 `0.00 mm`。*
+
+[下载 MP4（1080p，8 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_multirow.mp4) · [多排 PPO 审计汇总](results/h1_bowl_slot_20261214.json) · [迭代记录](docs/learning_log.md#h1-bowl-slot-dec14)
+
 <a id="h1-双手托箱"></a>
 
 ### 新例子：双手托箱
