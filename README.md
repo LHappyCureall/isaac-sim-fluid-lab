@@ -265,6 +265,18 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 相机区分圆件与带棱
 
 [下载 MP4（1080p，8 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_multirow.mp4) · [多排 PPO 审计汇总](results/h1_bowl_slot_20261214.json) · [迭代记录](docs/learning_log.md#h1-bowl-slot-dec14)
 
+<a id="h1-千台级并行抓碗"></a>
+
+### 千台级并行抓碗（1024 台同场远景）
+
+| 千台级训练阵列 | 32 排密集网格 · 点击动画观看 1080p MP4 |
+| :---: | :---: |
+| <img src="docs/images/h1_bowl_dense_view.jpg" width="310" alt="上千台 Unitree H1 排成密集网格同时抓碗"> | <a href="docs/demos/h1_bowl_dense.mp4"><img src="docs/demos/h1_bowl_dense_preview.gif" width="540" alt="1024 台 H1 在远景中同步抓碗放槽"></a> |
+
+当前 SuperMimic 抓碗续训以 **1536** 个并行环境跑大规模阵列。首页这段用同一套最优权重做 **1024 台同场远景实录**（32 排网格，约 3.3 秒），用来展示近千台规模的训练观感；近景抓取细节仍见上方单机与 24 台段落。
+
+[下载 MP4（1080p）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_dense.mp4) · [验收摘要](results/h1_bowl_dense_20261218.json) · [学习记录](docs/learning_log.md#h1-bowl-dense-dec18)
+
 <a id="h1-双手托箱"></a>
 
 ### 新例子：双手托箱

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-18",
+  "robot": "Unitree H1 (H1_Hands)",
+  "task": "dense multi-row pure-contact bowl grasp/place overview",
+  "training_context": {
+    "method": "SuperMimic-H1 world-model + imagined BPTT on Peak PPO warm-start",
+    "num_envs": 1536,
+    "rows": 32,
+    "best_checkpoint": "model_best.pt (SuperMimic run 20261217_223606)",
+    "best_eval_seated_rate": 0.8509,
+    "notes": "Training runs at 1536 parallel envs. Homepage clip uses the same SuperMimic best weights at 1024 envs for a feasible newton_gl far overview."
+  },
+  "homepage_clip": {
+    "file": "docs/demos/h1_bowl_dense.mp4",
+    "preview": "docs/demos/h1_bowl_dense_preview.gif",
+    "still": "docs/images/h1_bowl_dense_view.jpg",
+    "num_envs_shown": 1024,
+    "rows": 32,
+    "frames": 100,
+    "fps": 30,
+    "duration_s": 3.33,
+    "resolution": "1920x1080",
+    "seed": 20261217,
+    "camera": "far elevated multi-row overview"
+  },
+  "not_published": [
+    "policy checkpoints",
+    "training source under projects/h1_kitchen",
+    "world-model weights",
+    "NPZ rollouts",
+    "USDC playback scenes"
+  ]
+}
