@@ -1115,14 +1115,37 @@ def _pivot_publication_gate(root):
     return summary
 
 
-def prepare_sync(workspace):
+def _strict_v9_hashes(root):
+    fine_data, fine_report = _fine_publication_gate(root)
+    expected = {FINE_RUN+"/source_snapshot/"+name:digest for name,digest in fine_data["protocol"]["source_sha256"].items()}
+    expected.update({entry["original_file"]:entry["original_sha256"] for entry in fine_report["publication"]["tool_mapping"]})
+    expected.update({source:fine_data["freeze"]["models_sha256"][role+"_frozen.json"] for source,(_,role) in FINE_MODEL_SOURCES.items()})
+    return expected
+
+
+def _archived_v9_hashes():
+    """Original SHA bindings from the already checked, read-only public report."""
+    report = json.loads((PROJECT_ROOT / FINE_REPORT).read_bytes())
+    publication = report["publication"]
+    expected = {FINE_RUN + "/source_snapshot/" + item["original_file"]: item["original_sha256"]
+                for item in publication["source_mapping"]}
+    expected.update({item["original_file"]: item["original_sha256"] for item in publication["tool_mapping"]})
+    expected.update({src: report["models"][role]["sha256"] for src, (_, role) in FINE_MODEL_SOURCES.items()})
+    if set(expected) != set(FINE_RAW_SOURCES):
+        raise SyncError("V9 frozen source list changed")
+    return expected
+
+
+def prepare_sync(workspace, *, frozen_history=False):
     """Validate the entire allowlist before returning any content to write."""
     root = Path(workspace).expanduser().resolve()
     development_archive_manifest(root)
-    fine_data,fine_report = _fine_publication_gate(root)
-    fine_expected = {FINE_RUN+"/source_snapshot/"+name:digest for name,digest in fine_data["protocol"]["source_sha256"].items()}
-    fine_expected.update({entry["original_file"]:entry["original_sha256"] for entry in fine_report["publication"]["tool_mapping"]})
-    fine_expected.update({source:fine_data["freeze"]["models_sha256"][role+"_frozen.json"] for source,(_,role) in FINE_MODEL_SOURCES.items()})
+    if frozen_history:
+        from frozen_history import verify, writable_only
+        locked = verify(root, PROJECT_ROOT)
+        fine_expected = _archived_v9_hashes()
+    else:
+        fine_expected = _strict_v9_hashes(root)
     prepared = []
     precision_source_manifest = None
     fast_summary = None
@@ -1248,6 +1271,29 @@ def prepare_sync(workspace):
     bundle = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bundle)
     prepared.extend(bundle.prepare(root, PROJECT_ROOT))
+    if not frozen_history:
+        _append_historical_studies(root, prepared)
+    from dispensing_bundle import prepare as prepare_dispensing
+    prepared.extend(prepare_dispensing(root, PROJECT_ROOT))
+    from hockey_bundle import prepare as prepare_hockey
+    prepared.extend(prepare_hockey(root))
+    from cup_cell_bundle import prepare as prepare_cup_cell
+    prepared.extend(prepare_cup_cell(root))
+    from cup_orders_bundle import prepare as prepare_cup_orders
+    prepared.extend(prepare_cup_orders(root))
+    from visual_course_bundle import prepare as prepare_visual_course
+    prepared.extend(prepare_visual_course(root))
+    from tabletop_sorting_bundle import prepare as prepare_sorting
+    prepared.extend(prepare_sorting(root))
+    if frozen_history:
+        return writable_only(PROJECT_ROOT, prepared, locked)
+    from case_catalog_bundle import prepare as prepare_catalog
+    prepared.extend(prepare_catalog(root, PROJECT_ROOT))
+    return prepared
+
+
+def _append_historical_studies(root, prepared):
+    """Full V13 through upstream40 checks against the original private runs."""
     prefix_path = PROJECT_ROOT / "tools/prefix_calibration_bundle.py"
     spec = importlib.util.spec_from_file_location("sync_prefix_calibration_bundle", prefix_path)
     prefix = importlib.util.module_from_spec(spec)
@@ -1293,21 +1339,6 @@ def prepare_sync(workspace):
     upstream40 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(upstream40)
     prepared.extend(upstream40.prepare(root, PROJECT_ROOT, prepared))
-    from dispensing_bundle import prepare as prepare_dispensing
-    prepared.extend(prepare_dispensing(root, PROJECT_ROOT))
-    from hockey_bundle import prepare as prepare_hockey
-    prepared.extend(prepare_hockey(root))
-    from cup_cell_bundle import prepare as prepare_cup_cell
-    prepared.extend(prepare_cup_cell(root))
-    from cup_orders_bundle import prepare as prepare_cup_orders
-    prepared.extend(prepare_cup_orders(root))
-    from visual_course_bundle import prepare as prepare_visual_course
-    prepared.extend(prepare_visual_course(root))
-    from tabletop_sorting_bundle import prepare as prepare_sorting
-    prepared.extend(prepare_sorting(root))
-    from case_catalog_bundle import prepare as prepare_catalog
-    prepared.extend(prepare_catalog(root, PROJECT_ROOT))
-    return prepared
 
 
 def _write_atomic(destination, content):
@@ -1327,7 +1358,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE)
     parser.add_argument("--dry-run", action="store_true", help="Validate all anchors and list changes; write nothing.")
-    parser.add_argument("--only", choices=["hockey", "cup-cell", "cup-orders", "visual-course", "tabletop-sorting"], help="Sync one independent experiment allowlist.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--only", choices=["hockey", "cup-cell", "cup-orders", "visual-course", "tabletop-sorting"], help="Sync one independent experiment allowlist.")
+    mode.add_argument("--frozen-history", action="store_true",
+                      help="Verify and exclude pinned historical studies with missing private traces. No raw re-audit.")
     args = parser.parse_args(argv)
     workspace = args.workspace.expanduser().resolve()
     if args.only == "tabletop-sorting":
@@ -1351,7 +1385,7 @@ def main(argv=None):
         prepared = prepare_hockey(workspace)
         snapshots = {}
     else:
-        prepared = prepare_sync(workspace)
+        prepared = prepare_sync(workspace, frozen_history=args.frozen_history)
         snapshots = {name: binding["snapshot"] for name, binding in ARCHIVED_SOURCE_BINDINGS.items()
                      if publication_source(workspace, name) != (workspace / name).resolve()}
     changed = []
@@ -1364,7 +1398,12 @@ def main(argv=None):
     if not args.dry_run:
         for relative, content in changed:
             _write_atomic(PROJECT_ROOT / relative, content)
-    print(json.dumps({"dry_run": args.dry_run, "validated_files": len(prepared),
+    history = {}
+    if args.frozen_history:
+        from frozen_history import PINS
+        history["frozen_history"] = {"read_only": [*PINS, "prefix_calibration", "case_catalog_20261201"],
+                                     "private_trace_audit": "not_run_missing_originals"}
+    print(json.dumps({"dry_run": args.dry_run, "validated_files": len(prepared), **history,
                       "archived_source_snapshots": snapshots,
                       "changed_files": [name for name, _ in changed],
                       "sha256": {name: hashlib.sha256(content).hexdigest() for name, content in prepared}},

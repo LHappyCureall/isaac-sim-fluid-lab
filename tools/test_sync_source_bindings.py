@@ -6,10 +6,13 @@ output, Git operation or publication destination is read or changed.
 
 import hashlib
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest import mock
+
+import frozen_history as history
 
 
 def _load_subject():
@@ -170,6 +173,79 @@ class PublicationSourceBindingTests(unittest.TestCase):
         current = self.root / relative
         self.write(current, b"# unbound source\n")
         self.assertEqual(self.selected(relative).resolve(), current.resolve())
+
+
+class FrozenHistoryTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent)
+        self.addCleanup(temp.cleanup)
+        base = Path(temp.name).resolve()
+        self.root = base / "workspace"
+        self.project = base / "public"
+        self.evidence = self.root / "study" / "journal.jsonl"
+        self.report = self.project / "archive" / "report.json"
+        for path in (self.evidence, self.report):
+            path.parent.mkdir(parents=True)
+            path.write_bytes(b"{}\n")
+        pins = (history._digest(history._inventory(self.project, ["archive"])),
+                history._digest(history._inventory(self.root, ["study"])))
+        self.enterContext(mock.patch.dict(history.PINS, {"example": pins}, clear=True))
+        self.enterContext(mock.patch.object(history, "_study", return_value=(["archive"], ["study"], [])))
+
+    def inspect_history(self):
+        return history._verify_study(self.root, self.project, "example")
+
+    def test_archive_never_written_and_other_sources_remain_live(self):
+        live = ("experiment.py", b"print(42)\n")
+        proposed = [("archive/report.json", self.report.read_bytes()), live]
+        self.assertEqual(history.writable_only(self.project, proposed, self.inspect_history()), [live])
+
+    def test_public_change_blocks_before_write(self):
+        self.report.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "Published"):
+            self.inspect_history()
+
+    def test_alias_cannot_replace_archive(self):
+        with self.assertRaisesRegex(ValueError, "Proposed"):
+            history.writable_only(self.project, [("archive/../archive/report.json", b"changed")],
+                                  self.inspect_history())
+
+    def test_newly_missing_or_corrupted_evidence_blocks(self):
+        self.evidence.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "Retained"):
+            self.inspect_history()
+        self.evidence.rename(self.evidence.with_name("other.jsonl"))
+        with self.assertRaisesRegex(ValueError, "Retained"):
+            self.inspect_history()
+
+    def test_partially_restored_trace_requires_review(self):
+        (self.evidence.parent / "sample.steps.jsonl.gz").write_bytes(b"partial")
+        with self.assertRaisesRegex(ValueError, "Retained"):
+            self.inspect_history()
+
+    def test_frozen_catalog_binds_manifest_and_journal(self):
+        manifest = self.project / history.catalog.MANIFEST
+        manifest.parent.mkdir()
+        manifest.write_text(json.dumps({
+            "inputs": {"study/journal.jsonl": digest(self.evidence.read_bytes())},
+            "published": {"archive/report.json": digest(self.report.read_bytes())},
+        }), encoding="utf8")
+        with mock.patch.object(history, "CATALOG_SHA", digest(manifest.read_bytes())):
+            self.assertIn("archive/report.json", history._verify_catalog(self.root, self.project))
+            self.evidence.write_bytes(b"unapproved")
+            with self.assertRaisesRegex(ValueError, "input changed"):
+                history._verify_catalog(self.root, self.project)
+            manifest.write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "manifest changed"):
+                history._verify_catalog(self.root, self.project)
+
+    def test_regular_sync_never_falls_back_on_audit_failure(self):
+        with mock.patch.object(subject, "development_archive_manifest"), \
+                mock.patch.object(subject, "_fine_publication_gate", side_effect=ValueError("missing")), \
+                mock.patch.object(history, "verify") as fallback:
+            with self.assertRaisesRegex(ValueError, "missing"):
+                subject.prepare_sync(self.root)
+            fallback.assert_not_called()
 
 
 if __name__ == "__main__":

@@ -92,6 +92,25 @@ V4固定嘴78回合采用同样的失败研究归档范围：版本化 `pivot_v4
 
 ## 每日提交流程
 
+### 历史轨迹缺失时的日常同步
+
+2026-12-20 核对发现，V9 的 42 次试验缺少 84 份原始轨迹，旧传送带目录缺少 17 份逐次轨迹，另有后续补水实验缺少轨迹或物理缓存。公开的历史结果、来源和原验证日期保持不变。缺失的证据尚未恢复。
+
+在发布副本根目录使用 SDK Python。先运行第一条，检查 `changed_files` 和 `frozen_history`。确认只有预期变更后再运行第二条。
+
+```powershell
+python tools/sync_from_workspace.py --workspace $env:ISAAC_SIM_ROOT --frozen-history --dry-run
+python tools/sync_from_workspace.py --workspace $env:ISAAC_SIM_ROOT --frozen-history
+```
+
+`ISAAC_SIM_ROOT` 需要指向保存原始实验的本地工作区，也可以直接传入该工作区路径。该模式只允许同步独立的当前实验，`validated_files` 仅统计进入常规同步比较的文件。`private_trace_audit` 明示原始轨迹复审未运行。默认完整模式仍要求原始证据，遇到缺失会中止，不会自动切换模式。
+
+- [只读核验工具](../tools/frozen_history.py) 锁定 V9、V12/V13、easy20 到 upstream40 和 12 月 1 日分类归档。公开副本对应提交 `2458f7f`。工具按相对路径排序，对文件名及内容 SHA-256 的映射计算分组摘要，分别核对公开文件和本机保留的研究文件。分类归档使用既有逐文件清单及独立固定的清单摘要。本机文件只用于核对，不进入复制列表。
+- V9 报告在旧 Windows 副本中使用 CRLF，Git 中使用 LF。工具分别固定这两份完整文件集的摘要，其他文件按原始字节检查。新缺失、内容变动、部分恢复或其他映射试图覆盖只读文件，均须停止并复核。不要根据现场文件自动刷新摘要。要重建历史归档，应先恢复完整原件，再去掉 `--frozen-history` 执行全量预检。重新跑出的数据须另建版本。
+- 分组核验不会重新证明历史物理结果。新增实验仍须走明确清单、来源审核和相应的仿真验证。可用 `python tools/test_sync_source_bindings.py` 运行离线回归测试。
+
+### 发布检查
+
 密排分拣的脚本、实测拼图和三轮分组摘要由 `tools/tabletop_sorting_bundle.py` 显式同步。近邻模型保留了训练观测向量，随同原始训练数据保存在本地。克隆后可按[密排操作说明](../training_lab/tabletop_sorting/CLUTTER_SORTING.md)自行生成。快球防守仅公开实际接入的拦截策略、脚本测试入口和冻结后的匿名汇总。
 
 1. 确认 remote 是自己的 `LHappyCureall/isaac-sim-fluid-lab`，读取远端变更；遇到冲突时保留双方修改并报告。
