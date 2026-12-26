@@ -1,0 +1,80 @@
+{
+  "validation_date": "2026-12-26",
+  "study": "H1 P4 adaptive approach, simulation",
+  "training": {
+    "updates": 4,
+    "parallel_environments": 60,
+    "approach_groups": 6,
+    "unique_conditions": 40,
+    "attempts": 240,
+    "frozen_policy_sha256": "cdb3f420ccd1cc27c0cb48832cf7bf23bcc96f712ad95c5a0ef9edddd119a2ef"
+  },
+  "paired_holdout": [
+    {"group": "random", "seed": 2115298920, "n": 60, "baseline_strict": 52, "p4_strict": 56},
+    {"group": "hard", "seed": 2115298921, "n": 60, "baseline_strict": 55, "p4_strict": 57},
+    {"group": "confirm", "seed": 2115298922, "n": 60, "baseline_strict": 57, "p4_strict": 54}
+  ],
+  "totals": {
+    "n": 180,
+    "baseline_strict": 164,
+    "p4_strict": 167,
+    "p4_stable_slot": 177,
+    "p4_detected_slips": 0,
+    "p4_falls": 0,
+    "p4_thumb_physical_over_1mm": 12,
+    "p4_thumb_visual_over_1mm": 5
+  },
+  "selected_example": {
+    "group": "hard",
+    "seed": 2115298921,
+    "station_zero_based": 28,
+    "diameter_mm": 74.52,
+    "mass_g": 60.33,
+    "friction": 1.53684,
+    "tilt_deg": 4.7189,
+    "matched_inputs_sha256": "e00773a93f7f6eabcd3b5b266b2753a87e42800411cb364a6c7ed3a89001f051",
+    "baseline": {
+      "supported_lift": false,
+      "hand_bowl_peak_mm": 1.66424,
+      "solver_steps_over_1mm": 103,
+      "strict_pass": false
+    },
+    "p4": {
+      "solver_hz": 1920,
+      "solver_steps": 15296,
+      "feedback_hz": 480,
+      "visual_hz": 30,
+      "penetration_limit_mm": 1,
+      "hand_bowl_peak_mm": 0.34676,
+      "solver_steps_over_1mm": 0,
+      "visible_hand_bowl_peak_mm": 0.3935,
+      "visible_hand_fixture_peak_mm": 0,
+      "axial_drift_mm": 1.792,
+      "max_bowl_origin_rise_mm": 127.84,
+      "supported_transport": true,
+      "detected_slip": false,
+      "fell": false,
+      "controlled_touchdown": true,
+      "withdrawal_thumb_brush_peak_mm": 0.13892,
+      "stable_slot": true,
+      "final_bowl_xyz_m": [0.516037, 0.178233, 0.931999],
+      "strict_pass": true
+    },
+    "source_frames_zero_based": {
+      "last_counter_support": 85,
+      "sustained_slot_support": 180,
+      "both_sampled_finger_forces_zero_after_placement": 196,
+      "withdrawal_thumb_brush_in_solver": [205, 208],
+      "fully_separated_from": 209
+    }
+  },
+  "playback": {
+    "source_frames": 239,
+    "source_hz": 30,
+    "speed": 0.5,
+    "mp4_frames": 478,
+    "mp4_fps": 30,
+    "mp4_sha256": "e229eeb4dd175f37c292ab4e6926ce9999981c06d17440448705754231b67aa8",
+    "preview_gif_sha256": "165d0d04b1372cbbbd0c0c7f22c58cfa9a37cd0d2c1a97c7288aba978bb1db2c"
+  }
+}

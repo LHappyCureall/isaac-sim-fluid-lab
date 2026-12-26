@@ -143,6 +143,8 @@ python tools/sync_from_workspace.py --workspace $env:ISAAC_SIM_ROOT --frozen-his
 
 H1 碗槽首页展示收录 `docs/demos/h1_bowl_slot.mp4`、同目录的 `h1_bowl_slot_preview.gif` 和 `docs/images/h1_bowl_slot_view.jpg`。2026-12-15 更新为从桌面夹碗到松手的实测轨迹，选自种子 `151211102` 的 9 号工位。复核记录在 `results/h1_exterior_grip_20261215.json`。策略权重、模型资产、场景、训练明细和逐帧姿态留在本机。
 
+H1 P4 近景单独收录 `docs/demos/h1_bowl_pose_p4.mp4`、同目录的 `h1_bowl_pose_p4_preview.gif` 和[验收摘要](../results/h1_bowl_pose_p4_20261226.json)。2026-12-26 选用大碗倾斜组种子 `2115298921`、零基工位 `28` 的一次成功仿真，保留固定碗径演示。原始轨迹、逐帧图像、模型、场景和训练文件留在本机。
+
 H1 双手托箱新例子收录 `docs/demos/h1_box_carry.mp4`、同目录的 `h1_box_carry_preview.gif`、`docs/images/h1_box_carry_view.jpg` 和 [验收摘要](../results/h1_box_carry_20261211.json)。录像用最优检查点 `model_300` 双手托底接触抬箱，6 台同场；60 台录制通过 59/60。训练权重、厨房源码、NPZ、USDC 与论文 PDF 留在本机。
 
 H1 千台级并行抓碗收录 `docs/demos/h1_bowl_dense.mp4`、同目录的 `h1_bowl_dense_preview.gif`、`docs/images/h1_bowl_dense_view.jpg` 和 [验收摘要](../results/h1_bowl_dense_20261218.json)。训练侧为 1536 环境 SuperMimic；首页成片为同权重 **900 台 30×30 方阵**，远景切入近景（近景混用多套 Peak/SuperMimic 权重）。权重、厨房源码、世界模型与 NPZ 留在本机。

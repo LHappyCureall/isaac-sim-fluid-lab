@@ -236,6 +236,24 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 区分圆件与棱角件，
 
 ## H1 抓碗与放槽
 
+<a id="h1-p4"></a>
+
+### P4 近景 · 从斜垫夹起碗，等槽垫承重再松手
+
+<p align="center">
+  <a href="docs/demos/h1_bowl_pose_p4.mp4"><img src="docs/demos/h1_bowl_pose_p4_preview.gif" width="640" alt="H1 右手从碗沿下方夹起橙色碗，越过隔板，放进绿色碗槽后撤手。下方同步显示拇指和食指的法向力。"></a>
+</p>
+
+同一只 **直径 74.5 mm、倾斜 4.7°** 的碗，原策略没能抬起。P4 根据碗径、倾角和位置调整入手姿态。画面下方显示两指的法向力。视频约 **第 12 秒**，绿色槽垫开始承重，随后两指卸力。碗留在槽内，搬运中没有滑落。
+
+四个镜头来自同一次仿真，按半速回放。近景未见明显穿模。手与碗的最大物理压入为 **0.347 mm**，可见网格最大重叠估计为 **0.394 mm**，均低于 1 mm 验收线。撤手时拇指轻擦碗沿，碗保持稳定。
+
+这次演示选自大碗倾斜组。三组独立工况合计，严格通过数从 **164/180** 提高到 **167/180（92.78%）**，其中新工况确认组从 57/60 降至 54/60。
+
+[下载近景 MP4（约 16 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_pose_p4.mp4) · [动作时间与分组对照](docs/learning_log.md#h1-p4-dec26) · [验收摘要](results/h1_bowl_pose_p4_20261226.json)
+
+### 固定碗径 · 随机起点抓放
+
 | 夹住碗壁，离开桌面 | 从抓取到松手 · 点击动画观看 MP4 |
 | :---: | :---: |
 | <img src="docs/images/h1_bowl_slot_view.jpg" width="310" alt="H1 的右手从外侧夹住橙色碗，碗底离开桌面"> | <a href="docs/demos/h1_bowl_slot.mp4"><img src="docs/demos/h1_bowl_slot_preview.gif" width="540" alt="H1 夹起碗，越过隔板，等绿色槽垫承重后松手撤回"></a> |
