@@ -264,6 +264,18 @@
         "P23": {"strict": 294, "stable": 299, "thumb_over": 2, "slip": 0, "fell": 0, "strict_by_batch": [60, 58, 59, 59, 58]},
         "P24": {"strict": 298, "stable": 300, "thumb_over": 2, "slip": 0, "fell": 0, "strict_by_batch": [60, 59, 60, 60, 59]}
       }
+    },
+    {
+      "version": "P25",
+      "date": "2026-12-30",
+      "candidate_setting": "firm",
+      "batches": ["fresh_01", "fresh_02", "fresh_03", "fresh_04", "fresh_05"],
+      "n_per_arm": 300,
+      "arms": {
+        "P23": {"strict": 293, "stable": 299, "thumb_over": 4, "slip": 0, "fell": 0, "strict_by_batch": [59, 58, 59, 59, 58]},
+        "P24": {"strict": 294, "stable": 300, "thumb_over": 4, "slip": 0, "fell": 0, "strict_by_batch": [59, 58, 59, 59, 59]},
+        "P25": {"strict": 293, "stable": 300, "thumb_over": 5, "slip": 0, "fell": 0, "strict_by_batch": [60, 58, 60, 56, 59]}
+      }
     }
   ]
 }

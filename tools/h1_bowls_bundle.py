@@ -7,8 +7,8 @@ from pathlib import Path
 GUIDE = "docs/H1_BOWL_EVOLUTION.md"
 RESULTS = "results/h1_bowl_evolution.json"
 CHART = "docs/images/h1_bowl_p24_comparison.png"
-RESULTS_SHA = "c146dfc10568ae28bcc20e9d130174a1ad90926e661a2a04aba604685e8aedb0"
-GUIDE_SHA = "80570b1417901597c2d9818c8a8075c9b502ec9c4b4e77fa11a39506bbc06290"
+RESULTS_SHA = "a2b0e7b74cfe3475386b3b5ddcb836ee7f865fcaf6bcb750f4f226714a2a15ed"
+GUIDE_SHA = "4868b9cfdb8753fd96a84aa2764f3af071468dc026adb54b5ee5608b0468701f"
 CHART_SHA = "ca9c602ae140c6600775bd4eac6d2f0036a5b9077ef295706a59a1c4c12cf648"
 # Version, verification date, local study, run, SHA-256 of the original audit.
 # P4 hashes decision.json followed by the three pair files in batch order.
@@ -35,6 +35,7 @@ RUNS = (
     ("P22", "2026-12-30", "adaptive22_60", 1234210000, "8cb5d9a2a023352cbec25d17f6d96c4b50a1deb76c11a2e9b76be191600c4343"),
     ("P23", "2026-12-30", "transfer23_60", 1184210000, "307516df3fec24a2633fc38ce1dad0c4f96135cbedc9ae17188bbba32d5f599b"),
     ("P24", "2026-12-30", "relief24_60", 1134210000, "4de55292e9a02f824d57539917bd09ab65ccd6e4f92d807aed8052e2b4575d2c"),
+    ("P25", "2026-12-30", "preview25_60", 1084210000, "4fd3c536c078cb9bf5bb0e319ded0ea3033133790f7ac6979bbdf069f23cee60"),
 )
 P4 = ("random", "hard", "confirm")
 EARLY = ("random", "confirm")
