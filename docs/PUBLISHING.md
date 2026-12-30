@@ -145,6 +145,18 @@ H1 碗槽首页展示收录 `docs/demos/h1_bowl_slot.mp4`、同目录的 `h1_bow
 
 H1 P4 近景单独收录 `docs/demos/h1_bowl_pose_p4.mp4`、同目录的 `h1_bowl_pose_p4_preview.gif` 和[验收摘要](../results/h1_bowl_pose_p4_20261226.json)。2026-12-26 选用大碗倾斜组种子 `2115298921`、零基工位 `28` 的一次成功仿真，保留固定碗径演示。原始轨迹、逐帧图像、模型、场景和训练文件留在本机。
 
+**H1 抓碗每日归档**由 `tools/h1_bowls_bundle.py` 纳入常规同步与冻结历史模式。仅同步审核过的 [实验笔记](H1_BOWL_EVOLUTION.md)、[分批汇总](../results/h1_bowl_evolution.json) 和 [P24 图](images/h1_bowl_p24_comparison.png)。初始清单为 P4–P24。实验笔记源自工作区 `training_lab/h1_kitchen/H1_BOWL_EVOLUTION.md`。可在发布副本单独预检这一项。
+
+```powershell
+..\..\kit\python\python.exe tools/sync_from_workspace.py --workspace ..\.. --only h1-bowls --dry-run
+```
+
+1. 每天核对 `droplet_out/h1_kitchen/peak_ppo` 下的新轮次与 `RUNS`。确认策略已冻结，所有新工况与对照均完成配对验收。按实际日期归档，成绩下降也保留。训练初筛、旧例重放和同批复测各自列出。
+2. 每次只追加已经逐项核对的轮次。清单记录版本、验收日期、实验目录、运行编号与原汇总 SHA-256。P4 采用 `decision.json` 和三个分批文件，其他轮次采用 `summary.json`，另读相应的 `pair.json` 核实计数。缺批、校验失败或字段变化都应查明原因。原始数据、模型资产、训练代码、权重与日志继续留在本地。
+3. 导出按策略保留严格通过、放稳、拇指物理超限、滑移、掉落和各批严格通过数。P6a、P6b 独立列出，P10 复测放在 `repeat_same_inputs`。使用 `summarize` 与 `encode` 在内存生成汇总，审查新增字段、分母和公开笔记后，按 UTF-8、LF 更新相应校验值。运行单项预检和每日全量预检，核对变更后同步。发布检查无需读取私有数据。
+
+H1 P24 近景单独收录 `docs/demos/h1_bowl_relief_p24.mp4`、同目录的 `h1_bowl_relief_p24_preview.gif`、[特写](images/h1_bowl_relief_p24_view.jpg) 和[验收摘要](../results/h1_bowl_relief_p24_20261230.json)。2026-12-30 选自第 3 批种子 `1134210102` 的零基工位 `34`。日常同步不收录新视频。
+
 H1 双手托箱新例子收录 `docs/demos/h1_box_carry.mp4`、同目录的 `h1_box_carry_preview.gif`、`docs/images/h1_box_carry_view.jpg` 和 [验收摘要](../results/h1_box_carry_20261211.json)。录像用最优检查点 `model_300` 双手托底接触抬箱，6 台同场；60 台录制通过 59/60。训练权重、厨房源码、NPZ、USDC 与论文 PDF 留在本机。
 
 H1 千台级并行抓碗收录 `docs/demos/h1_bowl_dense.mp4`、同目录的 `h1_bowl_dense_preview.gif`、`docs/images/h1_bowl_dense_view.jpg` 和 [验收摘要](../results/h1_bowl_dense_20261218.json)。训练侧为 1536 环境 SuperMimic；首页成片为同权重 **900 台 30×30 方阵**，远景切入近景（近景混用多套 Peak/SuperMimic 权重）。权重、厨房源码、世界模型与 NPZ 留在本机。

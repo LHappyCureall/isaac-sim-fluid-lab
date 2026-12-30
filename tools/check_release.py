@@ -1067,6 +1067,8 @@ def main():
     check_visual_course(ROOT)
     from tabletop_sorting_bundle import check as check_sorting
     check_sorting(ROOT)
+    from h1_bowls_bundle import check as check_bowls
+    check_bowls(ROOT)
     from case_catalog_bundle import check as check_case_catalog
     check_case_catalog(ROOT)
     _check_ai_results()

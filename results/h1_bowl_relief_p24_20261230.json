@@ -1,0 +1,124 @@
+{
+  "validation_date": "2026-12-30",
+  "study": "H1 P24 simulated bowl grasp and placement",
+  "training": {
+    "updates": 8,
+    "parallel_environments": 60,
+    "groups": 6,
+    "unique_conditions": 45,
+    "attempts": 480,
+    "frozen_policy_sha256": "da27c59326852bae64916ecb16fc47038b600683b39e2fea9fd5005465462ff5"
+  },
+  "paired_holdout": [
+    {
+      "group": "fresh_01",
+      "seed": 1134210100,
+      "n": 60,
+      "p21_strict": 58,
+      "p23_strict": 60,
+      "p24_strict": 60
+    },
+    {
+      "group": "fresh_02",
+      "seed": 1134210101,
+      "n": 60,
+      "p21_strict": 58,
+      "p23_strict": 58,
+      "p24_strict": 59
+    },
+    {
+      "group": "fresh_03",
+      "seed": 1134210102,
+      "n": 60,
+      "p21_strict": 57,
+      "p23_strict": 59,
+      "p24_strict": 60
+    },
+    {
+      "group": "fresh_04",
+      "seed": 1134210103,
+      "n": 60,
+      "p21_strict": 59,
+      "p23_strict": 59,
+      "p24_strict": 60
+    },
+    {
+      "group": "fresh_05",
+      "seed": 1134210104,
+      "n": 60,
+      "p21_strict": 58,
+      "p23_strict": 58,
+      "p24_strict": 59
+    }
+  ],
+  "totals": {
+    "n": 300,
+    "p21_strict": 290,
+    "p23_strict": 294,
+    "p24_strict": 298,
+    "p24_stable_slot": 300,
+    "p24_falls": 0,
+    "p24_detected_slips": 0,
+    "p24_added_control_active": 19
+  },
+  "selected_example": {
+    "group": "fresh_03",
+    "policy": "P24 gentle",
+    "arm": "candidate",
+    "seed": 1134210102,
+    "station_zero_based": 34,
+    "episode_sha256": "824f8dfeb8b15ecd51297a2dbee2d0cbc7ed7781fde527e7971b34a9ef220cf5",
+    "matched_inputs_sha256": "600f50b52508ab2e23b01c4bacb3be2781a475942dbd6a7b5d24df9130e025a1",
+    "mass_g": 63.49,
+    "friction": 1.49116,
+    "tilt_deg": 0.2715,
+    "diameter_mm": 74.247,
+    "strict_pass": true,
+    "solver_hz": 1920,
+    "feedback_hz": 480,
+    "visual_hz": 30,
+    "penetration_limit_mm": 1,
+    "transport_relief": {
+      "first_frame": 113.125,
+      "feedback_windows": 5,
+      "peak_command_N_equivalent": 0.2016
+    },
+    "peak_hand_bowl_depth_mm": 0.7468,
+    "peak_mesh_wall_depth_mm": 0.462,
+    "peak_fixture_intrusion_mm": 0.0,
+    "axial_drift_proxy_mm": 0.5731,
+    "slip_detected": false,
+    "fell": false,
+    "held_clear_of_support_s": 2.367,
+    "carried_mm": 361.99,
+    "max_origin_rise_from_frame_0_mm": 122.443,
+    "last_counter_support_frame": 84,
+    "first_slot_load_frame": 180,
+    "opposed_at_load": true,
+    "both_pad_forces_zero_from_frame": 194,
+    "recontact": false,
+    "stable_slot": true,
+    "final_xyz_m": [
+      0.518595,
+      0.177802,
+      0.931999
+    ],
+    "same_input_baselines_strict": {
+      "p21": true,
+      "p23": true
+    }
+  },
+  "playback": {
+    "source_frames": 239,
+    "source_hz": 30,
+    "speed": 0.5,
+    "mp4_frames": 478,
+    "mp4_fps": 30,
+    "still_frame_zero_based": 99,
+    "renderer": "Blender Cycles replay of recorded geometry poses",
+    "readout": "Thumb and index normal contact force magnitudes in newtons, sampled at 30 Hz",
+    "mp4_sha256": "79a208cbde8f3a59514a19397827ad8ab17e98e0b101058bc12eb5bc67c49d24",
+    "preview_gif_sha256": "5a26dde4afd443f2c6d822b5bd72bcd5d64f9f0a5f5ab226c8684968313baa26",
+    "view_jpg_sha256": "3e0575d4063d3e9d956c39884d95b0944d488c979278808bbdcb79d6d83830ce"
+  }
+}

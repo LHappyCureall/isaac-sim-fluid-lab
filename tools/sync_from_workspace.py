@@ -1285,6 +1285,8 @@ def prepare_sync(workspace, *, frozen_history=False):
     prepared.extend(prepare_visual_course(root))
     from tabletop_sorting_bundle import prepare as prepare_sorting
     prepared.extend(prepare_sorting(root))
+    from h1_bowls_bundle import prepare as prepare_bowls
+    prepared.extend(prepare_bowls(root))
     if frozen_history:
         return writable_only(PROJECT_ROOT, prepared, locked)
     from case_catalog_bundle import prepare as prepare_catalog
@@ -1359,12 +1361,16 @@ def main(argv=None):
     parser.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE)
     parser.add_argument("--dry-run", action="store_true", help="Validate all anchors and list changes; write nothing.")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--only", choices=["hockey", "cup-cell", "cup-orders", "visual-course", "tabletop-sorting"], help="Sync one independent experiment allowlist.")
+    mode.add_argument("--only", choices=["hockey", "cup-cell", "cup-orders", "visual-course", "tabletop-sorting", "h1-bowls"], help="Sync one independent experiment allowlist.")
     mode.add_argument("--frozen-history", action="store_true",
                       help="Verify and exclude pinned historical studies with missing private traces. No raw re-audit.")
     args = parser.parse_args(argv)
     workspace = args.workspace.expanduser().resolve()
-    if args.only == "tabletop-sorting":
+    if args.only == "h1-bowls":
+        from h1_bowls_bundle import prepare as prepare_bowls
+        prepared = prepare_bowls(workspace)
+        snapshots = {}
+    elif args.only == "tabletop-sorting":
         from tabletop_sorting_bundle import prepare as prepare_sorting
         prepared = prepare_sorting(workspace)
         snapshots = {}
