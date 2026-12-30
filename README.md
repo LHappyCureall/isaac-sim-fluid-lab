@@ -15,7 +15,7 @@ Isaac Sim / Newton 上的流体、Franka 操作和 Unitree H1 接触操作实验
 | [桌面分拣](#franka-桌面分拣演示) | 六件物体按外形投进圆筐或方筐 |
 | [五杯订单](#franka-五杯订单演示) | 按颜色把空杯搬到同色格 |
 | [连续来料分拣](#franka-连续来料分拣) | 传送带 44 种工件抓取与抛投 |
-| [H1 抓碗放槽](#h1-把碗放进碗槽) | [P4–P24 实验笔记](docs/H1_BOWL_EVOLUTION.md) · 夹持、搬运、卸力与撤手 |
+| [H1 抓碗放槽](#h1-把碗放进碗槽) | [P4–P29 实验笔记](docs/H1_BOWL_EVOLUTION.md) · 夹持、搬运、卸力与撤手 |
 | [H1 多排 / 千台](#h1-多排并行抓碗) | 24 台与 900 台并行抓碗 |
 | [H1 双手托箱](#h1-双手托箱) | 双手从下方托起自由纸箱 |
 | [H1 世界模型](#h1-多物体通用世界模型) | 点云通用策略，零样本未见物体 |
@@ -244,9 +244,9 @@ Franka 从传送带上逐件抓取，用顶视 RGB-D 区分圆件与棱角件，
 
 这只碗直径 **74.25 mm**，重 **63.49 g**。点击动画看半速回放。视频约 **7.5 秒**时，控制器请求拇指小幅卸力。约 **12 秒**时，碗槽开始承重，随后两指松开。这段近景用 Blender 按仿真记录的姿态渲染，下栏显示仿真时间和两指法向接触力。该次搬运没有滑落，撤手没有复碰，物理压入峰值为 **0.747 mm**，低于 1 mm 验收线。
 
-首次验收的 **300 个新随机工况**中，P21、P23、P24 分别严格通过 **290、294、298** 次。P24 的 300 次都放稳了，其中 2 次在搬运时拇指压入超限。换一批碗与 P25 对照，P24 通过 294/300。两批合计 **592/600（98.67%）**，尚未稳定达到 99%。[查看追加验证](docs/H1_BOWL_EVOLUTION.md#h1-p25)
+首次验收的 **300 个新随机工况**中，P21、P23、P24 分别严格通过 **290、294、298** 次。P24 的 300 次都放稳了，其中 2 次在搬运时拇指压入超限。加上后续五轮同场对照，P24 在 1,800 个不同工况中严格通过 **1,771 次（98.39%）**，尚未稳定达到 99%。[查看 P26–P29 的交接与避碰试验](docs/H1_BOWL_EVOLUTION.md#h1-p26-p29)
 
-[下载近景 MP4（约 16 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_relief_p24.mp4) · [这次抓放的验收摘要](results/h1_bowl_relief_p24_20261230.json) · [P4–P24 策略演进与失败复盘](docs/H1_BOWL_EVOLUTION.md) · [三方对照图](docs/images/h1_bowl_p24_comparison.png)
+[下载近景 MP4（约 16 秒）](https://github.com/LHappyCureall/isaac-sim-fluid-lab/raw/refs/heads/main/docs/demos/h1_bowl_relief_p24.mp4) · [这次抓放的验收摘要](results/h1_bowl_relief_p24_20261230.json) · [P4–P29 策略演进与失败复盘](docs/H1_BOWL_EVOLUTION.md) · [三方对照图](docs/images/h1_bowl_p24_comparison.png)
 
 <a id="h1-p4"></a>
 

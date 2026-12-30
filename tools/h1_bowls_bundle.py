@@ -7,8 +7,8 @@ from pathlib import Path
 GUIDE = "docs/H1_BOWL_EVOLUTION.md"
 RESULTS = "results/h1_bowl_evolution.json"
 CHART = "docs/images/h1_bowl_p24_comparison.png"
-RESULTS_SHA = "a2b0e7b74cfe3475386b3b5ddcb836ee7f865fcaf6bcb750f4f226714a2a15ed"
-GUIDE_SHA = "4868b9cfdb8753fd96a84aa2764f3af071468dc026adb54b5ee5608b0468701f"
+RESULTS_SHA = "f7fe3efa1e6af7a05609c2a15baba521672122148bf27860468a1d2872c82adb"
+GUIDE_SHA = "c09dca1cf8c5c62c8f4e80fb49400791c5d90f87f3cbc57e9c4aba34a7ead999"
 CHART_SHA = "ca9c602ae140c6600775bd4eac6d2f0036a5b9077ef295706a59a1c4c12cf648"
 # Version, verification date, local study, run, SHA-256 of the original audit.
 # P4 hashes decision.json followed by the three pair files in batch order.
@@ -36,7 +36,24 @@ RUNS = (
     ("P23", "2026-12-30", "transfer23_60", 1184210000, "307516df3fec24a2633fc38ce1dad0c4f96135cbedc9ae17188bbba32d5f599b"),
     ("P24", "2026-12-30", "relief24_60", 1134210000, "4de55292e9a02f824d57539917bd09ab65ccd6e4f92d807aed8052e2b4575d2c"),
     ("P25", "2026-12-30", "preview25_60", 1084210000, "4fd3c536c078cb9bf5bb0e319ded0ea3033133790f7ac6979bbdf069f23cee60"),
+    ("P26", "2026-12-30", "trim26_60", 1034210000, "4cd405a8c981604f0e33559f6a45d99cfed9c487fe1b726a0767fe7ab9bebb21"),
+    ("P27", "2026-12-30", "handover27_60", 984210000, "0abd45af7f5e39612bf4603996cc1e03f58c2b9216c8edfb71cfd3249817510b"),
+    ("P28", "2026-12-30", "adaptive28_60", 934210000, "ebc20b135351d0de85f5340adb0bcb2cd79c59481a5d523aa92625ac17e9ee97"),
+    ("P29", "2026-12-31", "anticipate29_60", 884210000, "f99d7d5acdd6b055f303f6e972abe0245acbc4c04760dc42fca768e7ccd95ae2"),
 )
+FROZEN = {
+    "P26": "7ac52f4847fa6823f2434813dfd9b4643b8d26fc93ac21602afc7adc85776a5b",
+    "P27": "0e8aeab373d609bb1dd2e9e864943e037fc8715a58d4b1cb01bf8d16ba0d33fa",
+    "P28": "63592e9f9d4ad13ce35006549d066d283b083f5aeef70602f8436487d774a8bd",
+    "P29": "dc74d03c0de3e8ae40bcc7654a7cf5fba28545715e723114e074a9c9f5fd2038",
+}
+# Evidence cited only in the notes. These replays never increase the holdout count.
+DIAGNOSTICS = {
+    "handover27_replay/run_984210000/incidents.json": "d646e7c8b40d97efb8aed57722777c81460694ce6184884aac77ed448f83e1ef",
+    "handover27_entry_probe/run_984210400/probe.json": "c632c582f8726fcb3f8ac91ed686275760c2fbe811b9cb704b2bc5acecd21f04",
+    "adaptive28_middle_probe/run_934210400/probe.json": "34c4488e470b0d44c0c8098a4e21e1d4723678affe00dff274cfefae86da76e1",
+    "anticipate29_support_probe/run_884210400/probe.json": "7b04a6648923af109aaec7cf24c339f59d6caae51c50c096758ff333ce3c796a",
+}
 P4 = ("random", "hard", "confirm")
 EARLY = ("random", "confirm")
 FRESH = tuple(f"fresh_{i:02d}" for i in range(1, 6))
@@ -106,6 +123,36 @@ def aggregate(tag, source, folder, repeat=False):
     return {"batches": list(batches), "n_per_arm": 60 * len(batches), "arms": rows}
 
 
+def verify_frozen_batches(folder, tag, seed, source):
+    """Check the chosen arm and the original pass flags without exporting per-station data."""
+    frozen = json.loads(pinned((folder / "frozen.json").read_bytes(), FROZEN[tag], tag))
+    setup = json.loads((folder / "setup.json").read_bytes())
+    idx = frozen["selected"]
+    require(setup["run"] == seed and setup["policies"] == frozen["groups"], tag)
+    require(setup["policies"][idx] == frozen["name"] == source["policy"], tag)
+    require(setup["gains"][idx] == frozen["gains"] and source["deployed"] is False, tag)
+    seeds = {name: seed + 100 + i for i, name in enumerate(FRESH)}
+    require(tuple(setup["splits"]) == FRESH and setup["test_seeds"] == list(seeds.values()), tag)
+    if tag == "P29":
+        require(source["stress_conditions"] == 60, tag)
+        seeds["stress"] = seed + 90
+    for name, expected_seed in seeds.items():
+        batch = folder / name
+        pair = json.loads((batch / "pair.json").read_bytes())
+        expected = source["stress"] if name == "stress" else source["splits"][name]
+        require(pair == expected and pair["seed"] == expected_seed, (tag, name))
+        for arm in source["totals"]:
+            result = json.loads((batch / arm / "hf_result.json").read_bytes())
+            # P28/P29 also record the settings after wrist adaptation.
+            digest = pair["arm_inputs_sha256"][arm] if "arm_inputs_sha256" in pair else pair["matched_inputs_sha256"]
+            require(result["seed"] == expected_seed and result["matched_inputs_sha256"] == digest, (tag, name, arm))
+            flags = result["strict_pass"]
+            require(len(flags) == 60 and all(type(v) is bool for v in flags), (tag, name, arm))
+            require(sum(flags) == result["strict"] == pair[arm]["strict"], (tag, name, arm))
+            require([i for i, ok in enumerate(flags) if not ok] == pair["failed"][arm], (tag, name, arm))
+            require(result["stable_slot"] == pair[arm]["stable"], (tag, name, arm))
+
+
 def summarize(root, record):
     tag, date, study, seed, sha = record
     folder = root / study / f"run_{seed}"
@@ -114,7 +161,9 @@ def summarize(root, record):
     pinned(raw + extra, sha, tag)
     source = json.loads(raw)
     policy = "per_order_selector" if tag == "P4" else source["policy"]
-    require(re.fullmatch(r"[a-z_]{1,32}", policy), tag)
+    require(policy == "trim_110" if tag == "P26" else re.fullmatch(r"[a-z_]{1,32}", policy), tag)
+    if tag in FROZEN:
+        verify_frozen_batches(folder, tag, seed, source)
     result = {"version": tag, "date": date, "candidate_setting": policy,
               **aggregate(tag, source, folder)}
     if tag == "P10":
@@ -145,6 +194,8 @@ def prepare(workspace):
     notes = Path(workspace) / "training_lab/h1_kitchen/H1_BOWL_EVOLUTION.md"
     guide = pinned(notes.read_text(encoding="utf-8").encode(), GUIDE_SHA, GUIDE)
     chart = root / "relief24_60/run_1134210000/comparison.png"
+    for relative, sha in DIAGNOSTICS.items():
+        pinned((root / relative).read_bytes(), sha, relative)
     results = encode([summarize(root, record) for record in RUNS])
     return [(GUIDE, guide), (RESULTS, pinned(results, RESULTS_SHA, RESULTS)),
             (CHART, pinned(chart.read_bytes(), CHART_SHA, CHART))]

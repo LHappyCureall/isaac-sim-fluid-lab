@@ -276,6 +276,55 @@
         "P24": {"strict": 294, "stable": 300, "thumb_over": 4, "slip": 0, "fell": 0, "strict_by_batch": [59, 58, 59, 59, 59]},
         "P25": {"strict": 293, "stable": 300, "thumb_over": 5, "slip": 0, "fell": 0, "strict_by_batch": [60, 58, 60, 56, 59]}
       }
+    },
+    {
+      "version": "P26",
+      "date": "2026-12-30",
+      "candidate_setting": "trim_110",
+      "batches": ["fresh_01", "fresh_02", "fresh_03", "fresh_04", "fresh_05"],
+      "n_per_arm": 300,
+      "arms": {
+        "P23": {"strict": 293, "stable": 297, "thumb_over": 5, "slip": 0, "fell": 0, "strict_by_batch": [59, 59, 58, 60, 57]},
+        "P24": {"strict": 294, "stable": 299, "thumb_over": 5, "slip": 0, "fell": 0, "strict_by_batch": [59, 59, 59, 59, 58]},
+        "P26": {"strict": 294, "stable": 297, "thumb_over": 3, "slip": 0, "fell": 0, "strict_by_batch": [58, 59, 59, 60, 58]}
+      }
+    },
+    {
+      "version": "P27",
+      "date": "2026-12-30",
+      "candidate_setting": "firm",
+      "batches": ["fresh_01", "fresh_02", "fresh_03", "fresh_04", "fresh_05"],
+      "n_per_arm": 300,
+      "arms": {
+        "P24": {"strict": 295, "stable": 299, "thumb_over": 4, "slip": 0, "fell": 0, "strict_by_batch": [59, 60, 59, 58, 59]},
+        "P26": {"strict": 294, "stable": 298, "thumb_over": 4, "slip": 0, "fell": 0, "strict_by_batch": [58, 60, 60, 57, 59]},
+        "P27": {"strict": 293, "stable": 300, "thumb_over": 3, "slip": 0, "fell": 0, "strict_by_batch": [60, 59, 58, 59, 57]}
+      }
+    },
+    {
+      "version": "P28",
+      "date": "2026-12-30",
+      "candidate_setting": "firm",
+      "batches": ["fresh_01", "fresh_02", "fresh_03", "fresh_04", "fresh_05"],
+      "n_per_arm": 300,
+      "arms": {
+        "P24": {"strict": 297, "stable": 300, "thumb_over": 2, "slip": 0, "fell": 0, "strict_by_batch": [59, 60, 60, 58, 60]},
+        "P26": {"strict": 292, "stable": 300, "thumb_over": 8, "slip": 0, "fell": 0, "strict_by_batch": [58, 59, 59, 57, 59]},
+        "P27": {"strict": 289, "stable": 298, "thumb_over": 9, "slip": 0, "fell": 0, "strict_by_batch": [59, 58, 57, 57, 58]},
+        "P28": {"strict": 295, "stable": 300, "thumb_over": 2, "slip": 0, "fell": 0, "strict_by_batch": [59, 59, 60, 57, 60]}
+      }
+    },
+    {
+      "version": "P29",
+      "date": "2026-12-31",
+      "candidate_setting": "firm",
+      "batches": ["fresh_01", "fresh_02", "fresh_03", "fresh_04", "fresh_05"],
+      "n_per_arm": 300,
+      "arms": {
+        "P24": {"strict": 293, "stable": 298, "thumb_over": 4, "slip": 0, "fell": 0, "strict_by_batch": [60, 59, 60, 58, 56]},
+        "P28": {"strict": 292, "stable": 296, "thumb_over": 3, "slip": 0, "fell": 0, "strict_by_batch": [59, 59, 58, 58, 58]},
+        "P29": {"strict": 293, "stable": 298, "thumb_over": 5, "slip": 0, "fell": 0, "strict_by_batch": [58, 59, 60, 58, 58]}
+      }
     }
   ]
 }
