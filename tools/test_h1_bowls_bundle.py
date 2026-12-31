@@ -1,4 +1,5 @@
 """CPU-only checks for the reviewed archive and the private-to-public projection."""
+import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -22,6 +23,28 @@ class BowlArchiveTests(unittest.TestCase):
         self.assertEqual(runs["P10"]["repeat_same_inputs"]["P10"]["strict"], 119)
         self.assertEqual(runs["P24"]["arms"]["P24"]["strict_by_batch"], [60, 59, 60, 60, 59])
         self.assertEqual(runs["P24"]["arms"]["P24"]["stable"], 300)
+        self.assertEqual(runs["P30"]["arms"]["short"]["strict"], 296)
+        self.assertEqual(runs["P30"]["arms"]["P30"]["strict"], 298)
+        self.assertEqual(runs["P31"]["scored_by_batch"], [60] * 16 + [40])
+        self.assertEqual(runs["P31"]["n_per_arm"], 1000)
+        self.assertEqual({k: v["strict"] for k, v in runs["P31"]["arms"].items()},
+                         {"P24": 977, "P30": 978, "P31": 966})
+
+    def test_last_batch_checks_all_flags_but_scores_only_the_prefix(self):
+        stations = [{"station": i, "stable_slot": i not in (10, 56)} for i in range(60)]
+        raw = json.dumps({"seed": 17, "stations": stations}).encode()
+        result = dict(strict_pass=[s["stable_slot"] for s in stations], strict=58, stable_slot=58,
+                      result_sha256=hashlib.sha256(raw).hexdigest())
+        pair = dict(seed=17, failed={"candidate": [10]}, candidate=dict(strict=39, stable=39))
+        with mock.patch.object(Path, "read_bytes", return_value=raw):
+            bundle.verify_scores(Path("."), result, pair, "candidate", 40)
+            pair["candidate"]["stable"] = 38
+            with self.assertRaises(ValueError):
+                bundle.verify_scores(Path("."), result, pair, "candidate", 40)
+            pair["candidate"]["stable"] = 39
+            result["strict_pass"][56] = True
+            with self.assertRaises(ValueError):
+                bundle.verify_scores(Path("."), result, pair, "candidate", 40)
 
     def test_projection_and_inconsistent_input(self):
         arm = dict(n=60, strict=59, stable=60, thumb_over=1, slip=0, fell=0, debug="PRIVATE")

@@ -7,8 +7,8 @@ from pathlib import Path
 GUIDE = "docs/H1_BOWL_EVOLUTION.md"
 RESULTS = "results/h1_bowl_evolution.json"
 CHART = "docs/images/h1_bowl_p24_comparison.png"
-RESULTS_SHA = "f7fe3efa1e6af7a05609c2a15baba521672122148bf27860468a1d2872c82adb"
-GUIDE_SHA = "c09dca1cf8c5c62c8f4e80fb49400791c5d90f87f3cbc57e9c4aba34a7ead999"
+RESULTS_SHA = "79a471953d22ebe6f5a63c0c7a2fdc98c94cbc96fa07c10fa7fdc7e2d8777300"
+GUIDE_SHA = "c702f42d04bd365509e588ab6fafef9de2f879f7b4b40f5cee34c7c85d825735"
 CHART_SHA = "ca9c602ae140c6600775bd4eac6d2f0036a5b9077ef295706a59a1c4c12cf648"
 # Version, verification date, local study, run, SHA-256 of the original audit.
 # P4 hashes decision.json followed by the three pair files in batch order.
@@ -40,12 +40,16 @@ RUNS = (
     ("P27", "2026-12-30", "handover27_60", 984210000, "0abd45af7f5e39612bf4603996cc1e03f58c2b9216c8edfb71cfd3249817510b"),
     ("P28", "2026-12-30", "adaptive28_60", 934210000, "ebc20b135351d0de85f5340adb0bcb2cd79c59481a5d523aa92625ac17e9ee97"),
     ("P29", "2026-12-31", "anticipate29_60", 884210000, "f99d7d5acdd6b055f303f6e972abe0245acbc4c04760dc42fca768e7ccd95ae2"),
+    ("P30", "2026-12-31", "branch30_60", 834210000, "4a47c119877838559c350a9a611df2ec949a7299d2351bcfc120f6a82074fc29"),
+    ("P31", "2026-12-31", "brake31_60", 784210000, "27db1be2a6485a05f7f1bcced72dc77f42cd1f3f1c44c8a71e6d7580dd6d4d70"),
 )
 FROZEN = {
     "P26": "7ac52f4847fa6823f2434813dfd9b4643b8d26fc93ac21602afc7adc85776a5b",
     "P27": "0e8aeab373d609bb1dd2e9e864943e037fc8715a58d4b1cb01bf8d16ba0d33fa",
     "P28": "63592e9f9d4ad13ce35006549d066d283b083f5aeef70602f8436487d774a8bd",
     "P29": "dc74d03c0de3e8ae40bcc7654a7cf5fba28545715e723114e074a9c9f5fd2038",
+    "P30": "a66dfa4275a4a18455d0c4be2afc4947b2c5648c168593f70fb506b1f00a199c",
+    "P31": "e7160c5ff1370a57aa0077f263238a7b53019aa0f57818b9df5ff260bf49a3df",
 }
 # Evidence cited only in the notes. These replays never increase the holdout count.
 DIAGNOSTICS = {
@@ -53,10 +57,15 @@ DIAGNOSTICS = {
     "handover27_entry_probe/run_984210400/probe.json": "c632c582f8726fcb3f8ac91ed686275760c2fbe811b9cb704b2bc5acecd21f04",
     "adaptive28_middle_probe/run_934210400/probe.json": "34c4488e470b0d44c0c8098a4e21e1d4723678affe00dff274cfefae86da76e1",
     "anticipate29_support_probe/run_884210400/probe.json": "7b04a6648923af109aaec7cf24c339f59d6caae51c50c096758ff333ce3c796a",
+    "branch30_fork/run_834210401/probe.json": "775186d8e56ffe6c8fed2d0e579149edcb4c502b71d64a06176f5e05d5147f0e",
+    "brake31_60/run_784210000/diagnostics.json": "fbc038c6ce19d40d186ec967788b010d42f39d4781355735ffc237d26b91f1d9",
+    "brake31_replay/run_784210000/incidents.json": "df3ca1173405536a50bd675ed61e9c8baf9b9140fdde2847934b0caa5ecdeb96",
 }
 P4 = ("random", "hard", "confirm")
 EARLY = ("random", "confirm")
 FRESH = tuple(f"fresh_{i:02d}" for i in range(1, 6))
+# P31 runs at width 60 but repeats 20 inputs at the end of its last batch.
+P31_SIZES = {f"fresh_{i:02d}": 60 if i <= 16 else 40 for i in range(1, 18)}
 COUNTS = ("strict", "stable", "thumb_over", "slip", "fell")
 OLD_KEYS = {"thumb_over": "thumb", "slip": "slipped"}
 BASELINES = {"P4": "original", "P5": "P4", "P6a": "P5", "P6b": "P5"}
@@ -84,17 +93,24 @@ def arm_name(tag, arm):
         return tag
     if arm == "pressure" and tag == "P20":
         return "pressure"
+    if arm == "short" and tag == "P30":
+        return "short"
     require(re.fullmatch(r"p[1-9][0-9]*", arm), "unknown comparison")
     return arm.upper()
 
 
 def aggregate(tag, source, folder, repeat=False):
     prefix = "repeat_" if repeat else ""
-    batches = P4 if tag == "P4" else EARLY if "random" in source[prefix + "splits"] else FRESH
+    if tag == "P31":
+        batches = tuple(P31_SIZES)
+    else:
+        batches = P4 if tag == "P4" else EARLY if "random" in source[prefix + "splits"] else FRESH
+    sizes = P31_SIZES if tag == "P31" else dict.fromkeys(batches, 60)
+    n = sum(sizes.values())
     totals = source[prefix + "totals"] if tag != "P4" else None
     if totals is not None:
         require(tuple(source[prefix + "splits"]) == batches, tag)
-        require(source["unseen_conditions"] == len(batches) * 60, tag)
+        require(source["unseen_conditions"] == n, tag)
     rows = {}
     for b in batches:
         path = folder / (b + ("_repeat" if repeat else "")) / "pair.json"
@@ -102,11 +118,11 @@ def aggregate(tag, source, folder, repeat=False):
         for arm in (totals if totals is not None else ("current", "candidate")):
             label = arm_name(tag, arm)
             data = pair[arm]
-            require(data["n"] == 60, (tag, b))
+            require(data["n"] == sizes[b], (tag, b))
             row = rows.setdefault(label, {field: 0 for field in COUNTS} | {"strict_by_batch": []})
             for field in COUNTS:
                 key = OLD_KEYS.get(field, field) if tag == "P4" else field
-                value = count(data[key], 60)
+                value = count(data[key], sizes[b])
                 if totals is not None:
                     require(value == source[prefix + "splits"][b][arm][key], (tag, b, arm, key))
                 row[field] += value
@@ -116,11 +132,34 @@ def aggregate(tag, source, folder, repeat=False):
         require(rows[tag]["strict"] - rows["original"]["strict"] == source["strict_delta"], tag)
     else:
         for arm, total in totals.items():
-            require(total["n"] == 60 * len(batches), tag)
+            require(total["n"] == n, tag)
             for field in COUNTS:
                 require(total[field] == rows[arm_name(tag, arm)][field], (tag, arm, field))
     require(tag in rows and len(rows) > 1, tag)
-    return {"batches": list(batches), "n_per_arm": 60 * len(batches), "arms": rows}
+    output = {"batches": list(batches), "n_per_arm": n}
+    if tag == "P31":
+        output["scored_by_batch"] = list(sizes.values())
+    return {**output, "arms": rows}
+
+
+def verify_scores(folder, result, pair, arm, n):
+    """Match all raw flags, then restrict comparisons to the scored prefix."""
+    flags = result["strict_pass"]
+    require(len(flags) == 60 and all(type(v) is bool for v in flags), folder)
+    require(sum(flags) == result["strict"] and sum(flags[:n]) == pair[arm]["strict"], folder)
+    require([i for i, ok in enumerate(flags[:n]) if not ok] == pair["failed"][arm], folder)
+    stable = result["stable_slot"]
+    if n < 60:
+        # hf_result has a full-width stable count only. Recount the original station flags.
+        raw = pinned((folder / "result.json").read_bytes(), result["result_sha256"], folder)
+        original = json.loads(raw)
+        stations = original["stations"]
+        require(original["seed"] == pair["seed"] and len(stations) == 60, folder)
+        require(all(row["station"] == i and type(row["stable_slot"]) is bool
+                    for i, row in enumerate(stations)), folder)
+        require(sum(row["stable_slot"] for row in stations) == stable, folder)
+        stable = sum(row["stable_slot"] for row in stations[:n])
+    require(stable == pair[arm]["stable"], folder)
 
 
 def verify_frozen_batches(folder, tag, seed, source):
@@ -131,9 +170,12 @@ def verify_frozen_batches(folder, tag, seed, source):
     require(setup["run"] == seed and setup["policies"] == frozen["groups"], tag)
     require(setup["policies"][idx] == frozen["name"] == source["policy"], tag)
     require(setup["gains"][idx] == frozen["gains"] and source["deployed"] is False, tag)
-    seeds = {name: seed + 100 + i for i, name in enumerate(FRESH)}
-    require(tuple(setup["splits"]) == FRESH and setup["test_seeds"] == list(seeds.values()), tag)
-    if tag == "P29":
+    batches = tuple(P31_SIZES) if tag == "P31" else FRESH
+    seeds = {name: seed + 100 + i for i, name in enumerate(batches)}
+    require(tuple(setup["splits"]) == batches and setup["test_seeds"] == list(seeds.values()), tag)
+    if tag == "P31":
+        require(setup["sizes"] == P31_SIZES, tag)
+    if tag in ("P29", "P30"):
         require(source["stress_conditions"] == 60, tag)
         seeds["stress"] = seed + 90
     for name, expected_seed in seeds.items():
@@ -141,16 +183,16 @@ def verify_frozen_batches(folder, tag, seed, source):
         pair = json.loads((batch / "pair.json").read_bytes())
         expected = source["stress"] if name == "stress" else source["splits"][name]
         require(pair == expected and pair["seed"] == expected_seed, (tag, name))
+        n = P31_SIZES[name] if tag == "P31" else 60
+        if tag == "P31":
+            require(pair["n"] == n and pair["padded"] == 60 - n, (tag, name))
         for arm in source["totals"]:
             result = json.loads((batch / arm / "hf_result.json").read_bytes())
-            # P28/P29 also record the settings after wrist adaptation.
+            # P28 onward also record the settings after wrist adaptation.
             digest = pair["arm_inputs_sha256"][arm] if "arm_inputs_sha256" in pair else pair["matched_inputs_sha256"]
             require(result["seed"] == expected_seed and result["matched_inputs_sha256"] == digest, (tag, name, arm))
-            flags = result["strict_pass"]
-            require(len(flags) == 60 and all(type(v) is bool for v in flags), (tag, name, arm))
-            require(sum(flags) == result["strict"] == pair[arm]["strict"], (tag, name, arm))
-            require([i for i, ok in enumerate(flags) if not ok] == pair["failed"][arm], (tag, name, arm))
-            require(result["stable_slot"] == pair[arm]["stable"], (tag, name, arm))
+            require(pair[arm]["n"] == n, (tag, name, arm))
+            verify_scores(batch / arm, result, pair, arm, n)
 
 
 def summarize(root, record):
@@ -210,13 +252,17 @@ def check(repo):
     require([(r["version"], r["date"]) for r in data["runs"]] == [r[:2] for r in RUNS], RESULTS)
     for row in data["runs"]:
         n = row["n_per_arm"]
-        require(n == 60 * len(row["batches"]), row["version"])
+        sizes = [60] * len(row["batches"])
+        if row["version"] == "P31":
+            sizes = list(P31_SIZES.values())
+            require(row["batches"] == list(P31_SIZES) and row["scored_by_batch"] == sizes, RESULTS)
+        require(n == sum(sizes), row["version"])
         for arm in [*row["arms"].values(), *row.get("repeat_same_inputs", {}).values()]:
             require(set(arm) == set(COUNTS) | {"strict_by_batch"}, RESULTS)
             for field in COUNTS:
                 count(arm[field], n)
             require(len(arm["strict_by_batch"]) == len(row["batches"]), RESULTS)
-            require(sum(count(v, 60) for v in arm["strict_by_batch"]) == arm["strict"], RESULTS)
+            require(sum(count(v, size) for v, size in zip(arm["strict_by_batch"], sizes)) == arm["strict"], RESULTS)
     check_demo(repo, next(row for row in data["runs"] if row["version"] == "P24"))
 
 
